@@ -44,15 +44,16 @@ flowchart LR
 | [`09_Nuovo_Stager_880B/`](09_Nuovo_Stager_880B) | **880B ELF Stager** | Telnet | Decompiled `.c` & analysis |
 | [`10_Docker_Escape_e_HTTP_Droppers/`](10_Docker_Escape_e_HTTP_Droppers) | **Docker Escape & HTTP Droppers** | Docker API `:2375` | Payloads & forensics |
 | [`11_SSH_Nezha_Agent_C2/`](11_SSH_Nezha_Agent_C2) | **Nezha-rs Agent** (`agent2.sh`) | SSH | C2 telemetry & scripts |
+| [`12_Telnet_Kla_Dropper/`](12_Telnet_Kla_Dropper) | **Kla 15-Arch Dropper** (`kla.sh`) | Telnet / HTTP | Shell dropper & IOCs (`85.121.148.131`) |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
 
 ## 🔍 IOC Feeds
 
-- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Plaintext C2 & staging IPv4 blocklist (`15` IPs)
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Plaintext C2 & staging IPv4 blocklist (`16` IPs)
 - [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`3` domains)
-- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`16` hashes)
+- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`17` hashes)
 - [`c2_watch.json`](c2_watch.json) — Structured C2 & staging infrastructure watchlist
 - [`c2_watch.jsonl`](c2_watch.jsonl) — Append-only IOC event stream
 - [`LEGGIMI.md`](LEGGIMI.md) — Italian archive overview
