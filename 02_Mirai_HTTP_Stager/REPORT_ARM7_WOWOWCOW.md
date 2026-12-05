@@ -61,3 +61,15 @@
 - **Killer 1 (`FUN_00047b4c`)**: scansiona `/proc/<pid>` ogni `250 ms` (`SIGKILL` a processi `(deleted)`, senza `PT_LOAD`, o in `/tmp/`, `/var/tmp/`, `/root/`, `/dev/shm/`, `/mnt/`).
 - **Killer 2 (`FUN_00048264`)**: termina `wget`, `curl`, `tftp`, `ftp`, `mount`, `chmod`, `socat`, `echo`.
 - **Anti-analysis**: controlla percorsi DMI (`VMware,VirtualBox,KVM,Microsoft,QEMU`) e sniffer (`tcpdump,wireshark,tshark,dumpcap`); imposta `/proc/self/oom_score_adj` a `-1000`.
+
+---
+
+## 7. Rebuild v2 — `420a0da33d0530df_arm7.elf` (`2026-12-05T20:27 UTC`)
+L'attaccante (`77.239.124.166:8080/bins/arm7`) ha distribuito una nuova build (`278.400 B`, `+2.540 B`, `173` funzioni Ghidra in `decompiled/420a0da33d0530df_arm7.c`, SHA-256 `420a0da33d0530dfe4d5d027b66ceedc6bd2dac0e755fb789a96fa4be27f584b`):
+
+- **Invariati**: C2 (`wowowcow.dns.army:29527` / `77.239.124.166`), ChaCha20, S-box RC4+LFSR, e tutti i vettori DDoS.
+- **Novità rilevate dal diff statico**:
+  1. **Marker stringa**: `libcow.so` -> `libbird.so`; aggiunta parola `alive` nel dizionario scanner.
+  2. **CPU & ARM sub-arch fingerprinting**: nuova `FUN_0005ab68` (`sys_sched_getaffinity`, `r7=0xf2`) per contare i core CPU + ~16 `strstr` su `/proc/cpuinfo` (`Cortex-A5/A7/A8/A9/A15/A17`, `ARM1176`, `ARM926`, `ARM7TDMI`, `XScale`, `v7l/v6l/v5l/v4l`); sostituito `arm4e` con `arm4o`/`arm5o` in `FUN_00051110`.
+  3. **Dropper hex-echo più resiliente**: ricerca automatica di una directory scrivibile (`for d in /var /var/tmp /dev /dev/shm /data /etc /mnt /tmp; do [ -w "$d" ] && cd "$d" && break; done; cp /bin/echo .f ...`, `0x15420`).
+  4. **Killer self-exclusion & watchdog**: `FUN_000615ec` esclude `/var/.` dal killer `FUN_00046444` (evita di terminare `/var/.f`), ed entrambi i killer (`FUN_00047e84`, `FUN_000484a4`) verificano `getppid() != 1` (`FUN_00063928`) per terminare se il processo padre muore.

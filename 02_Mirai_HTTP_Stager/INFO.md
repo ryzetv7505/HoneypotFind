@@ -24,3 +24,4 @@ Entrambe le versioni (ARM e Intel x86) fanno esattamente la stessa cosa tramite 
 - `stager_arm.elf` — versione ARM EABI5 (`856` byte, `chmod 400`).
 - `stager_x86.elf` — versione Intel 80386 (`912` byte, `chmod 400`).
 - `b741717cf459434a_arm7.elf` — bot Mirai custom completo (`275.860` byte, `chmod 400`, C2 `wowowcow.dns.army:29527` / `77.239.124.166`, catturato `2026-12-05T19:26:18Z`). Vedi [REPORT_ARM7_WOWOWCOW.md](REPORT_ARM7_WOWOWCOW.md) e `decompiled/b741717cf459434a_arm7.c`.
+- `420a0da33d0530df_arm7.elf` — rebuild v2 dello stesso bot (`278.400` byte, `chmod 400`, catturato `2026-12-05T20:27 UTC`, `libbird.so`, CPU affinity + `/var/.` killer exclusion). Vedi sezione 7 in [REPORT_ARM7_WOWOWCOW.md](REPORT_ARM7_WOWOWCOW.md) e `decompiled/420a0da33d0530df_arm7.c`.
