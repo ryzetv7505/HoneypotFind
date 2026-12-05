@@ -1,0 +1,55 @@
+<div align="center">
+
+# 🛡️ AEGIS // SENTINEL — Threat Intelligence & Malware Archive
+
+[![Platform](https://img.shields.io/badge/Sensor-AEGIS%20%2F%2F%20SENTINEL-0f172a?style=for-the-badge&logo=shield&logoColor=38bdf8)](https://honeypot.astrodevx.xyz/)
+[![SOC Dashboard](https://img.shields.io/badge/SOC%20Dashboard-Live-10b981?style=for-the-badge&logo=cloudflare&logoColor=white)](https://honeypot.astrodevx.xyz/)
+[![Static RE](https://img.shields.io/badge/RE-Ghidra%2011.4.3%20%7C%20jadx%201.5.7-ef4444?style=for-the-badge)](https://ghidra-sre.org/)
+[![Policy](https://img.shields.io/badge/Binaries-Excluded%20(Safe)-6366f1?style=for-the-badge)](#disclaimer)
+
+**Forensic reports, Indicators of Compromise (IOCs), and statically decompiled source code** from **AEGIS // SENTINEL**, curated by **Astrodevx (`ryzetv7505`)**.
+
+</div>
+
+> [!WARNING]
+> **Disclaimer (Defensive Research & Educational Use Only)**  
+> Compiled executable binaries (`.elf`, `.apk`, `.jar`, `.bin`) are intentionally excluded via `.gitignore`. All materials are published strictly for **defensive threat intelligence, malware analysis, and educational research**.
+
+---
+
+## 🧭 Analysis Workflow
+
+```mermaid
+flowchart LR
+    A["Captured Payloads"] -->|"Static Triage"| B["Quarantine Vault"]
+    B -->|"UPX + Ghidra (ELF)"| C["Decompiled Pseudo-C (.c)"]
+    B -->|"jadx (APK / JAR)"| D["Decompiled Java (.java)"]
+    C & D --> E["Public IOCs & Reports"]
+```
+
+---
+
+## 📂 Captured Malware Families
+
+| Directory | Family / Campaign | Vector / Protocol | Artifacts Included |
+|---|---|---|---|
+| [`01_Mirai_Echo_Loader/`](01_Mirai_Echo_Loader) | **Mirai Echo Loader** | Telnet inline hex ELF | Reports, session logs, decompiled `.c` |
+| [`02_Mirai_HTTP_Stager/`](02_Mirai_HTTP_Stager) | **Mirai HTTP Stager & ChaCha20 Bot (`wowowcow.dns.army`)** | Telnet / HTTP `:8080` | `stager_arm.c`, `stager_x86.c`, `b741717cf459434a_arm7.c`, [REPORT](02_Mirai_HTTP_Stager/REPORT_ARM7_WOWOWCOW.md) |
+| [`03_Deathstar_Dropper/`](03_Deathstar_Dropper) | **Deathstar Dropper** (`smhfatty.sh`) | Multi-arch shell | Shell dropper & analysis |
+| [`04_STD000_DDoS_e_Miner/`](04_STD000_DDoS_e_Miner) | **STD000 DDoS & Miner** (`v1`–`v4`) | IoT / Telnet | Reports & decompiled `.c` |
+| [`05_Docker_CryptoMiner_XMRig/`](05_Docker_CryptoMiner_XMRig) | **XMRig Cryptominer** | Docker API `:2375` | Container abuse forensics |
+| [`06_KITFFB_Mozi_P2P/`](06_KITFFB_Mozi_P2P) | **Mozi P2P** (`Mozi.a` / `Mozi.m`) | IoT + DHT bootstrap | ARM/MIPS decompiled `.c` & DHT IOCs |
+| [`07_Web29c_Botnet/`](07_Web29c_Botnet) | **Web29c Botnet** | IoT / HTTP | Reports & decompiled `.c` |
+| [`08_ADB_Android_Malware/`](08_ADB_Android_Malware) | **Android ADB Botnets & Trojans** | ADB `:5555` | `Hagaseca` (Stage 1+2 Java + decoded strings), `Qkuys` 28-arch, `Most`, `Scrcpy`, `UFO Miner` |
+| [`09_Nuovo_Stager_880B/`](09_Nuovo_Stager_880B) | **880B ELF Stager** | Telnet | Decompiled `.c` & analysis |
+| [`10_Docker_Escape_e_HTTP_Droppers/`](10_Docker_Escape_e_HTTP_Droppers) | **Docker Escape & HTTP Droppers** | Docker API `:2375` | Payloads & forensics |
+| [`11_SSH_Nezha_Agent_C2/`](11_SSH_Nezha_Agent_C2) | **Nezha-rs Agent** (`agent2.sh`) | SSH | C2 telemetry & scripts |
+| [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
+
+---
+
+## 🔍 IOC Feeds
+
+- [`c2_watch.json`](c2_watch.json) — Structured C2 & staging infrastructure watchlist
+- [`c2_watch.jsonl`](c2_watch.jsonl) — Append-only IOC event stream
+- [`LEGGIMI.md`](LEGGIMI.md) — Italian archive overview
