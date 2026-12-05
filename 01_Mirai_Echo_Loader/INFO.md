@@ -21,4 +21,5 @@ Il file `.elf` è compilato senza sorgente (`.c`), ma contiene solo `736` byte d
 ## File in questa cartella
 - `stager_arm.elf` — binario ELF ARM completo (`1,300` byte, `chmod 400`).
 - `stager_arm_troncato.elf` — copia troncata a `768` byte da `175.196.131.202` (`chmod 400`).
+- `stager_arm_troncato_a78d87b8.elf` — copia troncata a `832` byte (`0x340`, prima di `.data` `0x3b0`) da `14.46.100.121` (`2026-12-05T21:55:23Z`, `chmod 400`, SHA-256 `a78d87b88e30387e120696853813db90b22f3e668cf8f84b7be151a9e4dec1ed`, pseudo-C `decompiled/stager_arm_troncato_a78d87b8.c`).
 - `sessione_telnet.jsonl` — log completo di tutti i 106 comandi della sessione catturata.
