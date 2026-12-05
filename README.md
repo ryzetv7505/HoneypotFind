@@ -50,6 +50,9 @@ flowchart LR
 
 ## 🔍 IOC Feeds
 
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Plaintext C2 & staging IPv4 blocklist (`15` IPs)
+- [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`3` domains)
+- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`16` hashes)
 - [`c2_watch.json`](c2_watch.json) — Structured C2 & staging infrastructure watchlist
 - [`c2_watch.jsonl`](c2_watch.jsonl) — Append-only IOC event stream
 - [`LEGGIMI.md`](LEGGIMI.md) — Italian archive overview
