@@ -1,0 +1,31 @@
+# Archivio Catture Honeypot (`AEGIS // SENTINEL`)
+
+Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore `80.225.94.87`, divisi per famiglia e pronti da consultare.
+
+> [!CAUTION]
+> Tutti i file `.elf` e `.sh` sono salvati con permessi **`400` (sola lettura)** in quarantena: **non eseguirli mai**. Servono solo per analisi statica (`file`, `sha256sum`, `readelf`, VirusTotal).
+
+## Struttura delle cartelle
+
+| Cartella | Cos'è (in parole semplici) | Server C2 / Pool |
+|---|---|---|
+| `01_Mirai_Echo_Loader/` | Mini-scaricatore Mirai inviato via Telnet in esadecimale (1.3 KB) | `101.53.134.34:2345` |
+| `02_Mirai_HTTP_Stager/` | Mini-scaricatore HTTP (versione ARM e x86) | `82.39.155.169:80` |
+| `03_Deathstar_Dropper/` | Script bash (`smhfatty.sh`) che scarica 11 versioni del malware | `5.175.221.19:9982` |
+| `04_STD000_DDoS_e_Miner/` | Botnet completa (312 KB): attacchi DDoS HTTP/2 + miner Monero + scanner Telnet | Payload: `77.239.124.124:8085` (C2 cifrato in `.rodata`) |
+| `05_Docker_CryptoMiner_XMRig/` | Tentativo di avviare un miner Monero via Docker API (`:2375`) | `gulf.moneroocean.stream:10001` |
+| `06_KITFFB_Mozi_P2P/` | Botnet P2P **Mozi** (`Mozi.a` ARM `308 KB` + `Mozi.m` MIPS UPX `135 KB`) | Rete DHT (`112.248.163.35:60928`, `115.197.203.98:58475`, `196.190.0.118:58891`) |
+| `07_Web29c_Botnet/` | Botnet ARM DDoS multi-vettore (HTTP/2, SSDP, SIP) + bot killer (`341 KB`) | `77.239.124.166` (stesso `/24` di `std000`) |
+| `08_ADB_Android_Malware/` | **Trojan Android `Hagaseca`** (`com.hagaseca.thost9`, `.hg_apk`, `adb push` su `:5555`) | Stage-2 DEX cifrato XOR `0xA5`+GZIP (`31.208.175.13`) |
+| `09_Nuovo_Stager_880B/` | Mini-stager ARM echo-loader da `880 B` (variante DigitalOcean) | `167.99.0.202:3333` (`AS14061`) |
+| `10_Docker_Escape_e_HTTP_Droppers/` | Tutti i deploy su **Docker `:2375`** (`chroot /mnt/`, `vurl()`, cron base64), **HTTP/S** (`SpaceDown`, `Mozi`) e **SSH** (`scp`) | `31.56.209.34`, `111.53.59.190`, `39.107.104.228`, `220.181.1.163` |
+| `11_SSH_Nezha_Agent_C2/` | Deploy **SSH** dell'agent Rust `nezha-rs` con C2, `NZ_CLIENT_SECRET` e `TG_BOT_TOKEN` estratti | `dash-server.132546.xyz:8007` (`66.187.5.175`) |
+| `report/` | Report completi delle giornate di cattura | — |
+
+## Altri file principali
+- `c2_watch.jsonl` / `c2_watch.json` — elenco aggiornato di tutti i server C2 da monitorare (sincronizzato anche sul sensore).
+- Dentro **ogni cartella numerata** trovi un file `INFO.md` che spiega in modo semplice cos'è, cosa fa passo-passo e quali dati sono stati estratti.
+
+## Nota sul codice sorgente (`src`)
+- Gli script come `smhfatty.sh` sono già testo leggibile in chiaro.
+- I file `.elf` sono **programmi già compilati in linguaggio macchina e privi di simboli (`stripped`)**: il codice sorgente originale `.c` non esiste dentro un ELF. In ogni `INFO.md` trovi però lo **schema completo del comportamento** ricavato tramite analisi statica.

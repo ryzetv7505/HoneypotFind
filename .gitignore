@@ -1,0 +1,18 @@
+# Exclude compiled/binary malware samples (keep reports, IOCs, and decompiled analysis only)
+*.elf
+*.apk
+*.jar
+*.bin
+*.d
+*.exe
+*.dll
+*.so
+*.dex
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# OS / Editor
+.DS_Store
+Thumbs.db
