@@ -49,8 +49,9 @@ flowchart LR
 
 ---
 
-## 🔍 IOC Feeds
+## 🔍 IOC Feeds & Detection
 
+- [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Hagaseca`, `UFO Miner`, `kla.sh`)
 - [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Plaintext C2 & staging IPv4 blocklist (`16` IPs)
 - [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`3` domains)
 - [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`17` hashes)
