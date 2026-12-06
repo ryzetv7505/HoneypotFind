@@ -60,8 +60,8 @@ flowchart LR
 - [`ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt`](ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) — Timestamped snapshot for `2026-12-06` captures (diff-friendly)
 - [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`3` domains)
 - [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`23` hashes)
-- [`c2_watch.json`](c2_watch.json) — Structured C2 & staging infrastructure watchlist
-- [`c2_watch.jsonl`](c2_watch.jsonl) — Append-only IOC event stream
+- [`ioc_feeds/c2_watch.json`](ioc_feeds/c2_watch.json) — Structured C2 & staging infrastructure watchlist
+- [`ioc_feeds/c2_watch.jsonl`](ioc_feeds/c2_watch.jsonl) — Append-only IOC event stream
 - [`LEGGIMI.md`](LEGGIMI.md) — Italian archive overview
 
 ---
