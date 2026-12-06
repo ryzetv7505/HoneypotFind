@@ -2,8 +2,7 @@
 
 # 🛡️ AEGIS // SENTINEL — Threat Intelligence & Malware Archive
 
-[![Platform](https://img.shields.io/badge/Sensor-AEGIS%20%2F%2F%20SENTINEL-0f172a?style=for-the-badge&logo=shield&logoColor=38bdf8)](https://honeypot.astrodevx.xyz/)
-[![SOC Dashboard](https://img.shields.io/badge/SOC%20Dashboard-Live-10b981?style=for-the-badge&logo=cloudflare&logoColor=white)](https://honeypot.astrodevx.xyz/)
+![Platform](https://img.shields.io/badge/Sensor-AEGIS%20%2F%2F%20SENTINEL-0f172a?style=for-the-badge&logo=shield&logoColor=38bdf8)
 [![Static RE](https://img.shields.io/badge/RE-Ghidra%2011.4.3%20%7C%20jadx%201.5.7-ef4444?style=for-the-badge)](https://ghidra-sre.org/)
 [![Policy](https://img.shields.io/badge/Binaries-Excluded%20(Safe)-6366f1?style=for-the-badge)](#disclaimer)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
