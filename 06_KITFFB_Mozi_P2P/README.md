@@ -7,7 +7,7 @@
 | Ordine | File | Difficoltà | Cosa trovi dentro |
 |---|---|---|---|
 | **1** | [INFO.md](INFO.md) | 🟢 Facile | Come funziona Mozi P2P, nodi DHT estratti e IoC |
-| **2** | [decompiled/kitffb_arm_12013662.c](decompiled/kitffb_arm_12013662.c) | 🟡 Medio | **`Mozi.a` (ARM)** — il file più leggibile per studiare il codice |
-| **3** | [decompiled/kitffb_mips_4293c1d8.c](decompiled/kitffb_mips_4293c1d8.c) | 🔴 Avanzato | **`Mozi.m` (MIPS Big-Endian)** decompresso da UPX |
+| **2** | [decompiled/Mozi_a_ARM/kitffb_arm_12013662.c](decompiled/Mozi_a_ARM/kitffb_arm_12013662.c) | 🟡 Medio | **`Mozi.a` (ARM)** — il file più leggibile per studiare il codice |
+| **3** | [decompiled/Mozi_m_MIPS_BigEndian/kitffb_mips_4293c1d8.c](decompiled/Mozi_m_MIPS_BigEndian/kitffb_mips_4293c1d8.c) | 🔴 Avanzato | **`Mozi.m` (MIPS Big-Endian)** decompresso da UPX |
 
-> Gli altri file in `decompiled/` (`kitffb_f6c97b1e.c`, `kitffb_mips_86e2c731.c`, `kitffb_mips_b5cf68c7.c`) sono varianti MIPS Little/Big-Endian della stessa botnet catturate da nodi diversi.
+> I campioni in `decompiled/` sono separati per architettura: [`Mozi_a_ARM/`](decompiled/Mozi_a_ARM/), [`Mozi_m_MIPS_BigEndian/`](decompiled/Mozi_m_MIPS_BigEndian/) e [`Mozi_m_MIPS_LittleEndian/`](decompiled/Mozi_m_MIPS_LittleEndian/).
