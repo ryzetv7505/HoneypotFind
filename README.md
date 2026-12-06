@@ -68,6 +68,7 @@ flowchart LR
 
 ## 📑 Sample Provenance & Correlation
 
+> Machine-readable dataset manifest: [`provenance/manifest.json`](provenance/manifest.json) (JSON schema for SIEM/SOAR ingestion).  
 > Original executable binaries are excluded via `.gitignore`, but every capture is published with its capture timestamp, exposed decoy service, threat role (`c2` vs `scan_source`), and original **SHA-256** hash for external correlation (VirusTotal / MalwareBazaar).
 
 | Capture Date (UTC) | Campaign / Family | Service / Vector | Source / Infrastructure (Role) | Original Sample SHA-256 |

@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "https://github.com/ryzetv7505/HoneypotFind",
+  "license": "MIT",
+  "generated_utc": "2026-12-06T10:50:00Z",
+  "notes": "Static-only defensive threat-intelligence manifest. Compiled binaries are excluded via .gitignore; SHA-256 hashes allow external correlation.",
+  "samples": [
+    {
+      "sha256": "5ce0ecba24c121691fbfc0821bdafb2b6d24f54ea121b0801e3f23e0a909b789",
+      "capture_utc": "2026-12-06T03:08:07Z",
+      "campaign": "Beekeeper Stage-1 (.bk)",
+      "directory": "08_ADB_Android_Malware/06_Bk_Bkx_ADB_Implant",
+      "service_vector": "adb:5555",
+      "role": ["c2", "scan_source"],
+      "infrastructure": ["93.115.172.195:18443"],
+      "artifacts": ["08_ADB_Android_Malware/06_Bk_Bkx_ADB_Implant/adb_bk_5ce0ecba.sh"],
+      "yara_rules": ["Beekeeper_ADB_XMRig_Stage1"]
+    },
+    {
+      "sha256": "1517ce40463359b9c9503b5aa58c45821a0fcd047e19eb5a38e794d8d4444b1f",
+      "capture_utc": "2026-12-06T03:08:10Z",
+      "campaign": "Beekeeper XMRig ARM32 (.bkx)",
+      "directory": "08_ADB_Android_Malware/06_Bk_Bkx_ADB_Implant",
+      "service_vector": "adb:5555",
+      "role": ["mining_pool"],
+      "infrastructure": ["45.32.65.138:3333"],
+      "artifacts": ["08_ADB_Android_Malware/06_Bk_Bkx_ADB_Implant/REPORT.md"],
+      "yara_rules": ["Beekeeper_ADB_XMRig_Stage1"]
+    },
+    {
+      "sha256": "b17fb91f18f121fb218af7f4f6014b1d5e6d6f0ac0781c4269615c7179195919",
+      "capture_utc": "2026-12-06T02:07:15Z",
+      "campaign": "Wowowcow Mirai ARM7 v5",
+      "directory": "02_Mirai_HTTP_Stager",
+      "service_vector": "telnet / http:8080",
+      "role": ["c2", "staging"],
+      "infrastructure": ["77.239.124.166", "wowowcow.dns.army:29527"],
+      "artifacts": [
+        "02_Mirai_HTTP_Stager/decompiled/05_wowowcow_v5_b17fb91f/b17fb91f18f121fb_arm7.c",
+        "02_Mirai_HTTP_Stager/modules/04_v5_persistence_and_evasion.c"
+      ],
+      "yara_rules": ["Mirai_Custom_ChaCha20_Wowowcow_ARM7"]
+    },
+    {
+      "sha256": "1e8f80b3d7392e3565f40f3bc92503b106cb11a60f6f26d921b4d46ac50c0d04",
+      "capture_utc": "2026-12-06T00:42:50Z",
+      "campaign": "Mirai-MRX v3 (.zkd)",
+      "directory": "13_Telnet_Zkd_Bot",
+      "service_vector": "telnet / http",
+      "role": ["c2", "staging"],
+      "infrastructure": ["204.10.161.68:8443"],
+      "artifacts": [
+        "13_Telnet_Zkd_Bot/INFO.md",
+        "13_Telnet_Zkd_Bot/modules/01_main_and_c2.c",
+        "13_Telnet_Zkd_Bot/modules/02_crypto_mrx3.c",
+        "13_Telnet_Zkd_Bot/decompiled/1e8f80b3d7392e35_zkd_arm7.c"
+      ],
+      "yara_rules": ["Mirai_MRX3_ARM7_Zkd"]
+    },
+    {
+      "sha256": "9f425d4a808c6bc791e6bf65d7a6bb9209f489919434abb7b6cf919fe429af1e",
+      "capture_utc": "2026-12-06T00:19:55Z",
+      "campaign": "Wowowcow Mirai ARM7 v4",
+      "directory": "02_Mirai_HTTP_Stager",
+      "service_vector": "telnet / http:8080",
+      "role": ["c2", "staging"],
+      "infrastructure": ["77.239.124.166", "wowowcow.dns.army:29527"],
+      "artifacts": ["02_Mirai_HTTP_Stager/REPORT_ARM7_WOWOWCOW.md"],
+      "yara_rules": ["Mirai_Custom_ChaCha20_Wowowcow_ARM7"]
+    },
+    {
+      "sha256": "07186f4abeacea51df35cea5a621049a1cfdf0e0a718ecdc946103ca5db75698",
+      "capture_utc": "2026-12-05T22:29:59Z",
+      "campaign": "Wowowcow Mirai ARM7 v3",
+      "directory": "02_Mirai_HTTP_Stager",
+      "service_vector": "telnet / http:8080",
+      "role": ["c2", "staging"],
+      "infrastructure": ["77.239.124.166", "wowowcow.dns.army:29527"],
+      "artifacts": ["02_Mirai_HTTP_Stager/REPORT_ARM7_WOWOWCOW.md"],
+      "yara_rules": ["Mirai_Custom_ChaCha20_Wowowcow_ARM7"]
+    },
+    {
+      "sha256": "e822f5ecc9c6ca5e8bce8a3d97cfbddd65fe4ed05488e27f9390903163364524",
+      "capture_utc": "2026-12-05T20:42:00Z",
+      "campaign": "Kla 15-Arch Dropper",
+      "directory": "12_Telnet_Kla_Dropper",
+      "service_vector": "telnet / http",
+      "role": ["staging", "scan_source"],
+      "infrastructure": ["85.121.148.131"],
+      "artifacts": ["12_Telnet_Kla_Dropper/kla.sh"],
+      "yara_rules": ["Shell_Dropper_Kla_15Arch"]
+    },
+    {
+      "sha256": "420a0da33d0530dfe4d5d027b66ceedc6bd2dac0e755fb789a96fa4be27f584b",
+      "capture_utc": "2026-12-05T20:27:00Z",
+      "campaign": "Wowowcow Mirai ARM7 v2",
+      "directory": "02_Mirai_HTTP_Stager",
+      "service_vector": "telnet / http:8080",
+      "role": ["c2", "staging"],
+      "infrastructure": ["77.239.124.166", "wowowcow.dns.army:29527"],
+      "artifacts": [
+        "02_Mirai_HTTP_Stager/decompiled/04_wowowcow_v2_420a0da3/420a0da33d0530df_arm7.c",
+        "02_Mirai_HTTP_Stager/modules/01_string_decrypt_rc4_lfsr.c"
+      ],
+      "yara_rules": ["Mirai_Custom_ChaCha20_Wowowcow_ARM7"]
+    },
+    {
+      "sha256": "b741717cf459434a4eda585e196036d01d118ca44ac9979d1767e9a9c7cd5842",
+      "capture_utc": "2026-12-05T19:26:00Z",
+      "campaign": "Wowowcow Mirai ARM7 v1",
+      "directory": "02_Mirai_HTTP_Stager",
+      "service_vector": "telnet / http:8080",
+      "role": ["c2", "staging"],
+      "infrastructure": ["77.239.124.166", "wowowcow.dns.army:29527"],
+      "artifacts": [
+        "02_Mirai_HTTP_Stager/decompiled/03_wowowcow_v1_b741717c/b741717cf459434a_arm7.c",
+        "02_Mirai_HTTP_Stager/modules/02_ddos_vectors.c"
+      ],
+      "yara_rules": ["Mirai_Custom_ChaCha20_Wowowcow_ARM7"]
+    },
+    {
+      "sha256": "4b19e300398b453757ae1048e98c03456ffa12f6509b92a262994c24153c5f51",
+      "capture_utc": "2026-12-04T14:47:00Z",
+      "campaign": "STD000 v4 (ARMv7l)",
+      "directory": "04_STD000_DDoS_e_Miner",
+      "service_vector": "telnet / http:8085",
+      "role": ["c2", "staging"],
+      "infrastructure": ["77.239.124.124:8085"],
+      "artifacts": ["04_STD000_DDoS_e_Miner/decompiled/v4/std000_armv7l_v4_4b19e300.c"],
+      "yara_rules": []
+    },
+    {
+      "sha256": "12013662c71da69de977c04cd7021f13a70cf7bed4ca6c82acbc100464d4b0ef",
+      "capture_utc": "2026-12-04T00:46:00Z",
+      "campaign": "Mozi P2P (Mozi.a ARM)",
+      "directory": "06_KITFFB_Mozi_P2P",
+      "service_vector": "telnet / dht:6881",
+      "role": ["dht_bootstrap"],
+      "infrastructure": ["130.239.18.159:6881", "212.129.33.59:6881"],
+      "artifacts": ["06_KITFFB_Mozi_P2P/decompiled/Mozi_a_ARM/kitffb_arm_12013662.c"],
+      "yara_rules": []
+    },
+    {
+      "sha256": "bf634d4722e7cad7f44fa190bd05d66d63e5843b841f9680b00aee765df3addc",
+      "capture_utc": "2026-12-03T13:58:00Z",
+      "campaign": "STD000 v1 (ARMv7l)",
+      "directory": "04_STD000_DDoS_e_Miner",
+      "service_vector": "telnet / http:8085",
+      "role": ["c2", "staging"],
+      "infrastructure": ["77.239.124.124:8085"],
+      "artifacts": ["04_STD000_DDoS_e_Miner/decompiled/v1/std000_armv7l.c"],
+      "yara_rules": []
+    },
+    {
+      "sha256": "cc7c94765271c3243104cdf0531dab6e51ebbd28ad0e8f3be306caa563353a68",
+      "capture_utc": "2026-12-03T02:59:00Z",
+      "campaign": "Deathstar (smhfatty.sh)",
+      "directory": "03_Deathstar_Dropper",
+      "service_vector": "telnet / http",
+      "role": ["c2", "staging"],
+      "infrastructure": ["5.175.221.19:9982"],
+      "artifacts": ["03_Deathstar_Dropper/smhfatty.sh"],
+      "yara_rules": []
+    }
+  ]
+}
