@@ -1,0 +1,17 @@
+indicator,type,role,campaign,first_seen_utc,notes
+wowowcow.dns.army,domain,c2,02_Mirai_HTTP_Stager,2026-12-05T19:26Z,ChaCha20 C2 resolved to 77.239.124.166
+77.239.124.166,ipv4,c2|staging,02_Mirai_HTTP_Stager,2026-12-05T19:26Z,Serves /bins/arm7 and hosts ChaCha20 C2
+204.10.161.68,ipv4,c2|staging,13_Telnet_Zkd_Bot,2026-12-06T00:42Z,Serves /bot.arm7 and MRX3 C2 on TCP/8443
+93.115.172.195,ipv4,c2|scan_source,08_ADB_Android_Malware/06_Bk_Bkx,2026-12-06T03:08Z,ADB push operator + Beekeeper HTTP C2 :18443
+45.32.65.138,ipv4,mining_pool,08_ADB_Android_Malware/06_Bk_Bkx,2026-12-06T03:08Z,Stratum mining pool :3333
+77.239.124.124,ipv4,c2|staging,04_STD000_DDoS_e_Miner,2026-12-03T13:58Z,STD000 v1-v4 payload server :8085
+5.175.221.19,ipv4,c2|staging,03_Deathstar_Dropper,2026-12-03T02:59Z,Deathstar smhfatty.sh C2 :9982
+85.121.148.131,ipv4,staging|scan_source,12_Telnet_Kla_Dropper,2026-12-05T20:42Z,kla.sh 15-arch dropper
+82.147.84.96,ipv4,c2,08_ADB_Android_Malware/01_Hagaseca,2026-12-04T08:54Z,Hagaseca Android trojan C2
+test.hagaseca.com,domain,c2,08_ADB_Android_Malware/01_Hagaseca,2026-12-04T08:54Z,Hagaseca WebSocket C2
+dash-server.132546.xyz,domain,c2,11_SSH_Nezha_Agent_C2,2026-12-05T09:17Z,Nezha-rs RAT C2 :8007
+66.187.5.175,ipv4,c2,11_SSH_Nezha_Agent_C2,2026-12-05T09:17Z,Resolved IP for dash-server.132546.xyz
+45.207.157.28,ipv4,c2|staging,08_ADB_Android_Malware/02_Qkuys,2026-12-04T19:50Z,Qkuys 28-arch ADB botnet
+160.191.243.95,ipv4,c2|staging,08_ADB_Android_Malware/03_And_Most,2026-12-04T15:55Z,And_Most ADB dropper
+112.248.163.35,ipv4,staging|scan_source,06_KITFFB_Mozi_P2P,2026-12-04T05:48Z,Compromised router serving Mozi.m
+219.155.12.205,ipv4,scan_source,06_KITFFB_Mozi_P2P,2026-12-06T10:13Z,Compromised Telnet scanner dropping Mozi.m
