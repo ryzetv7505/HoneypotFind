@@ -1,13 +1,14 @@
 # 06 — Mozi P2P (`KITFFB`) — Guida alla lettura
 
-> **In parole semplici:** Botnet peer-to-peer decentralizzata: invece di usare un solo server C2 centrale, i dispositivi infetti comunicano tra loro tramite la rete **BitTorrent DHT**.
+> **In parole semplici:** Botnet peer-to-peer decentralizzata: i dispositivi infetti comunicano tramite rete **BitTorrent DHT** invece di usare un server C2 centrale.
 
-## 🧭 Da quale file iniziare?
+## 🧭 Codice pulito vs Dump Ghidra grezzo
 
 | Ordine | File | Difficoltà | Cosa trovi dentro |
 |---|---|---|---|
 | **1** | [INFO.md](INFO.md) | 🟢 Facile | Come funziona Mozi P2P, nodi DHT estratti e IoC |
-| **2** | [decompiled/Mozi_a_ARM/kitffb_arm_12013662.c](decompiled/Mozi_a_ARM/kitffb_arm_12013662.c) | 🟡 Medio | **`Mozi.a` (ARM)** — il file più leggibile per studiare il codice |
-| **3** | [decompiled/Mozi_m_MIPS_BigEndian/kitffb_mips_4293c1d8.c](decompiled/Mozi_m_MIPS_BigEndian/kitffb_mips_4293c1d8.c) | 🔴 Avanzato | **`Mozi.m` (MIPS Big-Endian)** decompresso da UPX |
+| **2** | [modules/mozi_a_core.c](modules/mozi_a_core.c) | 🟡 Medio | **Solo codice `Mozi.a` ARM (`155` funzioni)** — rimosso tutto il rumore `uClibc` |
+| **3** | [decompiled/Mozi_m_MIPS_BigEndian/kitffb_mips_4293c1d8.c](decompiled/Mozi_m_MIPS_BigEndian/kitffb_mips_4293c1d8.c) | 🔴 Avanzato | `Mozi.m` (MIPS Big-Endian) decompresso da UPX |
 
-> I campioni in `decompiled/` sono separati per architettura: [`Mozi_a_ARM/`](decompiled/Mozi_a_ARM/), [`Mozi_m_MIPS_BigEndian/`](decompiled/Mozi_m_MIPS_BigEndian/) e [`Mozi_m_MIPS_LittleEndian/`](decompiled/Mozi_m_MIPS_LittleEndian/).
+## 📂 Dump completi Ghidra (`decompiled/`)
+- [`Mozi_a_ARM/`](decompiled/Mozi_a_ARM/) (include `uClibc` completo) · [`Mozi_m_MIPS_BigEndian/`](decompiled/Mozi_m_MIPS_BigEndian/) · [`Mozi_m_MIPS_LittleEndian/`](decompiled/Mozi_m_MIPS_LittleEndian/)
