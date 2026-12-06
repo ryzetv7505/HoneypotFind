@@ -55,7 +55,9 @@ flowchart LR
 ## 🔍 IOC Feeds & Detection
 
 - [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Mirai-MRX3`, `Beekeeper ADB`, `Hagaseca`, `UFO Miner`, `kla.sh`)
-- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Plaintext C2 & staging IPv4 blocklist (`20` IPs)
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`20` IPs; see `ioc_classified.csv` for role separation)
+- [`ioc_feeds/ioc_classified.csv`](ioc_feeds/ioc_classified.csv) — Role-tagged IOCs (`c2`, `staging`, `scan_source`, `mining_pool`) with first-seen UTC timestamps
+- [`ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt`](ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) — Timestamped snapshot for `2026-12-06` captures (diff-friendly)
 - [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`3` domains)
 - [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`23` hashes)
 - [`c2_watch.json`](c2_watch.json) — Structured C2 & staging infrastructure watchlist
@@ -64,8 +66,31 @@ flowchart LR
 
 ---
 
-## ⚖️ Methodology, Production Usage & License
+## 📑 Sample Provenance & Correlation
 
-- **Static-Only Analysis:** Findings are produced via static reverse engineering (`Ghidra 11.4.3`, `jadx 1.5.7`, `readelf`, `strings`) without executing captured payloads. Reports should be treated as **threat-intelligence enrichment** alongside vendor feeds, not as a sole source of truth.
-- **Production SIEM Notice:** IoC feeds (`ioc_ips.txt`) include live botnet staging/scanner IPs that may belong to compromised consumer routers or rotating ISP leases. Always apply TTL expiration and allowlist checks before automated firewall blocking.
-- **License:** Released under the [MIT License](LICENSE) — free to reuse, integrate into SIEM/SOAR pipelines, and adapt in commercial or defensive workflows.
+> Original executable binaries are excluded via `.gitignore`, but every capture is published with its capture timestamp, exposed decoy service, threat role (`c2` vs `scan_source`), and original **SHA-256** hash for external correlation (VirusTotal / MalwareBazaar).
+
+| Capture Date (UTC) | Campaign / Family | Service / Vector | Source / Infrastructure (Role) | Original Sample SHA-256 |
+|---|---|---|---|---|
+| `2026-12-06 03:08` | **Beekeeper Stage-1** (`.bk`) | Android ADB (`5555/tcp`) | `93.115.172[.]195` (`c2 \| scan_source`) | `5ce0ecba24c121691fbfc0821bdafb2b6d24f54ea121b0801e3f23e0a909b789` |
+| `2026-12-06 03:08` | **Beekeeper XMRig ARM32** (`.bkx`) | Android ADB (`5555/tcp`) | `45.32.65[.]138:3333` (`mining_pool`) | `1517ce40463359b9c9503b5aa58c45821a0fcd047e19eb5a38e794d8d4444b1f` |
+| `2026-12-06 02:07` | **Wowowcow Mirai ARM7 `v5`** | Telnet / HTTP (`8080/tcp`) | `77.239.124[.]166` / `wowowcow[.]dns[.]army` (`c2 \| staging`) | `b17fb91f18f121fb218af7f4f6014b1d5e6d6f0ac0781c4269615c7179195919` |
+| `2026-12-06 00:42` | **Mirai-MRX v3** (`.zkd`) | Telnet / HTTP | `204.10.161[.]68:8443` (`c2 \| staging`) | `1e8f80b3d7392e3565f40f3bc92503b106cb11a60f6f26d921b4d46ac50c0d04` |
+| `2026-12-06 00:19` | **Wowowcow Mirai ARM7 `v4`** | Telnet / HTTP (`8080/tcp`) | `77.239.124[.]166` (`c2 \| staging`) | `9f425d4a808c6bc791e6bf65d7a6bb9209f489919434abb7b6cf919fe429af1e` |
+| `2026-12-05 22:29` | **Wowowcow Mirai ARM7 `v3`** | Telnet / HTTP (`8080/tcp`) | `77.239.124[.]166` (`c2 \| staging`) | `07186f4abeacea51df35cea5a621049a1cfdf0e0a718ecdc946103ca5db75698` |
+| `2026-12-05 20:42` | **Kla 15-Arch Dropper** (`kla.sh`) | Telnet / HTTP | `85.121.148[.]131` (`staging \| scan_source`) | `e822f5ecc9c6ca5e8bce8a3d97cfbddd65fe4ed05488e27f9390903163364524` |
+| `2026-12-05 20:27` | **Wowowcow Mirai ARM7 `v2`** | Telnet / HTTP (`8080/tcp`) | `77.239.124[.]166` (`c2 \| staging`) | `420a0da33d0530dfe4d5d027b66ceedc6bd2dac0e755fb789a96fa4be27f584b` |
+| `2026-12-05 19:26` | **Wowowcow Mirai ARM7 `v1`** | Telnet / HTTP (`8080/tcp`) | `77.239.124[.]166` (`c2 \| staging`) | `b741717cf459434a4eda585e196036d01d118ca44ac9979d1767e9a9c7cd5842` |
+| `2026-12-04 14:48` | **STD000 `v4`** (`armv7l`) | Telnet / HTTP (`8085/tcp`) | `77.239.124[.]124` (`c2 \| staging`) | `4b19e300398b453757ae1048e98c03456ffa12f6509b92a262994c24153c5f51` |
+| `2026-12-04 00:46` | **Mozi P2P (`Mozi.a` ARM)** | Telnet / DHT (`6881/udp`) | `130.239.18[.]159:6881` (`dht_bootstrap`) | `12013662c71da69de977c04cd7021f13a70cf7bed4ca6c82acbc100464d4b0ef` |
+| `2026-12-03 13:58` | **STD000 `v1`** (`armv7l`) | Telnet / HTTP (`8085/tcp`) | `77.239.124[.]124` (`c2 \| staging`) | `bf634d4722e7cad7f44fa190bd05d66d63e5843b841f9680b00aee765df3addc` |
+| `2026-12-03 02:59` | **Deathstar** (`smhfatty.sh`) | Telnet / HTTP | `5.175.221[.]19:9982` (`c2 \| staging`) | `cc7c94765271c3243104cdf0531dab6e51ebbd28ad0e8f3be306caa563353a68` |
+
+---
+
+## ⚖️ Methodology, Production Usage & Governance
+
+- **Scope & Limitations ([SCOPE.md](SCOPE.md)):** Supplemental static threat-intel dataset — **not** an enterprise SLA feed, **not** third-party validated, and **not** a replacement for commercial/CERT feeds.
+- **Static-Only Analysis:** Findings are produced via static reverse engineering (`Ghidra 11.4.3`, `jadx 1.5.7`, `readelf`, `strings`) without executing captured payloads.
+- **Production SIEM Notice:** Always apply TTL expiration and allowlist checks to `scan_source` IPs (many are compromised consumer routers).
+- **Governance:** [LICENSE](LICENSE) (MIT) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)

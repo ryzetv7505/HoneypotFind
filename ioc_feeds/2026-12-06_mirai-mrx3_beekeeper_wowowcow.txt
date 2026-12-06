@@ -1,0 +1,25 @@
+# HoneypotFind Timestamped IOC Feed — 2026-12-06 (UTC)
+# Campaigns: wowowcow v3-v5 (ARM7 Mirai ChaCha20), Mirai-MRX3 (.zkd), Beekeeper (ADB XMRig)
+# Roles: [c2] [staging] [scan_source] [mining_pool] [payload_sha256]
+
+[c2]
+77.239.124.166
+wowowcow.dns.army
+204.10.161.68
+93.115.172.195
+
+[staging / scan_source]
+77.239.124.166
+204.10.161.68
+93.115.172.195
+
+[mining_pool]
+45.32.65.138
+
+[payload_sha256]
+07186f4abeacea51df35cea5a621049a1cfdf0e0a718ecdc946103ca5db75698  # wowowcow v3 ARM7
+9f425d4a808c6bc791e6bf65d7a6bb9209f489919434abb7b6cf919fe429af1e  # wowowcow v4 ARM7
+b17fb91f18f121fb218af7f4f6014b1d5e6d6f0ac0781c4269615c7179195919  # wowowcow v5 ARM7
+1e8f80b3d7392e3565f40f3bc92503b106cb11a60f6f26d921b4d46ac50c0d04  # Mirai-MRX3 (.zkd) ARM7
+5ce0ecba24c121691fbfc0821bdafb2b6d24f54ea121b0801e3f23e0a909b789  # Beekeeper stage-1 (.bk)
+1517ce40463359b9c9503b5aa58c45821a0fcd047e19eb5a38e794d8d4444b1f  # Beekeeper XMRig ARM32 (.bkx)
