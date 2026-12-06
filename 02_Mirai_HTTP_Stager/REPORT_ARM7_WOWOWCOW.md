@@ -73,3 +73,14 @@ L'attaccante (`77.239.124.166:8080/bins/arm7`) ha distribuito una nuova build (`
   2. **CPU & ARM sub-arch fingerprinting**: nuova `FUN_0005ab68` (`sys_sched_getaffinity`, `r7=0xf2`) per contare i core CPU + ~16 `strstr` su `/proc/cpuinfo` (`Cortex-A5/A7/A8/A9/A15/A17`, `ARM1176`, `ARM926`, `ARM7TDMI`, `XScale`, `v7l/v6l/v5l/v4l`); sostituito `arm4e` con `arm4o`/`arm5o` in `FUN_00051110`.
   3. **Dropper hex-echo più resiliente**: ricerca automatica di una directory scrivibile (`for d in /var /var/tmp /dev /dev/shm /data /etc /mnt /tmp; do [ -w "$d" ] && cd "$d" && break; done; cp /bin/echo .f ...`, `0x15420`).
   4. **Killer self-exclusion & watchdog**: `FUN_000615ec` esclude `/var/.` dal killer `FUN_00046444` (evita di terminare `/var/.f`), ed entrambi i killer (`FUN_00047e84`, `FUN_000484a4`) verificano `getppid() != 1` (`FUN_00063928`) per terminare se il processo padre muore.
+
+---
+
+## 8. Rebuild v3–v5 (`2026-12-05T22:29` – `2026-12-06T02:07 UTC`)
+L'operatore (`77.239.124[.]166:8080/bins/arm7`) ha rilasciato **tre ulteriori ricompilazioni** in ~4 ore (stessa toolchain `Clang 18.1.6` / `zig-bootstrap`, stessa S-box RC4+LFSR `0xd800a4`):
+
+| Build | Timestamp (UTC) | Size | SHA-256 | Novità principali |
+|---|---|---|---|---|
+| **v3** | `2026-12-05 22:29` | `280.140 B` | `07186f4abeacea51df35cea5a621049a1cfdf0e0a718ecdc946103ca5db75698` | Fallback directory scrivibili (`/var` → `/tmp` → `/dev`), `/tmp/.lg`, marker `JOINED` |
+| **v4** | `2026-12-06 00:19` | `290.184 B` | `9f425d4a808c6bc791e6bf65d7a6bb9209f489919434abb7b6cf919fe429af1e` | Scansione 16 directory scrivibili (`for d in /tmp /var/tmp ...`), fingerprint ELF via `od -An -tx1 -N24 /bin/busybox` (`A''H_DONE`), `cortex-a8`, killer `/dev/watchdog*` |
+| **v5** | `2026-12-06 02:07` | `311.104 B` | `b17fb91f18f121fb218af7f4f6014b1d5e6d6f0ac0781c4269615c7179195919` | **Suite completa di persistenza Linux** (`decompiled/b17fb91f18f121fb_arm7.c`, `31.592` righe): `/var/spool/cron/crontabs` & `/etc/crontabs/root` (`*/10 * * * *`), `/etc/systemd/system` (`Description=system-update`), `/etc/supervisor/conf.d` & `/etc/supervisord.d`, `/etc/init.d/rcS`, `/etc/inittab`, `/etc/profile.d`, `/etc/rc.local`, `/dev/shm/.ofxwd`, `/proc/self/exe` self-copy, watchdog esteso (`/dev/misc/watchdog`, `/dev/watchdog0.wdt`, `/dev/wdt`) |
