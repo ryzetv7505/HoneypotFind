@@ -6,6 +6,7 @@
 [![SOC Dashboard](https://img.shields.io/badge/SOC%20Dashboard-Live-10b981?style=for-the-badge&logo=cloudflare&logoColor=white)](https://honeypot.astrodevx.xyz/)
 [![Static RE](https://img.shields.io/badge/RE-Ghidra%2011.4.3%20%7C%20jadx%201.5.7-ef4444?style=for-the-badge)](https://ghidra-sre.org/)
 [![Policy](https://img.shields.io/badge/Binaries-Excluded%20(Safe)-6366f1?style=for-the-badge)](#disclaimer)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
 
 **Forensic reports, Indicators of Compromise (IOCs), and statically decompiled source code** from **AEGIS // SENTINEL**, curated by **Astrodevx (`ryzetv7505`)**.
 
@@ -61,3 +62,11 @@ flowchart LR
 - [`c2_watch.json`](c2_watch.json) — Structured C2 & staging infrastructure watchlist
 - [`c2_watch.jsonl`](c2_watch.jsonl) — Append-only IOC event stream
 - [`LEGGIMI.md`](LEGGIMI.md) — Italian archive overview
+
+---
+
+## ⚖️ Methodology, Production Usage & License
+
+- **Static-Only Analysis:** Findings are produced via static reverse engineering (`Ghidra 11.4.3`, `jadx 1.5.7`, `readelf`, `strings`) without executing captured payloads. Reports should be treated as **threat-intelligence enrichment** alongside vendor feeds, not as a sole source of truth.
+- **Production SIEM Notice:** IoC feeds (`ioc_ips.txt`) include live botnet staging/scanner IPs that may belong to compromised consumer routers or rotating ISP leases. Always apply TTL expiration and allowlist checks before automated firewall blocking.
+- **License:** Released under the [MIT License](LICENSE) — free to reuse, integrate into SIEM/SOAR pipelines, and adapt in commercial or defensive workflows.
