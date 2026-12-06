@@ -1,0 +1,12 @@
+# YARA Detection Rules
+
+| File | Famiglie coperte |
+|---|---|
+| [mirai_chacha20_wowowcow.yar](mirai_chacha20_wowowcow.yar) | `Mirai_Custom_ChaCha20_Wowowcow_ARM7` (`Clang 18` / `zig-bootstrap` / `expand 32-byte k`) |
+| [mirai_mrx3_and_beekeeper.yar](mirai_mrx3_and_beekeeper.yar) | `Mirai_MRX3_ARM7_Zkd` (`.zkd`) + `Beekeeper_ADB_XMRig_Stage1` (`.bk`) |
+| [android_adb_malware.yar](android_adb_malware.yar) | `Hagaseca`, `UFO Miner`, `Qkuys`, `And_Most` |
+| [shell_droppers.yar](shell_droppers.yar) | `Shell_Dropper_Kla_15Arch`, dropper multi-architettura |
+
+```bash
+yara -r yara/ /path/to/samples/
+```
