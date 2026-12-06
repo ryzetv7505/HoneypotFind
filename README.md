@@ -34,27 +34,28 @@ flowchart LR
 | Directory | Family / Campaign | Vector / Protocol | Artifacts Included |
 |---|---|---|---|
 | [`01_Mirai_Echo_Loader/`](01_Mirai_Echo_Loader) | **Mirai Echo Loader** | Telnet inline hex ELF | Reports, session logs, decompiled `.c` |
-| [`02_Mirai_HTTP_Stager/`](02_Mirai_HTTP_Stager) | **Mirai HTTP Stager & ChaCha20 Bot (`wowowcow.dns.army`)** | Telnet / HTTP `:8080` | `stager_arm.c`, `stager_x86.c`, `b741717cf459434a_arm7.c`, [REPORT](02_Mirai_HTTP_Stager/REPORT_ARM7_WOWOWCOW.md) |
+| [`02_Mirai_HTTP_Stager/`](02_Mirai_HTTP_Stager) | **Mirai HTTP Stager & ChaCha20 Bot (`wowowcow.dns.army`)** | Telnet / HTTP `:8080` | `stager_arm.c`, `stager_x86.c`, `b741717cf459434a_arm7.c`, `b17fb91f18f121fb_arm7.c` (`v1`–`v5`), [REPORT](02_Mirai_HTTP_Stager/REPORT_ARM7_WOWOWCOW.md) |
 | [`03_Deathstar_Dropper/`](03_Deathstar_Dropper) | **Deathstar Dropper** (`smhfatty.sh`) | Multi-arch shell | Shell dropper & analysis |
 | [`04_STD000_DDoS_e_Miner/`](04_STD000_DDoS_e_Miner) | **STD000 DDoS & Miner** (`v1`–`v4`) | IoT / Telnet | Reports & decompiled `.c` |
 | [`05_Docker_CryptoMiner_XMRig/`](05_Docker_CryptoMiner_XMRig) | **XMRig Cryptominer** | Docker API `:2375` | Container abuse forensics |
 | [`06_KITFFB_Mozi_P2P/`](06_KITFFB_Mozi_P2P) | **Mozi P2P** (`Mozi.a` / `Mozi.m`) | IoT + DHT bootstrap | ARM/MIPS decompiled `.c` & DHT IOCs |
 | [`07_Web29c_Botnet/`](07_Web29c_Botnet) | **Web29c Botnet** | IoT / HTTP | Reports & decompiled `.c` |
-| [`08_ADB_Android_Malware/`](08_ADB_Android_Malware) | **Android ADB Botnets & Trojans** | ADB `:5555` | `Hagaseca` (Stage 1+2 Java + decoded strings), `Qkuys` 28-arch, `Most`, `Scrcpy`, `UFO Miner` |
+| [`08_ADB_Android_Malware/`](08_ADB_Android_Malware) | **Android ADB Botnets & Trojans** | ADB `:5555` | `Hagaseca` (Stage 1+2 Java), `Qkuys` 28-arch, `Most`, `Scrcpy`, `UFO Miner`, `Beekeeper` (`BEEWAVE1` + XMRig) |
 | [`09_Nuovo_Stager_880B/`](09_Nuovo_Stager_880B) | **880B ELF Stager** | Telnet | Decompiled `.c` & analysis |
 | [`10_Docker_Escape_e_HTTP_Droppers/`](10_Docker_Escape_e_HTTP_Droppers) | **Docker Escape & HTTP Droppers** | Docker API `:2375` | Payloads & forensics |
 | [`11_SSH_Nezha_Agent_C2/`](11_SSH_Nezha_Agent_C2) | **Nezha-rs Agent** (`agent2.sh`) | SSH | C2 telemetry & scripts |
 | [`12_Telnet_Kla_Dropper/`](12_Telnet_Kla_Dropper) | **Kla 15-Arch Dropper** (`kla.sh`) | Telnet / HTTP | Shell dropper & IOCs (`85.121.148.131`) |
+| [`13_Telnet_Zkd_Bot/`](13_Telnet_Zkd_Bot) | **Mirai-MRX v3 Bot** (`.zkd`, `MRX3` C2) | Telnet / HTTP | Unstripped ARM7 decompiled `.c`, `MRX3` crypto & IOCs (`204.10.161.68:8443`) |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
 
 ## 🔍 IOC Feeds & Detection
 
-- [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Hagaseca`, `UFO Miner`, `kla.sh`)
-- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Plaintext C2 & staging IPv4 blocklist (`17` IPs)
+- [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Mirai-MRX3`, `Beekeeper ADB`, `Hagaseca`, `UFO Miner`, `kla.sh`)
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Plaintext C2 & staging IPv4 blocklist (`20` IPs)
 - [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`3` domains)
-- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`17` hashes)
+- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`23` hashes)
 - [`c2_watch.json`](c2_watch.json) — Structured C2 & staging infrastructure watchlist
 - [`c2_watch.jsonl`](c2_watch.jsonl) — Append-only IOC event stream
 - [`LEGGIMI.md`](LEGGIMI.md) — Italian archive overview
