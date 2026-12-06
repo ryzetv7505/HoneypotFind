@@ -14,7 +14,7 @@
 
 ## 📂 Dump completi Ghidra (`decompiled/`)
 *(File integrali da ~30.000 righe ciascuno, includono anche le librerie statiche `musl` — aprili solo se vuoi fare diff completo tra versioni):*
-- [`decompiled/stager_arm.c`](decompiled/stager_arm.c) / [`stager_x86.c`](decompiled/stager_x86.c) — Piccoli stager HTTP iniziali
-- [`decompiled/b741717cf459434a_arm7.c`](decompiled/b741717cf459434a_arm7.c) — **v1** (`275 KB`, prima cattura)
-- [`decompiled/420a0da33d0530df_arm7.c`](decompiled/420a0da33d0530df_arm7.c) — **v2** (`278 KB`, +CPU fingerprinting & `/var/.` self-exclusion)
-- [`decompiled/b17fb91f18f121fb_arm7.c`](decompiled/b17fb91f18f121fb_arm7.c) — **v5** (`311 KB`, +persistenza completa `cron`/`systemd`/`supervisord`)
+- [`decompiled/01_stager_arm/`](decompiled/01_stager_arm/) & [`02_stager_x86/`](decompiled/02_stager_x86/) — Piccoli stager HTTP iniziali
+- [`decompiled/03_wowowcow_v1_b741717c/`](decompiled/03_wowowcow_v1_b741717c/) — **v1** (`275 KB`, prima cattura)
+- [`decompiled/04_wowowcow_v2_420a0da3/`](decompiled/04_wowowcow_v2_420a0da3/) — **v2** (`278 KB`, +CPU fingerprinting & `/var/.` self-exclusion)
+- [`decompiled/05_wowowcow_v5_b17fb91f/`](decompiled/05_wowowcow_v5_b17fb91f/) — **v5** (`311 KB`, +persistenza completa `cron`/`systemd`/`supervisord`)
