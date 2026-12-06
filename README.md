@@ -31,6 +31,8 @@ flowchart LR
 
 ## 📂 Captured Malware Families
 
+> **🧭 New to malware analysis?** Open any family folder below to see its beginner guide (`README.md`) with difficulty badges (`🟢 Easy` / `🟡 Medium` / `🔴 Advanced`). For large C botnets ([`02_Mirai_HTTP_Stager/modules/`](02_Mirai_HTTP_Stager/modules) and [`13_Telnet_Zkd_Bot/modules/`](13_Telnet_Zkd_Bot/modules)), key routines (`C2`, `Crypto`, `DDoS`, `Scanner`, `Persistence`) are pre-split into clean readable `.c` files without `libc` noise.
+
 | Directory | Family / Campaign | Vector / Protocol | Artifacts Included |
 |---|---|---|---|
 | [`01_Mirai_Echo_Loader/`](01_Mirai_Echo_Loader) | **Mirai Echo Loader** | Telnet inline hex ELF | Reports, session logs, decompiled `.c` |
