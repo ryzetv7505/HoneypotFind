@@ -60,7 +60,12 @@
         else nohup $P/.a4m2 -p 23448 >/dev/null 2>&1 & fi ); \
     done; fi
   ```
-- **Ondata 2 (file sentinella `M=/var/tmp/.a4m2.23448`)**: sostituisce `if ! pgrep -f 'a4m2 -p 23448'` con `M=/var/tmp/.a4m2.23448; if [ ! -f $M ]; then pkill -f '[.]a4m -p 23448' ...` per evitare riavvii ripetuti su container minimali privi di `pgrep`.
+- **Ondata 2 (file sentinella `M=/var/tmp/.a4m2.23448`)**: sostituisce `if ! pgrep -f 'a4m2 -p 23448'` con `M=/var/tmp/.a4m2.23448; if [ ! -f $M ]; then pkill -f '[.]a4m -p 23448' ...` + healthcheck `elif ! bash -c 'exec 3<>/dev/tcp/127.0.0.1/23448'`.
+- **Analisi operativa del dropper**:
+  - **Bug `pgrep -f` nell'Ondata 1**: `cron` esegue il job tramite `sh -c "<riga>"`, che contiene già la stringa `a4m2 -p 23448`. `pgrep -f` matcha la shell di cron stessa, rendendo `! pgrep` sempre falso e bloccando il download. Questo spiega il passaggio (22 minuti dopo) al file sentinella `/var/tmp/.a4m2.23448` e l'uso delle parentesi quadre `[.]a4m` per evitare il self-match.
+  - **Iterazione precedente (`.a4m`)**: `pkill -f 'a4m -p 23448'` / `'[.]a4m -p 23448'` mira a sostituire una versione anteriore della stessa campagna (utile come pivot di threat hunting).
+  - **Efficacia dei percorsi cron (spray-and-pray)**: `/var/spool/cron/root` (RHEL) e `/var/spool/cron/crontabs/root` (Debian/Ubuntu) sono crontab utente e rifiutano il campo username `root` nella riga `* * * * * root ...`; inoltre Debian/Ubuntu richiede permessi `0600` su `crontabs/` mentre Redis `SAVE` crea file `0644`. L'unico vettore realmente efficace è **`/etc/cron.d/a4hunt`** (nome senza punti, altrimenti ignorato da `cron.d`), e solo se Redis gira come `root`.
+  - **Ciclo sulle 6 directory**: copia ed esegue `.a4m2` in `/var/tmp`, `/root`, `/opt`, `/usr/local/bin`, `/dev/shm`, `/tmp`. Solo la prima istanza riesce a fare `bind()` su `0.0.0.0:23448`; le altre 5 terminano subito con `EADDRINUSE` (ridondanza su disco, non 6 listener attivi).
 - **Impatto**: `microsocks` viene avviato **senza `-u` né `-P`**, esponendo un **proxy SOCKS5 non autenticato su `0.0.0.0:23448`** (proxyjacking / anonimizzazione traffico).
 
 ---
@@ -105,18 +110,23 @@ Il binario non è strippato: tutte le 22 funzioni/simboli applicativi occupano s
 
 | Tipo | Indicatore | Ruolo |
 |---|---|---|
-| IPv4 | `54.86.87[.]30` | Staging HTTP (`:8899`) e scanner Redis (`:6379`) |
+| IPv4 | `54.86.87[.]30` | Staging HTTP (`8899/tcp`) e scanner Redis (`6379/tcp`) |
 | PTR | `ec2-54-86-87-30.compute-1.amazonaws.com` | Infrastruttura AWS EC2 (`us-east-1`) |
-| URL | `hxxp://54.86.87[.]30:8899/microsocks` | Distribuzione binario `microsocks` |
+| URL / Porta | `hxxp://54.86.87[.]30:8899/microsocks` (`8899/tcp`) | Distribuzione binario `microsocks` |
+| HTTP Banner | `Server: a4 Python/3.10.12` (body `/` = `a4`) | Server staging custom su `:8899` |
 | SHA-256 | `f3a9f3c62cf1fb3756996f6aa02aec4a83b31e84a11ff28987db912d527fc7a0` | Binario ELF x86-64 statico |
-| Artefatti host | `/etc/cron.d/a4hunt`, `/var/tmp/.a4m2`, `/var/tmp/.a4m2.23448`, porta `23448/tcp` | Persistenza cron e proxy SOCKS5 |
+| Redis Key | `a4x` | Chiave usata per scrivere i payload cron via `SET a4x` |
+| Artefatti host | `/etc/cron.d/a4hunt`, `/var/tmp/.a4m2`, `/var/tmp/.a4m2.23448`, `.a4m` (v1), `23448/tcp` | Persistenza cron, sentinel/dropper e proxy SOCKS5 |
 
 ### MITRE ATT&CK
 - **`T1190`** (Exploit Public-Facing Application) — Redis esposto senza autenticazione.
-- **`T1053.003`** (Scheduled Task/Job: Cron) — `CONFIG SET dir` + `SAVE` in `/etc/cron.d/a4hunt` e `/var/spool/cron/root`.
-- **`T1090.001`** (Internal Proxy) — Deploy di proxy SOCKS5 aperto (`microsocks -p 23448`).
-- **`T1036.005`** (Masquerading) — Binario copiato come `.a4m2` in 6 directory (`/var/tmp`, `/root`, `/opt`, `/usr/local/bin`, `/dev/shm`, `/tmp`).
+- **`T1053.003`** (Scheduled Task/Job: Cron) — `CONFIG SET dir /etc/cron.d` + `SAVE` su `a4hunt`.
+- **`T1105`** (Ingress Tool Transfer) — Download del binario da `:8899/microsocks` via `wget`/`curl`.
+- **`T1059.004`** (Command and Scripting Interpreter: Unix Shell) — Esecuzione dropper e healthcheck `/dev/tcp` via `/bin/sh` e `bash`.
+- **`T1564.001`** (Hide Artifacts: Hidden Files and Directories) — Dotfile `.a4m2`, `.a4m2.23448` e `.a4m` (v1) in 6 directory di sistema.
+- **`T1496`** (Resource Hijacking) — Proxyjacking tramite `microsocks` aperto su `0.0.0.0:23448`.
 
 ### Hardening & Detection
-- Vincolare Redis a `127.0.0.1`, impostare `requirepass` / ACL e rinominare/disabilitare `CONFIG` (`rename-command CONFIG ""`).
-- Applicare la regola YARA [`../yara/redis_a4hunt_microsocks.yar`](../yara/redis_a4hunt_microsocks.yar).
+- Non eseguire Redis come `root`, mantenere `protected-mode yes`, vincolare a `127.0.0.1`, impostare `requirepass` / ACL e disabilitare `CONFIG` (`rename-command CONFIG ""`).
+- **YARA**: [`../yara/redis_a4hunt_microsocks.yar`](../yara/redis_a4hunt_microsocks.yar).
+- **Network Detection**: monitorare `CONFIG SET dir /etc/cron.d` su `6379/tcp`, connessioni in uscita da host Redis verso `8899/tcp` e handshake SOCKS5 in ingresso (`05 01 00`) su `23448/tcp`.

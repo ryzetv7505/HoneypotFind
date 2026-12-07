@@ -11,6 +11,6 @@
 | **3** | [modules/02_socks5_handshake_and_relay.c](modules/02_socks5_handshake_and_relay.c) | 🟢 Facile | Macchina a stati SOCKS5 RFC 1928 (`handshake`), relay TCP `poll()` (`copyloop`) e whitelist IP |
 | **4** | [modules/03_server_and_sblist.c](modules/03_server_and_sblist.c) | 🟢 Facile | Helper di rete (`server_setup`, `resolve`, `bindtoip`) e struttura `sblist_*` |
 
-## 📂 Disassemblato completo applicativo (`decompiled/`)
-- [`decompiled/microsocks_user_code.asm`](decompiled/microsocks_user_code.asm) — 🟡 Medio (`1.497` righe, disassemblato Intel x86-64 delle sole 18 funzioni utente `0x401880`–`0x402fa0`, già depurato dagli `1,19 MB` di `glibc` statica).
+## 📂 Disassemblato completo applicativo (`disasm/`)
+- [`disasm/microsocks_user_code.asm`](disasm/microsocks_user_code.asm) — 🟡 Medio (`1.497` righe, disassemblato Intel x86-64 delle sole 18 funzioni utente `0x401880`–`0x402fa0`, già depurato dagli `1,19 MB` di `glibc` statica).
 - Regola YARA dedicata: [`../yara/redis_a4hunt_microsocks.yar`](../yara/redis_a4hunt_microsocks.yar).

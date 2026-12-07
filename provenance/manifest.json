@@ -23,7 +23,7 @@
         "14_Redis_Microsocks_Proxy/modules/01_main_and_cli.c",
         "14_Redis_Microsocks_Proxy/modules/02_socks5_handshake_and_relay.c",
         "14_Redis_Microsocks_Proxy/modules/03_server_and_sblist.c",
-        "14_Redis_Microsocks_Proxy/decompiled/microsocks_user_code.asm"
+        "14_Redis_Microsocks_Proxy/disasm/microsocks_user_code.asm"
       ],
       "yara_rules": [
         "yara/redis_a4hunt_microsocks.yar"
