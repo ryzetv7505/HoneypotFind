@@ -35,7 +35,7 @@ Tentativi	3 (pull + create)
 Image	metal3d/xmrig
 Pool	gulf.moneroocean.stream:10001
 Wallet	45zFhGRUgZNWPMMv7e6CLC6iZi9EmuauXd1nTGB4AXd1iZLc1NFLP44gk6agwoHR8piM1gULZvE7CeUopwzZpjNCRo4iaL5
-Rig-ID	<IP-SENSORE> (il tuo IP)
+Rig-ID	<IP-SENSORE> (IP del sensore)
 Threads	2, CPU priority 2, RestartPolicy: always
 Classificazione	Cryptominer persistente
 Nota	Stesso /24 del Telnet brute-force (176.65.149.113). Ieri ha fatto 10 host escape + 8 deploy SCADA, oggi torna con il miner "standard".
