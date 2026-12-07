@@ -11,6 +11,7 @@
 | **3** | [modules/02_socks5_handshake_and_relay.c](modules/02_socks5_handshake_and_relay.c) | 🟢 Facile | Macchina a stati SOCKS5 RFC 1928 (`handshake`), relay TCP `poll()` (`copyloop`) e whitelist IP |
 | **4** | [modules/03_server_and_sblist.c](modules/03_server_and_sblist.c) | 🟢 Facile | Helper di rete (`server_setup`, `resolve`, `bindtoip`) e struttura `sblist_*` |
 | **5** | [modules/04_wave3_stager.sh](modules/04_wave3_stager.sh) | 🟢 Facile | Stager dinamico Ondata 3 servito da `/d?p=23448` (`17:02Z`, `523 B`, defangato) |
+| **6** | [modules/05_wave4_stager.sh](modules/05_wave4_stager.sh) | 🟢 Facile | Stager dinamico Ondata 4 servito da `/d?p=23448` (`18:51Z`, `1,006 B`, PIDfile + check size, defangato) |
 
 ## 📂 Disassemblato completo applicativo (`disasm/`)
 - [`disasm/microsocks_user_code.asm`](disasm/microsocks_user_code.asm) — 🟡 Medio (`1.497` righe, disassemblato Intel x86-64 delle sole 18 funzioni utente `0x401880`–`0x402fa0`, già depurato dagli `1,19 MB` di `glibc` statica).

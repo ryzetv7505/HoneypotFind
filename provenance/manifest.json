@@ -6,6 +6,27 @@
   "notes": "Static-only defensive threat-intelligence manifest. Compiled binaries are excluded via .gitignore; SHA-256 hashes allow external correlation.",
   "samples": [
     {
+      "sha256": "64a1e3e32d2370e8bbe428dd13cd5b114bc183a3456c67b5ce87b3b9515e5c0e",
+      "capture_utc": "2026-12-07T18:51:20Z",
+      "campaign": "Redis a4hunt / .a4m2 Wave-4 Stager (/d?p=23448)",
+      "directory": "14_Redis_Microsocks_Proxy",
+      "service_vector": "redis:6379 -> http:8899/d?p=23448",
+      "role": [
+        "c2",
+        "staging"
+      ],
+      "infrastructure": [
+        "54.86.87.30:8899"
+      ],
+      "artifacts": [
+        "14_Redis_Microsocks_Proxy/INFO.md",
+        "14_Redis_Microsocks_Proxy/modules/05_wave4_stager.sh"
+      ],
+      "yara_rules": [
+        "yara/redis_a4hunt_microsocks.yar"
+      ]
+    },
+    {
       "sha256": "6e31b0b992be26ea1312473ebe5d1164e400f4dc077c258f084f21a7685f7ec8",
       "capture_utc": "2026-12-07T17:02:43Z",
       "campaign": "Redis a4hunt / .a4m2 Wave-3 Stager (/d?p=23448)",
