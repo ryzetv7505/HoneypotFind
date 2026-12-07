@@ -8,6 +8,8 @@ Un attaccante ha effettuato brute-force SSH (`104.244.79.113`, `AS53667 FranTech
 - **Server C2 (`NZ_SERVER`)**: **`dash-server.132546.xyz:8007`** → **`66.187.5.175:8007`** (`NZ_TLS=false`)
 - **Server payload (`--download-base`)**: **`http://sock-server.132546.xyz/nezha/v2.1.0`** → **`208.75.135.248`**
 - **Script dropper**: `https://raw.githubusercontent.com/nezha-rs/agent-rust/main/agent2.sh`
+- **Repository upstream osservato**: `https://github.com/nezha-rs/nezha-rs` (`nezha-rs/agent-rust`)
+- **Seconda cattura (`2026-12-06 23:48:09 UTC`)**: stesso IP (`104.244.79.113`) e stesso comando `wget`; file salvato in quarantena con identico SHA-256 (`88024f63...`).
 - **Credenziali / Bot estratti dal comando**:
   - `NZ_CLIENT_SECRET`: `LluIEPW4YELMU0q73fVmuGftFqao4C3j`
   - `TG_BOT_TOKEN`: `8852603513:AAFNtQq38ZwzTRl4s2OuqV4JgxbzTtYLNtQ`
