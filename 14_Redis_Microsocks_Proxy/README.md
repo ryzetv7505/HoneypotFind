@@ -1,11 +1,16 @@
-# 14 — Redis `a4hunt` / `.a4m2` (`microsocks` Proxyjacking)
+# 14 — Redis `a4hunt` / `.a4m2` (`microsocks` Proxyjacking) — Guida alla lettura
 
-- **Vettore**: Redis (`6379/tcp`) `CONFIG SET dir` + `SAVE` (cronjob `/etc/cron.d/a4hunt`, `/var/spool/cron/root`)
-- **Staging / Sorgente**: `54.86.87.30:8899/microsocks` (`ec2-54-86-87-30.compute-1.amazonaws.com`)
-- **Campione**: ELF x86-64 statico, **not stripped**, `1,200,264 B`, SHA-256 `f3a9f3c62cf1fb3756996f6aa02aec4a83b31e84a11ff28987db912d527fc7a0`
-- **Scopo**: Deploy di proxy SOCKS5 aperto (`microsocks` rinominato `.a4m2`) sulla porta `23448/tcp`
+> **In parole semplici:** Un attaccante sfrutta Redis esposto su `:6379` per scrivere cronjob di persistenza (`/etc/cron.d/a4hunt`, `/var/spool/cron/root`) e scaricare una build statica x86-64 **non strippata** di `microsocks` da un'istanza AWS EC2 (`54.86.87[.]30:8899`), avviandolo come **proxy SOCKS5 aperto** sulla porta `23448/tcp` (mascherato come `.a4m2`).
 
-### Contenuto
-- [`REPORT.md`](REPORT.md) — Analisi completa della catena Redis, evoluzione delle 2 ondate e mitigazioni
-- [`modules/01_symbol_map_and_behavior.md`](modules/01_symbol_map_and_behavior.md) — Mappa pulita delle 18 funzioni applicative (separata da glibc statica)
-- [`decompiled/microsocks_user_code.asm`](decompiled/microsocks_user_code.asm) — Disassemblato Intel x86-64 delle sole funzioni applicative (`1,497` righe)
+## 🧭 Da quale file iniziare? (Moduli puliti, senza `glibc`)
+
+| Ordine | File | Difficoltà | Cosa trovi dentro |
+|---|---|---|---|
+| **1** | [INFO.md](INFO.md) | 🟢 Facile | Scheda forense completa: hash, timeline Redis (2 ondate), mappa 22 simboli, stringhe `.rodata`, IoC e mitigazioni |
+| **2** | [modules/01_main_and_cli.c](modules/01_main_and_cli.c) | 🟢 Facile | `main()` (`0x401880`), parsing CLI `:1qb:t:i:p:u:P:w:`, `zero_arg()` e loop `pthread_create` |
+| **3** | [modules/02_socks5_handshake_and_relay.c](modules/02_socks5_handshake_and_relay.c) | 🟢 Facile | Macchina a stati SOCKS5 RFC 1928 (`handshake`), relay TCP `poll()` (`copyloop`) e whitelist IP |
+| **4** | [modules/03_server_and_sblist.c](modules/03_server_and_sblist.c) | 🟢 Facile | Helper di rete (`server_setup`, `resolve`, `bindtoip`) e struttura `sblist_*` |
+
+## 📂 Disassemblato completo applicativo (`decompiled/`)
+- [`decompiled/microsocks_user_code.asm`](decompiled/microsocks_user_code.asm) — 🟡 Medio (`1.497` righe, disassemblato Intel x86-64 delle sole 18 funzioni utente `0x401880`–`0x402fa0`, già depurato dagli `1,19 MB` di `glibc` statica).
+- Regola YARA dedicata: [`../yara/redis_a4hunt_microsocks.yar`](../yara/redis_a4hunt_microsocks.yar).
