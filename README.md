@@ -48,6 +48,7 @@ flowchart LR
 | [`11_SSH_Nezha_Agent_C2/`](11_SSH_Nezha_Agent_C2) | **Nezha-rs Agent** (`agent2.sh`) | SSH | C2 telemetry & scripts |
 | [`12_Telnet_Kla_Dropper/`](12_Telnet_Kla_Dropper) | **Kla 15-Arch Dropper** (`kla.sh`) | Telnet / HTTP | Shell dropper & IOCs (`85.121.148.131`) |
 | [`13_Telnet_Zkd_Bot/`](13_Telnet_Zkd_Bot) | **Mirai-MRX v3 Bot** (`.zkd`, `MRX3` C2) | Telnet / HTTP | Unstripped ARM7 decompiled `.c`, `MRX3` crypto & IOCs (`204.10.161.68:8443`) |
+| [`14_Redis_Microsocks_Proxy/`](14_Redis_Microsocks_Proxy) | **Redis `a4hunt` / `.a4m2` (`microsocks`)** | Redis `:6379` | Static x86-64 ELF (`1.2 MB`, unstripped), 18-fn disassembly, SOCKS5 `:23448` proxyjacking (`54.86.87.30:8899`) |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
