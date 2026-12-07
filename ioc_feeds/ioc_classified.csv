@@ -15,3 +15,12 @@ dash-server.132546.xyz,domain,c2,11_SSH_Nezha_Agent_C2,2026-12-05T09:17Z,Nezha-r
 160.191.243.95,ipv4,c2|staging,08_ADB_Android_Malware/03_And_Most,2026-12-04T15:55Z,And_Most ADB dropper
 112.248.163.35,ipv4,staging|scan_source,06_KITFFB_Mozi_P2P,2026-12-04T05:48Z,Compromised router serving Mozi.m
 219.155.12.205,ipv4,scan_source,06_KITFFB_Mozi_P2P,2026-12-06T10:13Z,Compromised Telnet scanner dropping Mozi.m
+185.178.47.172,ipv4,c2|staging,redis_6379_cron_dropper,2026-12-06T19:43Z,Serves /linux via raw /dev/tcp/185.178.47.172/60149 -> /tmp/GrkjtSGVLS
+36.137.113.226,ipv4,scan_source,redis_6379_cron_dropper,2026-12-06T19:43Z,Redis SET cronjob RCE source targeting /dev/tcp/185.178.47.172/60149
+223.105.50.190,ipv4,c2|staging,06_KITFFB_Mozi_P2P,2026-12-07T00:55Z,Mozi dropper C2 on :36537
+198.144.179.82,ipv4,staging,telnet_busybox_canary,2026-12-07T03:00Z,Telnet BusyBox dropper staging :80
+103.66.148.248,ipv4,staging,telnet_busybox_canary,2026-12-07T03:23Z,Telnet BusyBox dropper staging :38888
+14.20.214.6,ipv4,staging,telnet_busybox_canary,2026-12-07T04:32Z,Telnet BusyBox dropper staging :33073
+222.137.231.185,ipv4,staging,telnet_busybox_canary,2026-12-07T10:30Z,Telnet BusyBox dropper staging :37129
+100.1.7.133,ipv4,staging,telnet_busybox_canary,2026-12-06T11:46Z,Telnet BusyBox dropper staging :59708
+91.130.44.245,ipv4,staging,06_KITFFB_Mozi_P2P,2026-12-06T11:29Z,Serves Mozi.m (f6c97b1e) on :49095
