@@ -24,3 +24,12 @@ dash-server.132546.xyz,domain,c2,11_SSH_Nezha_Agent_C2,2026-12-05T09:17Z,Nezha-r
 222.137.231.185,ipv4,staging,telnet_busybox_canary,2026-12-07T10:30Z,Telnet BusyBox dropper staging :37129
 100.1.7.133,ipv4,staging,telnet_busybox_canary,2026-12-06T11:46Z,Telnet BusyBox dropper staging :59708
 91.130.44.245,ipv4,staging,06_KITFFB_Mozi_P2P,2026-12-06T11:29Z,Serves Mozi.m (f6c97b1e) on :49095
+185.178.47.172,ipv4,c2|staging,Redis_RCE_Cron,2026-12-06T19:43Z,Serves /linux via raw TCP :60149 (/tmp/GrkjtSGVLS)
+119.51.115.233,ipv4,scan_source,Docker_Provisioning,2026-12-06T21:02Z,Docker ubuntu:18.04 + masscan + .bash_aliases
+220.181.1.163,ipv4,scan_source,Docker_Escape,2026-12-06T16:38Z,Docker chroot /mnt/ /bin/sh + apt-get install
+223.105.50.190,ipv4,c2,Mozi_P2P,2026-12-07T00:55Z,mozi_dropper C2 :36537
+198.144.179.82,ipv4,staging,Telnet_Dropper,2026-12-07T03:00Z,Telnet wget /1.sh :80
+103.66.148.248,ipv4,staging,Mozi_P2P,2026-12-07T01:00Z,Mozi /i staging :38888
+14.20.214.6,ipv4,staging,Mozi_P2P,2026-12-07T01:00Z,Mozi /i staging :33073
+222.137.231.185,ipv4,c2,BusyBox_Canary,2026-12-07T10:30Z,Telnet C2_NEW :37129 (src 202.47.52.176)
+202.47.52.176,ipv4,scan_source,BusyBox_Canary,2026-12-07T10:30Z,Telnet scanner source

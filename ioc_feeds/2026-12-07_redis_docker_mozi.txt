@@ -1,0 +1,18 @@
+# AEGIS // SENTINEL — Daily IOC Snapshot (2026-12-07)
+# Campaigns: Redis RCE (/dev/tcp), Docker API provisioning, Telnet/Mozi C2_NEW
+
+# Redis RCE / Cron Dropper
+36.137.113.226       # scan_source | Redis SET x cron dropper
+185.178.47.172:60149 # c2 / staging | GET /linux -> /tmp/GrkjtSGVLS
+
+# Docker API
+119.51.115.233       # scan_source | Docker ubuntu:18.04 + masscan + .bash_aliases
+220.181.1.163        # scan_source | Docker chroot /mnt/ /bin/sh + apt-get
+
+# Telnet / BusyBox / Mozi C2_NEW
+223.105.50.190:36537 # c2 | mozi_dropper
+198.144.179.82:80    # staging | /1.sh
+103.66.148.248:38888 # staging | /i
+14.20.214.6:33073    # staging | /i
+222.137.231.185:37129 # c2 | busybox_canary (src: 202.47.52.176)
+202.47.52.176        # scan_source | Telnet scanner
