@@ -58,3 +58,19 @@ swissnet711911.top,domain,c2,04_STD000_DDoS_e_Miner,2026-12-03T13:58Z,STD000 v1-
 154.16.112.232,ipv4,scan_source,18_PostgreSQL_Perfctl_Dropper,2026-12-08T08:51Z,PostgreSQL COPY FROM PROGRAM source
 d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd,sha256,payload,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:28Z,perfctl shell dropper
 dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438,sha256,payload,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,perfctl main binary (UPX modified magic; Go + embedded Tor)
+38.87.219.14,ipv4,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Direct alternative C2 on TCP/48504 decrypted from perfctl binary
+103.245.231.81,ipv4,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Direct alternative C2 on TCP/51845 decrypted from perfctl binary
+209.141.59.180,ipv4,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Direct alternative C2 on TCP/15633 decrypted from perfctl binary
+46.182.223.25,ipv4,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Direct alternative C2 on TCP/29582 decrypted from perfctl binary
+vpawyjxpwnmep5rm35aotfmbtsm5xescbhe3n42u6gq4ydeetur7m7qd.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
+xewajlyzd75ajp6ypphv4h4hvpwd7anlmtnaiowyuewima7l6w2dw5yd.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
+pnkeawswwgyu4waczylhi6n43wuyfkowvboyxisdnrvjxwl4urgfkuid.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
+s7dpdgpjojpsgdesmyxcgp2mz6shbnffiyuos33o6fyxdjun4yi6acyd.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
+wcquy3iouyflnltkrq4m42i5qqubdwe3slh7pcyu5wvpmvc2h6dn2yad.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
+2zw4o4vwlnrcz5ntok3nlmmkmdp2dh5maebb5oo5bgzfkb75lgxa3byd.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
+bntat6abag3oxx5o2wmyas7s4rg4ptxozawob67tqjd5squnkokzjaid.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
+5hvad2cpwyfmmbjd5k62hwvmxpzatwwkbs7ndah2zem26bc3i4dibrqd.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
+la5scs63vyavww6m2nxskeceesxqbjglzuwkrr3e5s7ajx4vn5h5blyd.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
+6rwbijatxsduhvbwavqvrayfqki6vi6k4k62yjkujpr5dufdogldljid.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
+6kzilz46krj47gfywu7qpcvo4gayfo7ttv4sqqo6tfzkln7ue4aibaid.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Onion in perfctl config; role undetermined
+tivdagigpkjr6sn7futgyripfq3bao6yfgxnhx7eansqysvk2mttfwyd.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Onion in perfctl config; role undetermined

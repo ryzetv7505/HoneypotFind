@@ -52,7 +52,7 @@ flowchart LR
 | [`15_SSH_Miner_Prep_Chain/`](15_SSH_Miner_Prep_Chain) | **SSH Miner Preparation Chain** | SSH `scp` | Canary disassembly, killer & pool-probe decompiled `.c`, shell script, XMR wallet |
 | [`16_PostgreSQL_XMRig_XOR/`](16_PostgreSQL_XMRig_XOR) | **PostgreSQL → XMRig (XOR)** | PostgreSQL `:5432` | SQL attack chain, shell fragments, XOR wrapper analysis (stock XMRig 6.26.0) |
 | [`17_SSH_PerlBot_IRC/`](17_SSH_PerlBot_IRC) | **Perl IRC bot** (`wei`) | SSH `:22` | Static analysis, command list, IOC, YARA (full script not published) |
-| [`18_PostgreSQL_Perfctl_Dropper/`](18_PostgreSQL_Perfctl_Dropper) | **perfctl dropper** | PostgreSQL `:5432` | SQL chain, annotated dropper, User-Agent-gated delivery (confirmed), unpacked Go + embedded Tor binary, YARA |
+| [`18_PostgreSQL_Perfctl_Dropper/`](18_PostgreSQL_Perfctl_Dropper) | **perfctl dropper** | PostgreSQL `:5432` | SQL chain, annotated dropper, User-Agent-gated delivery (confirmed), unpacked Go + embedded Tor binary, 2506 decrypted strings, 10 onion + 4 direct C2, YARA |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
@@ -60,7 +60,7 @@ flowchart LR
 ## 🔍 IOC Feeds & Detection
 
 - [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Mirai-MRX3`, `Beekeeper ADB`, `Hagaseca`, `UFO Miner`, `kla.sh`)
-- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`48` IPs; see `ioc_classified.csv` for role separation)
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`52` IPs; see `ioc_classified.csv` for role separation)
 - [`ioc_feeds/ioc_classified.csv`](ioc_feeds/ioc_classified.csv) — Role-tagged IOCs (`c2`, `staging`, `scan_source`, `mining_pool`) with first-seen UTC timestamps
 - [`ioc_feeds/2026-12-08_postgresql_xmrig.txt`](ioc_feeds/2026-12-08_postgresql_xmrig.txt) — Timestamped snapshot for the `2026-12-08` PostgreSQL miner (diff-friendly)
 - [`ioc_feeds/2026-12-08_std000_pkgd.txt`](ioc_feeds/2026-12-08_std000_pkgd.txt) — Timestamped snapshot for the `2026-12-08` STD000 `pkgd` build (diff-friendly)
@@ -68,7 +68,7 @@ flowchart LR
 - [`ioc_feeds/2026-12-08_perlbot_irc.txt`](ioc_feeds/2026-12-08_perlbot_irc.txt) — Timestamped snapshot for the `2026-12-08` Perl IRC bot (diff-friendly)
 - [`ioc_feeds/2026-12-08_ssh_miner_prep.txt`](ioc_feeds/2026-12-08_ssh_miner_prep.txt) — Timestamped snapshot for `2026-12-08` captures (diff-friendly)
 - [`ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt`](ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) — Timestamped snapshot for `2026-12-06` captures (diff-friendly)
-- [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`7` domains)
+- [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`19` domains)
 - [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`37` hashes)
 - [`ioc_feeds/c2_watch.json`](ioc_feeds/c2_watch.json) — Structured C2 & staging infrastructure watchlist
 - [`ioc_feeds/c2_watch.jsonl`](ioc_feeds/c2_watch.jsonl) — Append-only IOC event stream
@@ -83,7 +83,7 @@ flowchart LR
 
 | Capture Date (UTC) | Campaign / Family | Service / Vector | Source / Infrastructure (Role) | Original Sample SHA-256 |
 |---|---|---|---|---|
-| `2026-12-08 19:28` | **perfctl dropper** (`promocioni4.php`) | PostgreSQL (`5432/tcp`) | `74.207.235[.]70` (`staging`) / `169.58.53[.]74:40208` (`c2`, unverified) / `154.16.112[.]232` (`scan_source`) | `d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd` |
+| `2026-12-08 19:28` | **perfctl dropper** (`promocioni4.php`) | PostgreSQL (`5432/tcp`) | `74.207.235[.]70` (`staging`) / 10 `.onion` + `38.87.219[.]14:48504`, `103.245.231[.]81:51845`, `209.141.59[.]180:15633`, `46.182.223[.]25:29582` (`c2`) / `169.58.53[.]74:40208` (unverified) / `154.16.112[.]232` (`scan_source`) | `d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd` |
 | `2026-12-08 15:53` | **Perl IRC bot** (`wei`) | SSH (`22/tcp`) | `210.143.111[.]146:3303` (`c2`) / `139.59.105[.]251` (`staging`) | `707773343261488cb5b754d9831bb24f183cbc11753a7cadac520ea41577ffb5` |
 | `2026-12-08 15:07` | **STD000 `v5` `pkgd`** (`armv7l`) | Telnet / HTTP (`8085/tcp`) | `ordercatgo.duckdns[.]org:443` (`c2`) / `77.239.124[.]124` (`staging`) | `425eadfede74358f4b404cedb70edb8f4b601a1c3d4f9d47f3d67e302139a5ba` |
 | `2026-12-08 12:57` | **PostgreSQL XMRig** (`xmrig.x`, XOR) | PostgreSQL (`5432/tcp`) | `k.vietnam852[.]com:88` (`staging`) / `62.84.182[.]254` (`scan_source`) | `a966813a945350c07f9ad82a0ce957ca5e646957c4c7d896eccafcad49b771f5` |

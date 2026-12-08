@@ -10,7 +10,7 @@
 | [2026-12-08_ssh_miner_prep.txt](2026-12-08_ssh_miner_prep.txt) | TXT (datato) | Snapshot giornaliero SSH miner prep (`2026-12-08`) |
 | [2026-12-07_redis_docker_mozi.txt](2026-12-07_redis_docker_mozi.txt) | TXT (datato) | Snapshot giornaliero Redis / Docker / Mozi (`2026-12-07`) |
 | [2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt](2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) | TXT (datato) | Snapshot giornaliero per diff rapidi |
-| [ioc_ips.txt](ioc_ips.txt) | TXT (`48` IP) | Blocklist cumulativa IPv4 (applicare TTL sugli scanner) |
-| [ioc_domains.txt](ioc_domains.txt) | TXT (`7` domini) | Domini C2 / staging |
+| [ioc_ips.txt](ioc_ips.txt) | TXT (`52` IP) | Blocklist cumulativa IPv4 (applicare TTL sugli scanner) |
+| [ioc_domains.txt](ioc_domains.txt) | TXT (`19` domini) | Domini C2 / staging (anche `.onion`) |
 | [ioc_sha256.txt](ioc_sha256.txt) | TXT (`37` hash) | Tutti gli SHA-256 dei campioni archiviati |
 | [c2_watch.json](c2_watch.json) / [c2_watch.jsonl](c2_watch.jsonl) | JSON / JSONL | Watchlist strutturata ed eventi append-only |

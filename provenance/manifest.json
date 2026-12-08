@@ -12,13 +12,33 @@
       "directory": "18_PostgreSQL_Perfctl_Dropper",
       "service_vector": "postgresql dropper -> http (User-Agent curl/7.74.9)",
       "role": [
-        "staging"
+        "staging",
+        "c2"
       ],
       "infrastructure": [
-        "74.207.235.70:80"
+        "74.207.235.70:80",
+        "38.87.219.14:48504",
+        "103.245.231.81:51845",
+        "209.141.59.180:15633",
+        "46.182.223.25:29582",
+        "vpawyjxpwnmep5rm35aotfmbtsm5xescbhe3n42u6gq4ydeetur7m7qd.onion",
+        "xewajlyzd75ajp6ypphv4h4hvpwd7anlmtnaiowyuewima7l6w2dw5yd.onion",
+        "pnkeawswwgyu4waczylhi6n43wuyfkowvboyxisdnrvjxwl4urgfkuid.onion",
+        "s7dpdgpjojpsgdesmyxcgp2mz6shbnffiyuos33o6fyxdjun4yi6acyd.onion",
+        "wcquy3iouyflnltkrq4m42i5qqubdwe3slh7pcyu5wvpmvc2h6dn2yad.onion",
+        "2zw4o4vwlnrcz5ntok3nlmmkmdp2dh5maebb5oo5bgzfkb75lgxa3byd.onion",
+        "bntat6abag3oxx5o2wmyas7s4rg4ptxozawob67tqjd5squnkokzjaid.onion",
+        "5hvad2cpwyfmmbjd5k62hwvmxpzatwwkbs7ndah2zem26bc3i4dibrqd.onion",
+        "la5scs63vyavww6m2nxskeceesxqbjglzuwkrr3e5s7ajx4vn5h5blyd.onion",
+        "6rwbijatxsduhvbwavqvrayfqki6vi6k4k62yjkujpr5dufdogldljid.onion"
       ],
       "artifacts": [
-        "18_PostgreSQL_Perfctl_Dropper/INFO.md"
+        "18_PostgreSQL_Perfctl_Dropper/INFO.md",
+        "18_PostgreSQL_Perfctl_Dropper/IOC.md",
+        "18_PostgreSQL_Perfctl_Dropper/modules/03_binario_e_cifratura.md",
+        "18_PostgreSQL_Perfctl_Dropper/modules/04_configurazione_c2.md",
+        "18_PostgreSQL_Perfctl_Dropper/modules/05_capacita.md",
+        "18_PostgreSQL_Perfctl_Dropper/modules/stringhe_decifrate.txt"
       ],
       "yara_rules": [
         "yara/perfctl_dropper.yar"

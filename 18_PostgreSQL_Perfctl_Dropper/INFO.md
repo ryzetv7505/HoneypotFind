@@ -8,12 +8,14 @@ Cattura `2026-12-08 19:28 UTC` (script) e `19:39 UTC` (binario), honeypot Postgr
 |---|---|
 | File | script `sh`, 4631 byte, 114 righe, arrivato in base64 dentro `COPY ... FROM PROGRAM` |
 | SHA-256 | `d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd` |
-| Famiglia | **perfctl** (attribuzione per somiglianza, vedi sotto) |
+| Famiglia | **perfctl** (attribuzione solida, vedi sotto) |
 | Server payload | `hxxp://74.207.235[.]70/promocioni4.php` (Linode / Akamai, US) |
 | Indirizzo nascosto | `169.58.53[.]74:40208` (AS51167 Contabo, DE), scritto in `/tmp/.xdiag/int/xppi` |
 | Attaccante | `154.16.112[.]232` (HostForWeb / IPXO, US) |
 | Binario | `/tmp/httpd`, 11155383 byte, MD5 `088fcfc676ea316276a653dc5867a607`, SHA-256 `dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438` |
 | Binario decompresso | 20473440 byte, SHA-256 `58c09d9eaa2ce48bfdb7625359634fce00410405379ab4edd4264eeeb07d12ef` |
+| C2 | **10 indirizzi `.onion`** via Tor (porte `443`/`80`) e **4 C2 diretti**: `38.87.219[.]14:48504`, `103.245.231[.]81:51845`, `209.141.59[.]180:15633`, `46.182.223[.]25:29582` |
+| Tutti gli indicatori | [IOC.md](IOC.md) |
 
 ## Catena d'infezione
 
@@ -39,18 +41,19 @@ Alle `19:29:00` l'honeypot ha seguito l'URL presentandosi come `curl/7.81.0` e h
 
 Alle `19:39:55` la stessa richiesta, con lo User-Agent dello script **`curl/7.74.9`**, ha restituito il binario vero: dimensione e MD5 coincidono esattamente con quelli che lo script controlla. Il server consegna il malware solo a chi si presenta come il dropper, come Aqua Nautilus aveva documentato per perfctl. Chi analizza con strumenti propri riceve `1`.
 
-## Binario principale (analisi statica)
+## Binario principale
 
-- **Impacchettato con UPX modificato** per bloccare `upx -d`: la firma `UPX!` è sostituita da `3D F2 B7 9B` (4 occorrenze, header e trailer) e dopo il trailer ci sono 3 byte in più (`INF`). Ripristinata la firma e tolti i 3 byte, UPX 5.3.1 lo decomprime normalmente (20 MB).
-- **Programma Go 1.19 offuscato con [garble](https://github.com/burrowers/garble)**: nomi di pacchetti e funzioni casuali (anche quelli della libreria standard), build info cifrata, stringhe letterali cifrate. Percorsi, indirizzi e configurazione non compaiono in chiaro.
-- **Contiene Tor 0.4.9.15 completo**, compilato in C e collegato staticamente insieme a libevent, OpenSSL e zstd, con 211 relay *fallback* per il bootstrap. Sono inclusi il client, i circuiti e gli **onion service** (`HiddenServiceDir`, punti di introduzione e rendezvous).
-- Nel codice Go c'è il formato `%v.onion:%v`: l'indirizzo `.onion` del C2 viene composto a runtime e non è recuperabile senza decifrare le stringhe di garble.
+In breve, con i dettagli nei moduli:
 
-**Limiti:** non abbiamo ricavato l'indirizzo `.onion`, i comandi né i meccanismi di persistenza. Servono la decifratura delle stringhe garble (emulazione delle singole funzioni) o un'analisi dinamica in sandbox isolata, che non abbiamo fatto. Il dump di Ghidra non è pubblicato perché, con questo livello di offuscamento, sarebbe solo rumore.
+- **[Struttura e cifratura](modules/03_binario_e_cifratura.md)**: UPX con firma alterata (`3D F2 B7 9B`), Go 1.19 offuscato con garble, **Tor 0.4.9.15** incorporato. Le stringhe dell'autore sono cifrate con XOR a un byte, con una chiave diversa per ogni stringa; ne abbiamo decifrate 2506 ([elenco](modules/stringhe_decifrate.txt)).
+- **[Configurazione C2](modules/04_configurazione_c2.md)**: 10 C2 `.onion`, 4 C2 diretti IP:porta, un onion service proprio sulla vittima, proxy SOCKS locale `127.0.0.1:63582`. Se Tor è bloccato passa a un bridge obfs4 o a circa 430 proxy pubblici.
+- **[Capacità](modules/05_capacita.md)**: shell remota, proxy e port forwarding, trasferimento file e screenshot; exploit per root (PwnKit CVE-2021-4034, sudo `--chroot` CVE-2025-32463 e due non identificati) con shell SUID `/bin/wizlmsh`; rootkit tramite `/etc/ld.so.preload` (`libgcwrap.so`); strumenti di sistema falsificati; 140 nomi di processo falsi; persistenza via cron e profili shell; mining con eliminazione dei concorrenti.
+
+**Limiti:** tutto viene da analisi statica, senza esecuzione. Non abbiamo estratto i binari ausiliari cifrati (exploit, rootkit, strumenti falsificati), né ricostruito il protocollo C2 o il wallet, che arriva dal C2. Nessun indirizzo è stato contattato. Il dump di Ghidra non è pubblicato: con questo offuscamento sarebbe solo rumore.
 
 ## Attribuzione a perfctl
 
-Coincidono con i report pubblici su perfctl: la cartella `/tmp/.xdiag`, la cartella `/tmp/.perf.c`, il binario `httpd` in `/tmp`, il nome `perfctl` nel `pkill`, la consegna condizionata dallo User-Agent e l'elenco di miner concorrenti eliminati. Il binario aggiunge altri due punti in comune: comunicazione via Tor e impacchettamento UPX. L'attribuzione è **solida ma non definitiva**, perché la logica Go non è stata decifrata. Con 11 MB è più grande dei circa 9 MB riportati nel 2024 e include Tor 0.4.9.15, quindi è una versione più recente.
+Coincidono con i report pubblici su perfctl: la cartella `/tmp/.xdiag`, la cartella `/tmp/.perf.c`, il binario `httpd` in `/tmp`, il nome `perfctl` nel `pkill`, la consegna condizionata dallo User-Agent e l'elenco di miner concorrenti eliminati. Il binario decifrato aggiunge Tor, UPX, rootkit tramite `ld.so.preload`, i nomi `perfcc` e `perfclean`, la sospensione mentre un utente è attivo e l'eliminazione dei miner concorrenti. L'attribuzione è **solida**. Con 11 MB è più grande dei circa 9 MB riportati nel 2024 e include Tor 0.4.9.15, quindi è una versione più recente.
 
 ## Difetti del codice
 
@@ -86,6 +89,14 @@ Coincidono con i report pubblici su perfctl: la cartella `/tmp/.xdiag`, la carte
 | `T1222.002` | Linux File and Directory Permissions Modification | `chattr -ia`, `chmod` | codice |
 | `T1027.002` | Software Packing | UPX con firma alterata | analisi statica |
 | `T1090.003` | Multi-hop Proxy | Tor incorporato, onion service | analisi statica |
+| `T1068` | Exploitation for Privilege Escalation | PwnKit, sudo `--chroot` | stringhe decifrate |
+| `T1574.006` | Dynamic Linker Hijacking | `/etc/ld.so.preload` | stringhe decifrate |
+| `T1053.003` | Cron | `perfclean`, crontab utente | stringhe decifrate |
+| `T1546.004` | Unix Shell Configuration Modification | `.bashrc`, `.profile`, `/etc/profile` | stringhe decifrate |
+| `T1548.001` | Setuid and Setgid | `/bin/wizlmsh` SUID | stringhe decifrate |
+| `T1562.001` | Disable or Modify Tools | `apparmor`, `auditd` disattivati | stringhe decifrate |
+| `T1070.002` | Clear Linux or Mac System Logs | `utmp`, `btmp`, `auth.log`, `secure` | stringhe decifrate |
+| `T1496` | Resource Hijacking | mining, eliminazione dei concorrenti | stringhe decifrate |
 | `T1036.005` | Match Legitimate Resource Name or Location | binario chiamato `httpd` | codice |
 | `T1082` | System Information Discovery | `uname -m`, `SELECT version()` | osservato |
 

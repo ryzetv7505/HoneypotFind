@@ -286,5 +286,189 @@
     "family": "perfctl",
     "delivery": "COPY FROM PROGRAM -> sh dropper -> curl -A curl/7.74.9 http://74.207.235.70/promocioni4.php",
     "status": "not_probed"
+  },
+  {
+    "ip": "38.87.219.14",
+    "port": 48504,
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_direct_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "decrypted from /tmp/httpd (single-byte XOR strings)",
+    "status": "not_probed"
+  },
+  {
+    "ip": "103.245.231.81",
+    "port": 51845,
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_direct_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "decrypted from /tmp/httpd (single-byte XOR strings)",
+    "status": "not_probed"
+  },
+  {
+    "ip": "209.141.59.180",
+    "port": 15633,
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_direct_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "decrypted from /tmp/httpd (single-byte XOR strings)",
+    "status": "not_probed"
+  },
+  {
+    "ip": "46.182.223.25",
+    "port": 29582,
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_direct_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "decrypted from /tmp/httpd (single-byte XOR strings)",
+    "status": "not_probed"
+  },
+  {
+    "domain": "vpawyjxpwnmep5rm35aotfmbtsm5xescbhe3n42u6gq4ydeetur7m7qd.onion",
+    "port": [
+      443,
+      80
+    ],
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_onion_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "Tor via embedded Tor 0.4.9.15 (SOCKS 127.0.0.1:63582)",
+    "status": "not_probed"
+  },
+  {
+    "domain": "xewajlyzd75ajp6ypphv4h4hvpwd7anlmtnaiowyuewima7l6w2dw5yd.onion",
+    "port": [
+      443,
+      80
+    ],
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_onion_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "Tor via embedded Tor 0.4.9.15 (SOCKS 127.0.0.1:63582)",
+    "status": "not_probed"
+  },
+  {
+    "domain": "pnkeawswwgyu4waczylhi6n43wuyfkowvboyxisdnrvjxwl4urgfkuid.onion",
+    "port": [
+      443,
+      80
+    ],
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_onion_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "Tor via embedded Tor 0.4.9.15 (SOCKS 127.0.0.1:63582)",
+    "status": "not_probed"
+  },
+  {
+    "domain": "s7dpdgpjojpsgdesmyxcgp2mz6shbnffiyuos33o6fyxdjun4yi6acyd.onion",
+    "port": [
+      443,
+      80
+    ],
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_onion_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "Tor via embedded Tor 0.4.9.15 (SOCKS 127.0.0.1:63582)",
+    "status": "not_probed"
+  },
+  {
+    "domain": "wcquy3iouyflnltkrq4m42i5qqubdwe3slh7pcyu5wvpmvc2h6dn2yad.onion",
+    "port": [
+      443,
+      80
+    ],
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_onion_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "Tor via embedded Tor 0.4.9.15 (SOCKS 127.0.0.1:63582)",
+    "status": "not_probed"
+  },
+  {
+    "domain": "2zw4o4vwlnrcz5ntok3nlmmkmdp2dh5maebb5oo5bgzfkb75lgxa3byd.onion",
+    "port": [
+      443,
+      80
+    ],
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_onion_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "Tor via embedded Tor 0.4.9.15 (SOCKS 127.0.0.1:63582)",
+    "status": "not_probed"
+  },
+  {
+    "domain": "bntat6abag3oxx5o2wmyas7s4rg4ptxozawob67tqjd5squnkokzjaid.onion",
+    "port": [
+      443,
+      80
+    ],
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_onion_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "Tor via embedded Tor 0.4.9.15 (SOCKS 127.0.0.1:63582)",
+    "status": "not_probed"
+  },
+  {
+    "domain": "5hvad2cpwyfmmbjd5k62hwvmxpzatwwkbs7ndah2zem26bc3i4dibrqd.onion",
+    "port": [
+      443,
+      80
+    ],
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_onion_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "Tor via embedded Tor 0.4.9.15 (SOCKS 127.0.0.1:63582)",
+    "status": "not_probed"
+  },
+  {
+    "domain": "la5scs63vyavww6m2nxskeceesxqbjglzuwkrr3e5s7ajx4vn5h5blyd.onion",
+    "port": [
+      443,
+      80
+    ],
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_onion_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "Tor via embedded Tor 0.4.9.15 (SOCKS 127.0.0.1:63582)",
+    "status": "not_probed"
+  },
+  {
+    "domain": "6rwbijatxsduhvbwavqvrayfqki6vi6k4k62yjkujpr5dufdogldljid.onion",
+    "port": [
+      443,
+      80
+    ],
+    "first_seen": "2026-12-08T19:39:55Z",
+    "source_ip": "154.16.112.232",
+    "context": "perfctl_binary_config_onion_c2",
+    "binary_sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+    "family": "perfctl",
+    "delivery": "Tor via embedded Tor 0.4.9.15 (SOCKS 127.0.0.1:63582)",
+    "status": "not_probed"
   }
 ]

@@ -5,6 +5,26 @@
 169.58.53.74:40208          # c2 | written to /tmp/.xdiag/int/xppi, role unverified
 154.16.112.232              # scan_source | PostgreSQL
 
+# perfctl main binary: direct (non-Tor) C2, decrypted from the binary
+38.87.219.14:48504          # c2 | direct alternative
+103.245.231.81:51845        # c2 | direct alternative
+209.141.59.180:15633        # c2 | direct alternative
+46.182.223.25:29582         # c2 | direct alternative
+
+# perfctl main binary: C2 onion services (ports 443/80 over Tor)
+vpawyjxpwnmep5rm35aotfmbtsm5xescbhe3n42u6gq4ydeetur7m7qd.onion  # c2
+xewajlyzd75ajp6ypphv4h4hvpwd7anlmtnaiowyuewima7l6w2dw5yd.onion  # c2
+pnkeawswwgyu4waczylhi6n43wuyfkowvboyxisdnrvjxwl4urgfkuid.onion  # c2
+s7dpdgpjojpsgdesmyxcgp2mz6shbnffiyuos33o6fyxdjun4yi6acyd.onion  # c2
+wcquy3iouyflnltkrq4m42i5qqubdwe3slh7pcyu5wvpmvc2h6dn2yad.onion  # c2
+2zw4o4vwlnrcz5ntok3nlmmkmdp2dh5maebb5oo5bgzfkb75lgxa3byd.onion  # c2
+bntat6abag3oxx5o2wmyas7s4rg4ptxozawob67tqjd5squnkokzjaid.onion  # c2
+5hvad2cpwyfmmbjd5k62hwvmxpzatwwkbs7ndah2zem26bc3i4dibrqd.onion  # c2
+la5scs63vyavww6m2nxskeceesxqbjglzuwkrr3e5s7ajx4vn5h5blyd.onion  # c2
+6rwbijatxsduhvbwavqvrayfqki6vi6k4k62yjkujpr5dufdogldljid.onion  # c2
+6kzilz46krj47gfywu7qpcvo4gayfo7ttv4sqqo6tfzkln7ue4aibaid.onion  # c2 | in config, role undetermined
+tivdagigpkjr6sn7futgyripfq3bao6yfgxnhx7eansqysvk2mttfwyd.onion  # c2 | in config, role undetermined
+
 # SHA-256 (dropper script)
 d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd
 
@@ -14,3 +34,8 @@ dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438
 58c09d9eaa2ce48bfdb7625359634fce00410405379ab4edd4264eeeb07d12ef
 # MD5 checked by the dropper
 088fcfc676ea316276a653dc5867a607
+
+# Local indicators
+127.0.0.1:63582             # Tor SOCKS port opened by the malware
+127.0.0.1:44870             # local JSON-RPC server
+E5C9D0EBC8D07D73A10C563BBF6B4D3B3F02402F  # obfs4 bridge fingerprint (port 443)
