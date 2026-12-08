@@ -1,0 +1,136 @@
+{
+  "name": "STD000 / pkgd",
+  "versions": {
+    "attack": "20",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "AEGIS Sentinel: honeypot observations and static analysis",
+  "techniques": [
+    {
+      "techniqueID": "T1078.001",
+      "score": 2,
+      "comment": "osservato"
+    },
+    {
+      "techniqueID": "T1059.004",
+      "score": 2,
+      "comment": "osservato, codice"
+    },
+    {
+      "techniqueID": "T1053.003",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1037.004",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1546.004",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1546.017",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1222.002",
+      "score": 2,
+      "comment": "osservato"
+    },
+    {
+      "techniqueID": "T1027.013",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1140",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1036.005",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1070.004",
+      "score": 2,
+      "comment": "osservato"
+    },
+    {
+      "techniqueID": "T1480",
+      "score": 2,
+      "comment": "codice, osservato"
+    },
+    {
+      "techniqueID": "T1082",
+      "score": 2,
+      "comment": "osservato, codice"
+    },
+    {
+      "techniqueID": "T1057",
+      "score": 2,
+      "comment": "osservato"
+    },
+    {
+      "techniqueID": "T1083",
+      "score": 2,
+      "comment": "osservato"
+    },
+    {
+      "techniqueID": "T1046",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 2,
+      "comment": "osservato, codice"
+    },
+    {
+      "techniqueID": "T1071.004",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1568",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1095",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1573.001",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1498.001",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1499.002",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1496.001",
+      "score": 1,
+      "comment": "codice"
+    },
+    {
+      "techniqueID": "T1489",
+      "score": 1,
+      "comment": "codice"
+    }
+  ]
+}

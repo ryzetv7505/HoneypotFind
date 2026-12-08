@@ -8,6 +8,8 @@
 |---|---|---|---|
 | **1** | [INFO.md](INFO.md) | 🟢 Facile | Panoramica completa, chiave ChaCha20-Poly1305 e lista file di persistenza |
 | **2** | [ANALISI_V1_V4.md](ANALISI_V1_V4.md) | 🟢 Facile | Confronto tra le 4 versioni (`v1` → `v4`) |
+| **Famiglia** | [FAMIGLIA.md](FAMIGLIA.md) | 🟢 Facile | Identità, evoluzione `v1`–`v5`, cronologia, rilevamento e risposta |
+| **ATT&CK** | [ATTACK.md](ATTACK.md) | 🟡 Medio | Mappatura MITRE ATT&CK 20.1 e livello Navigator |
 | **IOC** | [IOC.md](IOC.md) | 🟢 Facile | Domini C2 e IP di tutte le build |
 | **v5** | [ANALISI_V5_PKGD.md](ANALISI_V5_PKGD.md) | 🟢 Facile | **Build `pkgd`**: C2, protocollo, comandi, persistenza |
 | **v5** | [modules/v5/](modules/v5/) | 🟡 Medio | Codice ripulito per argomento, stringhe decifrate, decifratore |
