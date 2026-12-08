@@ -6,6 +6,7 @@
 | [mirai_mrx3_and_beekeeper.yar](mirai_mrx3_and_beekeeper.yar) | `Mirai_MRX3_ARM7_Zkd` (`.zkd`) + `Beekeeper_ADB_XMRig_Stage1` (`.bk`) |
 | [android_adb_malware.yar](android_adb_malware.yar) | `Hagaseca`, `UFO Miner`, `Qkuys`, `And_Most` |
 | [shell_droppers.yar](shell_droppers.yar) | `Shell_Dropper_Kla_15Arch`, dropper multi-architettura |
+| [ssh_miner_prep_chain.yar](ssh_miner_prep_chain.yar) | Canary `Hello, world!`, killer ELF e script, probe del pool XMR |
 
 ```bash
 yara -r yara/ /path/to/samples/

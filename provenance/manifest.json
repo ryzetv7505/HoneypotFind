@@ -18,7 +18,8 @@
         "192.42.116.106"
       ],
       "artifacts": [
-        "15_SSH_Miner_Prep_Chain/INFO.md"
+        "15_SSH_Miner_Prep_Chain/INFO.md",
+        "15_SSH_Miner_Prep_Chain/modules/02_pool_probe.c"
       ],
       "yara_rules": [
         "yara/ssh_miner_prep_chain.yar"
@@ -37,7 +38,8 @@
         "192.42.116.106"
       ],
       "artifacts": [
-        "15_SSH_Miner_Prep_Chain/INFO.md"
+        "15_SSH_Miner_Prep_Chain/INFO.md",
+        "15_SSH_Miner_Prep_Chain/modules/01_removeMalware1.sh"
       ],
       "yara_rules": [
         "yara/ssh_miner_prep_chain.yar"
@@ -56,7 +58,8 @@
         "192.42.116.106"
       ],
       "artifacts": [
-        "15_SSH_Miner_Prep_Chain/INFO.md"
+        "15_SSH_Miner_Prep_Chain/INFO.md",
+        "15_SSH_Miner_Prep_Chain/modules/03_killer_main_and_processes.c"
       ],
       "yara_rules": [
         "yara/ssh_miner_prep_chain.yar"
@@ -75,7 +78,8 @@
         "192.42.116.57"
       ],
       "artifacts": [
-        "15_SSH_Miner_Prep_Chain/INFO.md"
+        "15_SSH_Miner_Prep_Chain/INFO.md",
+        "15_SSH_Miner_Prep_Chain/disasm/f74a8b06db4f8f48_hw.asm"
       ],
       "yara_rules": [
         "yara/ssh_miner_prep_chain.yar"
@@ -94,7 +98,8 @@
         "192.42.116.57"
       ],
       "artifacts": [
-        "15_SSH_Miner_Prep_Chain/INFO.md"
+        "15_SSH_Miner_Prep_Chain/INFO.md",
+        "15_SSH_Miner_Prep_Chain/disasm/e374a7ad447d2cf7_hw.asm"
       ],
       "yara_rules": [
         "yara/ssh_miner_prep_chain.yar"

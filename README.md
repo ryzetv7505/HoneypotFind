@@ -59,6 +59,7 @@ flowchart LR
 - [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Mirai-MRX3`, `Beekeeper ADB`, `Hagaseca`, `UFO Miner`, `kla.sh`)
 - [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`38` IPs; see `ioc_classified.csv` for role separation)
 - [`ioc_feeds/ioc_classified.csv`](ioc_feeds/ioc_classified.csv) — Role-tagged IOCs (`c2`, `staging`, `scan_source`, `mining_pool`) with first-seen UTC timestamps
+- [`ioc_feeds/2026-12-08_ssh_miner_prep.txt`](ioc_feeds/2026-12-08_ssh_miner_prep.txt) — Timestamped snapshot for `2026-12-08` captures (diff-friendly)
 - [`ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt`](ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) — Timestamped snapshot for `2026-12-06` captures (diff-friendly)
 - [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`4` domains)
 - [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`31` hashes)
@@ -75,7 +76,11 @@ flowchart LR
 
 | Capture Date (UTC) | Campaign / Family | Service / Vector | Source / Infrastructure (Role) | Original Sample SHA-256 |
 |---|---|---|---|---|
+| `2026-12-08 09:42` | **SSH Miner Prep** (`chooseServer1`) | SSH (`scp`) | `192.42.116[.]106` (`scan_source`) | `5c96cf20bbbd50841b58a8d1f7942fc8e36b117057f4c4ab7667dbcd05a51970` |
+| `2026-12-08 09:41` | **SSH Miner Prep** (`removeMalware1`) | SSH (`scp`) | `192.42.116[.]106` (`scan_source`) | `f3250fec129279430098555102b3ceba7d0ce4ccd67ddf307f505047f62f431d` |
 | `2026-12-08 09:41` | **SSH Miner Prep** (`knrm`) | SSH (`scp`) | `192.42.116[.]106` (`scan_source`) | `a8c6ea842d9bd64debb5a46cf7c44aea403855e4f3ac534d73e678061fecefbf` |
+| `2026-12-08 08:57` | **SSH Miner Prep** (`hw` i386) | SSH (`scp`) | `192.42.116[.]57` (`scan_source`) | `f74a8b06db4f8f48f4a19ea5c01bade2a0dfb9290c4ed04a3f1a3eaa298a843d` |
+| `2026-12-08 08:57` | **SSH Miner Prep** (`hw` x86-64) | SSH (`scp`) | `192.42.116[.]57` (`scan_source`) | `e374a7ad447d2cf791ecae122894a51ba723901ea132e7fa16cd47c44e4a1769` |
 | `2026-12-06 03:08` | **Beekeeper Stage-1** (`.bk`) | Android ADB (`5555/tcp`) | `93.115.172[.]195` (`c2 \| scan_source`) | `5ce0ecba24c121691fbfc0821bdafb2b6d24f54ea121b0801e3f23e0a909b789` |
 | `2026-12-06 03:08` | **Beekeeper XMRig ARM32** (`.bkx`) | Android ADB (`5555/tcp`) | `45.32.65[.]138:3333` (`mining_pool`) | `1517ce40463359b9c9503b5aa58c45821a0fcd047e19eb5a38e794d8d4444b1f` |
 | `2026-12-06 02:07` | **Wowowcow Mirai ARM7 `v5`** | Telnet / HTTP (`8080/tcp`) | `77.239.124[.]166` / `wowowcow[.]dns[.]army` (`c2 \| staging`) | `b17fb91f18f121fb218af7f4f6014b1d5e6d6f0ac0781c4269615c7179195919` |

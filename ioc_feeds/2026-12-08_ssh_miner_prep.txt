@@ -1,0 +1,12 @@
+# AEGIS // SENTINEL — Daily IOC Snapshot (2026-12-08)
+# Campaigns: SSH miner preparation chain
+
+# SSH / scp
+192.42.116.57          # scan_source | execution canary (x86-64, i386)
+192.42.116.106         # scan_source | canary + knrm + removeMalware1 + chooseServer1
+
+# Monero pool probed by chooseServer1 (public pool, abused)
+pool.supportxmr.com:80 # mining_pool
+141.94.96.195:80       # mining_pool
+141.94.96.71:80        # mining_pool
+141.94.96.144:80       # mining_pool
