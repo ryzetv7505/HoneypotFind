@@ -26,6 +26,7 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `15_SSH_Miner_Prep_Chain/` | Catena **SSH**: canary, due ripulitori di malware concorrente e scelta del pool Monero | `pool.supportxmr.com:80` |
 | `16_PostgreSQL_XMRig_XOR/` | Attacco a **PostgreSQL** (`COPY ... PROGRAM`) che installa XMRig mascherato con XOR | `k.vietnam852.com:88` |
 | `17_SSH_PerlBot_IRC/` | **Bot IRC in Perl** arrivato via SSH: DDoS, shell remota, scansioni | C2 IRC: `210.143.111.146:3303` |
+| `18_PostgreSQL_Perfctl_Dropper/` | Dropper **perfctl** via **PostgreSQL**: binario consegnato solo allo User-Agent `curl/7.74.9` | `74.207.235.70` (staging) |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

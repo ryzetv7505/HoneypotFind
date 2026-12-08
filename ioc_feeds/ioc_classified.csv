@@ -53,3 +53,7 @@ swissnet711911.top,domain,c2,04_STD000_DDoS_e_Miner,2026-12-03T13:58Z,STD000 v1-
 139.59.105.251,ipv4,staging,17_SSH_PerlBot_IRC,2026-12-08T15:53Z,Serves /wei over HTTP
 152.42.220.164,ipv4,scan_source,17_SSH_PerlBot_IRC,2026-12-07T21:45Z,SSH source of the download command
 707773343261488cb5b754d9831bb24f183cbc11753a7cadac520ea41577ffb5,sha256,payload,17_SSH_PerlBot_IRC,2026-12-08T15:53Z,Perl IRC bot
+74.207.235.70,ipv4,staging,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:29Z,Serves /promocioni4.php; binary only for User-Agent curl/7.74.9
+169.58.53.74,ipv4,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:28Z,Port 40208 written to /tmp/.xdiag/int/xppi; role unverified
+154.16.112.232,ipv4,scan_source,18_PostgreSQL_Perfctl_Dropper,2026-12-08T08:51Z,PostgreSQL COPY FROM PROGRAM source
+d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd,sha256,payload,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:28Z,perfctl shell dropper

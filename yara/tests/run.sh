@@ -42,4 +42,13 @@ perl_expect perlbot_due_indizi "PRIVMSG Aunixept: */* mIRC v7.25 CyberBot" "Perl
 perl_expect perlbot_un_indizio "PRIVMSG mIRC v7.25 CyberBot"               ""
 perl_expect irc_legittimo      "PRIVMSG Accept: */*"                       ""
 
+perfctl_expect() { # nome, contenuto, risultato atteso
+  printf '%s' "$2" > "$work/$1"
+  got=$(yara "$here/perfctl_dropper.yar" "$work/$1" | awk '{print $1}')
+  if [ "$got" = "$3" ]; then echo "ok       $1"; else echo "FAIL     $1: atteso '$3', ottenuto '$got'"; fail=1; fi
+}
+perfctl_expect perfctl_dropper   "mkdir -p /tmp/.xdiag; ua=curl/7.74.9; KRI=kr httpd; az-v4.3" "Perfctl_Shell_Dropper"
+perfctl_expect perfctl_due_indizi "mkdir -p /tmp/.xdiag; ua=curl/7.74.9; KRI=kr httpd"          ""
+perfctl_expect senza_xdiag        "ua=curl/7.74.9; KRI=kr httpd; az-v4.3; /tmp/.perf.c"         ""
+
 exit $fail

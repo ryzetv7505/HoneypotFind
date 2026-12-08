@@ -1,0 +1,12 @@
+# AEGIS // SENTINEL — Daily IOC Snapshot (2026-12-08)
+# Campaigns: PostgreSQL COPY PROGRAM -> perfctl shell dropper
+
+74.207.235.70:80            # staging | /promocioni4.php, binary served only to User-Agent curl/7.74.9
+169.58.53.74:40208          # c2 | written to /tmp/.xdiag/int/xppi, role unverified
+154.16.112.232              # scan_source | PostgreSQL
+
+# SHA-256 (dropper script)
+d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd
+
+# MD5 of the expected /tmp/httpd (11155383 bytes, not captured)
+088fcfc676ea316276a653dc5867a607

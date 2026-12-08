@@ -6,6 +6,30 @@
   "notes": "Static-only defensive threat-intelligence manifest. Compiled binaries are excluded via .gitignore; SHA-256 hashes allow external correlation.",
   "samples": [
     {
+      "sha256": "d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd",
+      "capture_utc": "2026-12-08T19:28:59Z",
+      "campaign": "perfctl shell dropper",
+      "directory": "18_PostgreSQL_Perfctl_Dropper",
+      "service_vector": "postgresql COPY FROM PROGRAM -> sh -> curl/wget//dev/tcp",
+      "role": [
+        "staging",
+        "c2",
+        "scan_source"
+      ],
+      "infrastructure": [
+        "74.207.235.70:80",
+        "169.58.53.74:40208",
+        "154.16.112.232"
+      ],
+      "artifacts": [
+        "18_PostgreSQL_Perfctl_Dropper/INFO.md",
+        "18_PostgreSQL_Perfctl_Dropper/modules/02_dropper.sh"
+      ],
+      "yara_rules": [
+        "yara/perfctl_dropper.yar"
+      ]
+    },
+    {
       "sha256": "707773343261488cb5b754d9831bb24f183cbc11753a7cadac520ea41577ffb5",
       "capture_utc": "2026-12-08T15:53:34Z",
       "campaign": "Perl IRC bot (wei)",
