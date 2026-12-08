@@ -1,0 +1,77 @@
+# Espressioni che riconoscono i comandi (corpi omessi)
+# Estratto per analisi dal campione SHA-256
+# 707773343261488cb5b754d9831bb24f183cbc11753a7cadac520ea41577ffb5
+# NON eseguibile: rete, shell, eval e attacchi sono rimossi; IOC defanged.
+die "estratto non eseguibile\n";
+
+# riga  131: $arg =~ /^\!(.*)/
+# riga  132: $arg =~ /^\!nick/
+# riga  133: $arg =~ /^\@(.*)/
+# riga  171: $funcarg =~ /^killme/
+# riga  179: $funcarg =~ /^commands/
+# riga  226: $funcarg =~ /^linuxhelp/
+# riga  239: $funcarg =~ /^help/
+# riga  251: $funcarg =~ /^flooding/
+# riga  261: $funcarg =~ /^irc/
+# riga  273: $funcarg =~ /^ddos/
+# riga  287: $funcarg =~ /^news/
+# riga  293: $funcarg =~ /^hacking/
+# riga  308: $funcarg =~ /^extras/
+# riga  322: $funcarg =~ /^system/
+# riga  325: $funcarg =~ /^sys/
+# riga  343: $funcarg =~ /^milw0rm/
+# riga  379: $funcarg =~ /^version/
+# riga  386: $funcarg =~ /^install-syn/
+# riga  395: $funcarg =~ /^syn\s+(.*)\s+(\d+)\s+(\d+)/
+# riga  414: $funcarg =~ /^portscan (.*)/
+# riga  441: $funcarg =~ /^packetstorm/
+# riga  472: $funcarg =~ /^socks5/
+# riga  521: $funcarg =~ /^nmap\s+(.*)\s+(\d+)\s+(\d+)/
+# riga  549: $funcarg =~ /^logcleaner/
+# riga  552: $funcarg =~ /^Cleandabitch/
+# riga  585: $funcarg =~ /^sql2\s+(.*?)\s+(.*)\s+(\d+)/
+# riga  700: $funcarg =~ /^autoscan\s+(.*)\s+http\:\/\/(.*?)\/(.*?)\s+(\d+)/
+# riga  753: $funcarg =~ /^sql\s+(.*)\s+(\d+)/
+# riga  808: $funcarg =~ /^unixable/
+# riga  811: $funcarg =~ /^unixme/
+# riga  971: $funcarg =~ /^sendmail\s+(.*)\s+(.*)\s+(.*)\s+(.*)/
+# riga  993: $funcarg =~ /^cleartmp/
+# riga  996: $funcarg =~ /^no/
+# riga 1004: $funcarg =~ /^msgflood (.+?) (.*)/
+# riga 1012: $funcarg =~ /^dunixflood (.*)/
+# riga 1019: $funcarg =~ /^ctcpflood (.*)/
+# riga 1027: $funcarg =~ /^noticeflood (.*)/
+# riga 1034: $funcarg =~ /^channelflood/
+# riga 1041: $funcarg =~ /^maxiflood(.*)/
+# riga 1053: $funcarg =~ /^reset/
+# riga 1056: $funcarg =~ /^join (.*)/
+# riga 1059: $funcarg =~ /^part (.*)/
+# riga 1062: $funcarg =~ /^voice (.*)/
+# riga 1065: $funcarg =~ /^devoice (.*)/
+# riga 1068: $funcarg =~ /^halfop (.*)/
+# riga 1071: $funcarg =~ /^dehalfop (.*)/
+# riga 1074: $funcarg =~ /^owner (.*)/
+# riga 1077: $funcarg =~ /^deowner (.*)/
+# riga 1080: $funcarg =~ /^op (.*)/
+# riga 1083: $funcarg =~ /^deop (.*)/
+# riga 1093: $funcarg =~ /^udp\s+(.*)\s+(\d+)\s+(\d+)/
+# riga 1109: $funcarg =~ /^tcpflood\s+(.*)\s+(\d+)\s+(\d+)/
+# riga 1126: $funcarg =~ /^sqlflood\s+(.*)\s+(\d+)/
+# riga 1143: $funcarg =~ /^back\s+(.*)\s+(\d+)/
+# riga 1147: $funcarg =~ /^shhcon\s+(.*)\s+(\d+)/
+# riga 1176: $funcarg =~ /^multiscan\s+(.*?)\s+(.*)/
+# riga 1266: $funcarg =~ /^httpflood\s+(.*)\s+(\d+)/
+# riga 1285: $funcarg =~ /^udpflood\s+(.*)\s+(\d+)\s+(\d+)/
+# riga 1306: $case =~ /^join (.*)/
+# riga 1309: $case =~ /^part (.*)/
+# riga 1312: $case =~ /^rejoin\s+(.*)/
+# riga 1325: $case =~ /^op/
+# riga 1331: $case =~ /^deop/
+# riga 1337: $case =~ /^msg\s+(\S+) (.*)/
+# riga 1341: $case =~ /^flood\s+(\d+)\s+(\S+) (.*)/
+# riga 1347: $case =~ /^ctcp\s+(\S+) (.*)/
+# riga 1351: $case =~ /^ctcpflood\s+(\d+)\s+(\S+) (.*)/
+# riga 1357: $case =~ /^nick (.*)/
+# riga 1361: $case =~ /^connect\s+(\S+)\s+(\S+)/
+# riga 1365: $case =~ /^raw (.*)/
+# riga 1369: $case =~ /^eval (.*)/
