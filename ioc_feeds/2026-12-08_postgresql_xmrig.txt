@@ -1,0 +1,10 @@
+# AEGIS // SENTINEL — Daily IOC Snapshot (2026-12-08)
+# Campaigns: PostgreSQL COPY PROGRAM -> XOR-wrapped XMRig
+
+# PostgreSQL (activity 2026-12-07 21:28 UTC, payload fetched 2026-12-08 12:57 UTC)
+62.84.182.254          # scan_source | SQL execution chain
+k.vietnam852.com:88       # staging | /look/xmrig.x
+177.104.169.18:88          # staging | k.vietnam852.com as resolved on 2026-12-08
+
+# XOR-wrapped payload (key "Jv42")
+a966813a945350c07f9ad82a0ce957ca5e646957c4c7d896eccafcad49b771f5

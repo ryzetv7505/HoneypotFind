@@ -7,6 +7,7 @@
 | [android_adb_malware.yar](android_adb_malware.yar) | `Hagaseca`, `UFO Miner`, `Qkuys`, `And_Most` |
 | [shell_droppers.yar](shell_droppers.yar) | `Shell_Dropper_Kla_15Arch`, dropper multi-architettura |
 | [ssh_miner_prep_chain.yar](ssh_miner_prep_chain.yar) | Canary `Hello, world!`, killer ELF e script, probe del pool XMR |
+| [postgresql_xmrig_xor.yar](postgresql_xmrig_xor.yar) | Wrapper XOR `Jv42` e script dropper XMRig via PostgreSQL |
 
 ```bash
 yara -r yara/ /path/to/samples/

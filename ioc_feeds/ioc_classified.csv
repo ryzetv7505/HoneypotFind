@@ -40,3 +40,6 @@ pool.supportxmr.com,domain,mining_pool,15_SSH_Miner_Prep_Chain,2026-12-08T09:42Z
 141.94.96.195,ipv4,mining_pool,15_SSH_Miner_Prep_Chain,2026-12-08T09:42Z,Hardcoded pool address in chooseServer1 TCP/80
 141.94.96.71,ipv4,mining_pool,15_SSH_Miner_Prep_Chain,2026-12-08T09:42Z,Hardcoded pool address in chooseServer1 TCP/80
 141.94.96.144,ipv4,mining_pool,15_SSH_Miner_Prep_Chain,2026-12-08T09:42Z,Hardcoded pool address in chooseServer1 TCP/80
+62.84.182.254,ipv4,scan_source,16_PostgreSQL_XMRig_XOR,2026-12-07T21:28Z,PostgreSQL COPY PROGRAM chain
+k.vietnam852.com,domain,staging,16_PostgreSQL_XMRig_XOR,2026-12-07T21:28Z,Serves XOR-wrapped XMRig on TCP/88
+177.104.169.18,ipv4,staging,16_PostgreSQL_XMRig_XOR,2026-12-08T12:57Z,Resolution of k.vietnam852.com on 2026-12-08
