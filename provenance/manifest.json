@@ -6,6 +6,30 @@
   "notes": "Static-only defensive threat-intelligence manifest. Compiled binaries are excluded via .gitignore; SHA-256 hashes allow external correlation.",
   "samples": [
     {
+      "sha256": "707773343261488cb5b754d9831bb24f183cbc11753a7cadac520ea41577ffb5",
+      "capture_utc": "2026-12-08T15:53:34Z",
+      "campaign": "Perl IRC bot (wei)",
+      "directory": "17_SSH_PerlBot_IRC",
+      "service_vector": "ssh -> wget/curl -> perl",
+      "role": [
+        "c2",
+        "staging",
+        "scan_source"
+      ],
+      "infrastructure": [
+        "210.143.111.146:3303",
+        "139.59.105.251:80",
+        "152.42.220.164"
+      ],
+      "artifacts": [
+        "17_SSH_PerlBot_IRC/INFO.md",
+        "17_SSH_PerlBot_IRC/modules/03_comandi.md"
+      ],
+      "yara_rules": [
+        "yara/perlbot_irc_wei.yar"
+      ]
+    },
+    {
       "sha256": "425eadfede74358f4b404cedb70edb8f4b601a1c3d4f9d47f3d67e302139a5ba",
       "capture_utc": "2026-12-08T15:07:00Z",
       "campaign": "STD000 v5 pkgd (ARMv7l)",

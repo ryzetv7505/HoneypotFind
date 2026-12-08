@@ -33,4 +33,13 @@ expect altra_arch      "$elf_x86$mul$delta"            ""
 expect non_elf         "testo$mul$delta$blob"          ""
 expect una_stringa     "$elf_arm$noarg"                ""
 
+perl_expect() { # nome, contenuto, risultato atteso
+  printf '%s' "$2" > "$work/$1"
+  got=$(yara "$here/perlbot_irc_wei.yar" "$work/$1" | awk '{print $1}')
+  if [ "$got" = "$3" ]; then echo "ok       $1"; else echo "FAIL     $1: atteso '$3', ottenuto '$got'"; fail=1; fi
+}
+perl_expect perlbot_due_indizi "PRIVMSG Aunixept: */* mIRC v7.25 CyberBot" "PerlBot_IRC_wei_variant"
+perl_expect perlbot_un_indizio "PRIVMSG mIRC v7.25 CyberBot"               ""
+perl_expect irc_legittimo      "PRIVMSG Accept: */*"                       ""
+
 exit $fail

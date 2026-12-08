@@ -1,0 +1,9 @@
+# AEGIS // SENTINEL — Daily IOC Snapshot (2026-12-08)
+# Campaigns: Perl IRC bot over SSH
+
+210.143.111.146:3303          # c2 | IRC, channel #x2
+139.59.105.251:80           # staging | /wei
+152.42.220.164              # scan_source | SSH
+
+# SHA-256
+707773343261488cb5b754d9831bb24f183cbc11753a7cadac520ea41577ffb5
