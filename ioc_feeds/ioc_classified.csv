@@ -80,3 +80,4 @@ pg.vietnam852.com,domain,c2,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,Bot teleme
 xmr-ru.kryptex.network,domain,mining_pool,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,Public pool TCP/7029 in config.json
 xmr-hk.kryptex.network,domain,mining_pool,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,Public pool TCP/7029 in config.json
 xmr-us-east1.nanopool.org,domain,mining_pool,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,Public pool TCP/10300 in config.json
+45.39.198.74,ipv4,scan_source,08_ADB_Android_Malware/07_Install_sh_Bot,2026-12-08T20:42Z,ADB install.sh delivery (Subnet Digital LLC US)

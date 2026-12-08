@@ -608,6 +608,30 @@
         "03_Deathstar_Dropper/smhfatty.sh"
       ],
       "yara_rules": []
+    },
+    {
+      "sha256": "a83af1cd22836e54134314e0a22c344e033e49a60c45abf432a0a91a97729ff2",
+      "capture_utc": "2026-12-08T20:42:31Z",
+      "campaign": "Qkuys 7.5Pro DDoS bot (install.sh)",
+      "directory": "08_ADB_Android_Malware/07_Install_sh_Bot",
+      "service_vector": "adb -> http",
+      "role": [
+        "c2",
+        "staging",
+        "scan_source"
+      ],
+      "infrastructure": [
+        "45.207.157.28:9999",
+        "45.207.157.28:80",
+        "45.39.198.74"
+      ],
+      "artifacts": [
+        "08_ADB_Android_Malware/07_Install_sh_Bot/REPORT.md",
+        "08_ADB_Android_Malware/07_Install_sh_Bot/adb_install_200fcb1b.sh"
+      ],
+      "yara_rules": [
+        "yara/qkuys_bot_75pro.yar"
+      ]
     }
   ]
 }

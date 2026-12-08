@@ -25,3 +25,15 @@ Entrambe le versioni (ARM e Intel x86) fanno esattamente la stessa cosa tramite 
 - `stager_x86.elf` — versione Intel 80386 (`912` byte, `chmod 400`).
 - `b741717cf459434a_arm7.elf` — bot Mirai custom completo (`275.860` byte, `chmod 400`, C2 `wowowcow.dns.army:29527` / `77.239.124.166`, catturato `2026-12-05T19:26:18Z`). Vedi [REPORT_ARM7_WOWOWCOW.md](REPORT_ARM7_WOWOWCOW.md) e `decompiled/b741717cf459434a_arm7.c`.
 - `420a0da33d0530df_arm7.elf` — rebuild v2 dello stesso bot (`278.400` byte, `chmod 400`, catturato `2026-12-05T20:27 UTC`, `libbird.so`, CPU affinity + `/var/.` killer exclusion). Vedi sezione 7 in [REPORT_ARM7_WOWOWCOW.md](REPORT_ARM7_WOWOWCOW.md) e `decompiled/420a0da33d0530df_arm7.c`.
+
+## Riga YouTube nelle sessioni del loader (aggiornamento `2026-12-08`)
+Tra un blocco `echo -en` e l'altro il loader di `195.178.110[.]204` invia la riga:
+
+```
+hxxps://youtu[.]be/3gOHvDP_vCs?sexybot
+```
+
+- Registrata `197` volte dal `2026-12-03` al `2026-12-08`.
+- Non è un download né fa parte dell'ELF: i blocchi `echo` ricostruiscono da soli gli `856` byte di `stager_arm.elf` (stesso SHA-256, ricostruito il `2026-12-08 21:16 UTC`).
+- È una firma utile per riconoscere il loader nei log Telnet. `youtu.be` è un servizio legittimo: **non** va messo in blocklist.
+- Il `2026-12-08` il sensore ha provato a scaricare `/armv7l` e `/i586` da `82.39.155[.]169`: timeout.

@@ -491,5 +491,16 @@
     "path": "/count/xmr.php",
     "family": "xmrig_plain_kworker",
     "status": "active"
+  },
+  {
+    "ip": "45.207.157.28",
+    "port": 9999,
+    "first_seen": "2026-12-08T20:42:31Z",
+    "source_ip": "45.39.198.74",
+    "context": "adb_qkuys_bot_c2",
+    "binary_sha256": "a83af1cd22836e54134314e0a22c344e033e49a60c45abf432a0a91a97729ff2",
+    "family": "qkuys_75pro",
+    "delivery": "ADB shell -> http://45.207.157.28/install.sh -> /bot_<arch>",
+    "status": "not_probed"
   }
 ]

@@ -77,4 +77,12 @@ xmr_expect pwnkit_non_elf 'module UTF-8// PKEXEC// pkexec 2 GCONV_PATH=./.pkexec
 xmr_expect pwnkit_script  'mkdir GCONV_PATH=.; gconv_init; /usr/bin/pkexec; CHARSET=PWNKIT' "PwnKit_Compile_On_Target_Script"
 xmr_expect pkexec_legit   '/usr/bin/pkexec --help; gconv_init' ""
 
+qk_expect() { # nome, contenuto (formato printf), risultato atteso
+  printf "$2" > "$work/$1"
+  got=$(yara "$here/qkuys_bot_75pro.yar" "$work/$1" | awk '{print $1}')
+  if [ "$got" = "$3" ]; then echo "ok       $1"; else echo "FAIL     $1: atteso '$3', ottenuto '$got'"; fail=1; fi
+}
+qk_expect qkuys_bot       '\x7fELFAGENT %%s %%s %%s sshd: [guard] udp_ovh /dev/shm/.g --once' "Qkuys_DDoS_Bot_75Pro"
+qk_expect qkuys_due_soli  '\x7fELFAGENT %%s %%s %%s sshd: [guard]'                           ""
+
 exit $fail
