@@ -2,7 +2,7 @@
 
 > **In parole semplici:** Dopo un login SSH con `root:root`, l'attaccante controlla che l'host esegua davvero i binari, elimina il malware concorrente e cerca un pool Monero raggiungibile (`pool[.]supportxmr[.]com:80`). Il miner vero e proprio non è stato caricato.
 
-## 🧭 Da quale file iniziare? (Moduli puliti, senza `libc`)
+## 🧭 Da quale file iniziare? (Pseudo-C ricostruito e commentato, senza `libc`)
 
 | Ordine | File | Difficoltà | Cosa trovi dentro |
 |---|---|---|---|

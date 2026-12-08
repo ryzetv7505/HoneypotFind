@@ -20,6 +20,9 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `09_Nuovo_Stager_880B/` | Mini-stager ARM echo-loader da `880 B` (variante DigitalOcean) | `167.99.0.202:3333` (`AS14061`) |
 | `10_Docker_Escape_e_HTTP_Droppers/` | Tutti i deploy su **Docker `:2375`** (`chroot /mnt/`, `vurl()`, cron base64), **HTTP/S** (`SpaceDown`, `Mozi`) e **SSH** (`scp`) | `31.56.209.34`, `111.53.59.190`, `39.107.104.228`, `220.181.1.163` |
 | `11_SSH_Nezha_Agent_C2/` | Deploy **SSH** dell'agent Rust `nezha-rs` con C2, `NZ_CLIENT_SECRET` e `TG_BOT_TOKEN` estratti | `dash-server.132546.xyz:8007` (`66.187.5.175`) |
+| `12_Telnet_Kla_Dropper/` | Script **Telnet** `kla.sh` che prova a scaricare il bot per 15 architetture | `85.121.148.131` |
+| `13_Telnet_Zkd_Bot/` | Bot **Mirai-MRX v3** ARM7 non strippato (`.zkd`), protocollo cifrato `MRX3` | `204.10.161.68:8443` |
+| `14_Redis_Microsocks_Proxy/` | Cron via **Redis** che installa `microsocks` come proxy SOCKS5 aperto (`:23448`) | `54.86.87.30:8899` |
 | `15_SSH_Miner_Prep_Chain/` | Catena **SSH**: canary, due ripulitori di malware concorrente e scelta del pool Monero | `pool.supportxmr.com:80` |
 | `report/` | Report completi delle giornate di cattura | — |
 

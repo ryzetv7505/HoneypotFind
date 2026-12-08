@@ -1,5 +1,5 @@
 
-/home/dev/HoneypotFind/14_Redis_Microsocks_Proxy/f3a9f3c62cf1fb37_redis_microsocks.elf:     formato del file elf64-x86-64
+f3a9f3c62cf1fb37_redis_microsocks.elf:     formato del file elf64-x86-64
 
 
 Disassemblamento della sezione .text:
@@ -338,7 +338,7 @@ Disassemblamento della sezione .text:
   401e15:	e9 45 ff ff ff       	jmp    401d5f <main+0x4df>
   401e1a:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
 
-/home/dev/HoneypotFind/14_Redis_Microsocks_Proxy/f3a9f3c62cf1fb37_redis_microsocks.elf:     formato del file elf64-x86-64
+f3a9f3c62cf1fb37_redis_microsocks.elf:     formato del file elf64-x86-64
 
 
 Disassemblamento della sezione .text:

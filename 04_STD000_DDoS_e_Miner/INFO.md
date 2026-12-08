@@ -36,6 +36,6 @@ Terza ricompilazione catturata da `77.239.124.124`:
 - `std000_armv4l_v3_736bca84.elf` (`226,444 B`, `chmod 400`) — SHA-256: `736bca84f2343121e8ad3ab7dec870900de72f57666f08da776234f0266ec16f`
 
 ## Aggiornamento v4 (`2026-12-04 14:49 UTC`)
-Quarta ricompilazione catturata dal vivo da `77.239.124.124` (segmento `LOAD` cresciuto di `+360 B` su ARMv7l e `+536 B` su ARMv4l; blob C2 cifrato identico a v1–v3, spostato a `0x47284` su ARMv7l e `0x32bd8` su ARMv4l — vedi [ANALISI_V1_V4.md](file:///home/dev/HoneypotFind/04_STD000_DDoS_e_Miner/ANALISI_V1_V4.md)):
+Quarta ricompilazione catturata dal vivo da `77.239.124.124` (segmento `LOAD` cresciuto di `+360 B` su ARMv7l e `+536 B` su ARMv4l; blob C2 cifrato identico a v1–v3, spostato a `0x47284` su ARMv7l e `0x32bd8` su ARMv4l — vedi [ANALISI_V1_V4.md](ANALISI_V1_V4.md)):
 - `std000_armv7l_v4_4b19e300.elf` (`312,500 B`, `chmod 400`) — SHA-256: `4b19e300398b453757ae1048e98c03456ffa12f6509b92a262994c24153c5f51`
 - `std000_armv4l_v4_6e660c8c.elf` (`226,444 B`, `chmod 400`) — SHA-256: `6e660c8c7b1c7435821477800d420ec587494702ea0ffb162e36a76889a8fee1`

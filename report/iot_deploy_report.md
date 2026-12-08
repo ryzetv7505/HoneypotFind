@@ -22,8 +22,8 @@
 
 ## 2. Analisi Statica del Sample (`captured_d.elf`)
 
-File ricostruito: [captured_d.elf](file:///home/dev/.gemini/antigravity/brain/c91514b4-fb0e-45a4-b6b3-5471005f85f3/scratch/captured_d.elf)  
-Log grezzo della sessione: [chmod_session.jsonl](file:///home/dev/.gemini/antigravity/brain/c91514b4-fb0e-45a4-b6b3-5471005f85f3/scratch/chmod_session.jsonl)
+File ricostruito: `captured_d.elf`  
+Log grezzo della sessione: `chmod_session.jsonl`
 
 ### Hash crittografici
 - **SHA-256**: `4174a452a465c4104c895d326cc6b2f31f3706b6ba5272c4baea2063802624f6`
@@ -84,7 +84,7 @@ flowchart LR
 ## 4. Impatto sul Sensore e Miglioramenti Introdotti
 
 - **Telnet deploy rate**: salito al **12.5%** (dal 6.7% precedente) subito dopo i fix `cat /proc`, `/proc/self/exe` e metacaratteri shell.
-- **Quarantena automatica attiva** in [iot.js](file:///home/dev/.gemini/antigravity/scratch/aegis-honeypot/shell/iot.js#L35-L143):
+- **Quarantena automatica attiva** in `iot.js`:
   - I futuri drop via **`echo_hex`** (anche con offuscamento `${VAR}`) e via **`wget`/`ftpget`** (HTTP/HTTPS) vengono salvati automaticamente in `/var/lib/aegis/samples/` con permessi **`0400` read-only** (limite `50MB`, timeout `10s`, blocco SSRF).
   - Ogni sample viene registrato in `/var/lib/aegis/downloads.jsonl` con `sha256`, `magic` bytes, architettura (`ELF ARM` / `ELF x86` / `ELF MIPS` / `Script` / `PE`) e path.
-- **Digest aggiornato** in [aegis-digest.js](file:///home/dev/.gemini/antigravity/scratch/aegis-honeypot/intel/aegis-digest.js#L192-L215) con la metrica `Samples catturati (24h)` e il conteggio degli hash unici.
+- **Digest aggiornato** in `aegis-digest.js` con la metrica `Samples catturati (24h)` e il conteggio degli hash unici.
