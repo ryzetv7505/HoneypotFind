@@ -39,3 +39,10 @@ Terza ricompilazione catturata da `77.239.124.124`:
 Quarta ricompilazione catturata dal vivo da `77.239.124.124` (segmento `LOAD` cresciuto di `+360 B` su ARMv7l e `+536 B` su ARMv4l; blob C2 cifrato identico a v1–v3, spostato a `0x47284` su ARMv7l e `0x32bd8` su ARMv4l — vedi [ANALISI_V1_V4.md](ANALISI_V1_V4.md)):
 - `std000_armv7l_v4_4b19e300.elf` (`312,500 B`, `chmod 400`) — SHA-256: `4b19e300398b453757ae1048e98c03456ffa12f6509b92a262994c24153c5f51`
 - `std000_armv4l_v4_6e660c8c.elf` (`226,444 B`, `chmod 400`) — SHA-256: `6e660c8c7b1c7435821477800d420ec587494702ea0ffb162e36a76889a8fee1`
+
+## Aggiornamento v5 `pkgd` (`2026-12-08 15:07 UTC`)
+Stesso server payload, nuovo nome e **nuovo C2**. Dettagli in [ANALISI_V5_PKGD.md](ANALISI_V5_PKGD.md).
+- `pkgd_armv7l_v5_425eadfe.elf` (`321,024 B`, `chmod 400`) — SHA-256: `425eadfede74358f4b404cedb70edb8f4b601a1c3d4f9d47f3d67e302139a5ba`
+- `pkgd_armv4l_v5_1d8d80ac.elf` (`234,988 B`, `chmod 400`) — SHA-256: `1d8d80accf29bcdeebfa93cb0aece6a4f6196c22dcbad473c292d9b3d9245d5e`
+- **C2 v5**: `ordercatgo.duckdns[.]org:443`
+- **C2 v1–v4** (decifrato il `2026-12-08`): `swissnet711911[.]top`

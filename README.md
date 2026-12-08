@@ -38,7 +38,7 @@ flowchart LR
 | [`01_Mirai_Echo_Loader/`](01_Mirai_Echo_Loader) | **Mirai Echo Loader** | Telnet inline hex ELF | Reports, session logs, decompiled `.c` |
 | [`02_Mirai_HTTP_Stager/`](02_Mirai_HTTP_Stager) | **Mirai HTTP Stager & ChaCha20 Bot (`wowowcow.dns.army`)** | Telnet / HTTP `:8080` | `stager_arm.c`, `stager_x86.c`, `b741717cf459434a_arm7.c`, `b17fb91f18f121fb_arm7.c` (`v1`–`v5`), [REPORT](02_Mirai_HTTP_Stager/REPORT_ARM7_WOWOWCOW.md) |
 | [`03_Deathstar_Dropper/`](03_Deathstar_Dropper) | **Deathstar Dropper** (`smhfatty.sh`) | Multi-arch shell | Shell dropper & analysis |
-| [`04_STD000_DDoS_e_Miner/`](04_STD000_DDoS_e_Miner) | **STD000 DDoS & Miner** (`v1`–`v4`) | IoT / Telnet | Reports & decompiled `.c` |
+| [`04_STD000_DDoS_e_Miner/`](04_STD000_DDoS_e_Miner) | **STD000 DDoS & Miner** (`v1`–`v5` `pkgd`) | IoT / Telnet | Reports & decompiled `.c` |
 | [`05_Docker_CryptoMiner_XMRig/`](05_Docker_CryptoMiner_XMRig) | **XMRig Cryptominer** | Docker API `:2375` | Container abuse forensics |
 | [`06_KITFFB_Mozi_P2P/`](06_KITFFB_Mozi_P2P) | **Mozi P2P** (`Mozi.a` / `Mozi.m`) | IoT + DHT bootstrap | ARM/MIPS decompiled `.c` & DHT IOCs |
 | [`07_Web29c_Botnet/`](07_Web29c_Botnet) | **Web29c Botnet** | IoT / HTTP | Reports & decompiled `.c` |
@@ -58,13 +58,14 @@ flowchart LR
 ## 🔍 IOC Feeds & Detection
 
 - [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Mirai-MRX3`, `Beekeeper ADB`, `Hagaseca`, `UFO Miner`, `kla.sh`)
-- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`40` IPs; see `ioc_classified.csv` for role separation)
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`42` IPs; see `ioc_classified.csv` for role separation)
 - [`ioc_feeds/ioc_classified.csv`](ioc_feeds/ioc_classified.csv) — Role-tagged IOCs (`c2`, `staging`, `scan_source`, `mining_pool`) with first-seen UTC timestamps
 - [`ioc_feeds/2026-12-08_postgresql_xmrig.txt`](ioc_feeds/2026-12-08_postgresql_xmrig.txt) — Timestamped snapshot for the `2026-12-08` PostgreSQL miner (diff-friendly)
+- [`ioc_feeds/2026-12-08_std000_pkgd.txt`](ioc_feeds/2026-12-08_std000_pkgd.txt) — Timestamped snapshot for the `2026-12-08` STD000 `pkgd` build (diff-friendly)
 - [`ioc_feeds/2026-12-08_ssh_miner_prep.txt`](ioc_feeds/2026-12-08_ssh_miner_prep.txt) — Timestamped snapshot for `2026-12-08` captures (diff-friendly)
 - [`ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt`](ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) — Timestamped snapshot for `2026-12-06` captures (diff-friendly)
-- [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`5` domains)
-- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`32` hashes)
+- [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`7` domains)
+- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`34` hashes)
 - [`ioc_feeds/c2_watch.json`](ioc_feeds/c2_watch.json) — Structured C2 & staging infrastructure watchlist
 - [`ioc_feeds/c2_watch.jsonl`](ioc_feeds/c2_watch.jsonl) — Append-only IOC event stream
 - [`LEGGIMI.md`](LEGGIMI.md) — Italian archive overview
@@ -78,6 +79,7 @@ flowchart LR
 
 | Capture Date (UTC) | Campaign / Family | Service / Vector | Source / Infrastructure (Role) | Original Sample SHA-256 |
 |---|---|---|---|---|
+| `2026-12-08 15:07` | **STD000 `v5` `pkgd`** (`armv7l`) | Telnet / HTTP (`8085/tcp`) | `ordercatgo.duckdns[.]org:443` (`c2`) / `77.239.124[.]124` (`staging`) | `425eadfede74358f4b404cedb70edb8f4b601a1c3d4f9d47f3d67e302139a5ba` |
 | `2026-12-08 12:57` | **PostgreSQL XMRig** (`xmrig.x`, XOR) | PostgreSQL (`5432/tcp`) | `k.vietnam852[.]com:88` (`staging`) / `62.84.182[.]254` (`scan_source`) | `a966813a945350c07f9ad82a0ce957ca5e646957c4c7d896eccafcad49b771f5` |
 | `2026-12-08 09:42` | **SSH Miner Prep** (`chooseServer1`) | SSH (`scp`) | `192.42.116[.]106` (`scan_source`) | `5c96cf20bbbd50841b58a8d1f7942fc8e36b117057f4c4ab7667dbcd05a51970` |
 | `2026-12-08 09:41` | **SSH Miner Prep** (`removeMalware1`) | SSH (`scp`) | `192.42.116[.]106` (`scan_source`) | `f3250fec129279430098555102b3ceba7d0ce4ccd67ddf307f505047f62f431d` |

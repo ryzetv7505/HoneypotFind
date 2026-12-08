@@ -1,0 +1,287 @@
+Stringhe decifrate da pkgd ARMv7l (offset nel file). I blocchi possono essere troncati o avere pochi byte spuri in coda.
+
+== 0x48121
+48 Safari/604.1
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36
+Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:126.0) Gecko/20100101 Firefox/126.0
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36
+text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8
+en-US,en;q=0.9
+en-GB,en;q=0.9
+en-US,en;q=0.9,fr;q=
+
+== 0x48bd8
+/bin/sh
+sh
+-c
+/dev/ptmxi.ddv/pts/vd
+/bin
+
+== 0x48c44
+/dev/.wdt
+/tmp/.wdt
+/var/tmp/.wdt
+/data/local/tmp/.wdt
+/mnt/mtd/.wdt
+/proc/%d/stat
+/proc
+/proc/%s/comm
+/proc/self/exe
+pkgd
+[kworker/
+/proc/%s/exe
+
+== 0x48d00
+wget
+curl
+tftp
+ftpget
+sh
+ash
+/proc/%d/cmdline
+/proc/%d/comm
+/proc/%d/stat
+busybox
+/dev/watchdog
+/dev/watchdog0
+/dev/watchdog1
+/dev/watchdog2
+/dev/wdt
+/dev/wdt0
+/dev/wdt1
+/dev/misc/watchdog
+/dev/watchdog/0
+/dev/wdt/watchdog
+/dev
+watchdog
+wdt
+/dev/%s
+watchdogd
+wdtd
+wdtctl
+/proc
+
+== 0x48f50
+/proc/self/exe
+/tmp
+/var/tmp
+/dev/shm
+/data/local/tmp
+.wdt
+/proc/self/oom_score_adj
+/proc/self/oom_adj
+default
+/
+/proc/cpuinfo
+model name
+Processor
+cpu model
+Hardware
+unknown
+/proc/sys/fs/file-max
+/proc/sys/fs/nr_open
+/proc/sys/kernel/threads-max
+/proc/sys/kernel/pid_max
+/proc/sys/vm/max_map_count
+/proc/sys/net/ipv4/ip_local_port_range
+/proc/sys/net/ipv4/tcp_tw_reuse
+/proc/sys/net/ipv4/tcp_fin_timeout
+/proc/sys/net/ipv4/tcp_max_tw_buckets
+/proc/sys/net/core/somaxconn
+
+== 0x4932c
+/data
+/mnt/ubi
+/home
+/opt
+/mnt/ata
+/data/data
+/data/data/setup
+/var
+/etc
+/root
+/config
+/usr/bin
+/usr/sbin
+/bin
+/sbin
+/mnt/mtd
+
+== 0x49518
+/etc/profile.d
+/etc/cron.d
+/etc/periodic/15min
+/etc/network/if-up.d
+/etc/ppp/ip-up.d
+/etc/rc2.d
+/etc/rc4.d
+/etc/rcS.d
+/etc/rc.d/init.d
+/etc/hotplug.d/block
+/etc/hotplug.d/usb
+/etc/hotplug.d/tty
+/etc/udev/rules.d
+/etc/init
+/etc/mdev.conf
+/etc/crontab
+/etc/bash.bashrc
+/root/.bashrc
+/etc/init.d/rc.sysinit
+/etc/rc.d/rc.sysinit
+/mnt/mtd/ipc_start.sh
+/mnt/mtd/Config/Scripts/start.sh
+
+== 0x49694
+%s/.p%d%u
+%s.new.%d
+%s/.%s
+%s %s
+::respawn:%s
+%s >/dev/null 2>&1 &
+%s/S99%s
+#!/bin/sh\nexit 0\n
+/proc/%d/comm
+/proc/%d/exe
+/proc/%d/task
+exit 0
+*/10 * * * * %s %s >/dev/null 2>&1
+[ -x %s ] && %s %s >/dev/null 2>&1 &
+%s.bak
+K  '
+
+== 0x49834
+|jffs2|ubifs|yaffs2|yaffs|ext2|ext3|ext4|vfat|msdos|f2fs|exfat|]
+
+== 0x498ac
+/mnt/mtdblock/auto.sh
+/mnt/mtd/Config/user.lua
+os.execute("%s %s >/dev/null 2>&1 &")
+/proc
+/proc/%s/fd
+/proc/%d/comm
+/dev/watchdog
+%s/%s.sh
+%s/99-%s.rules
+%s/%s.conf
+
+== 0x49954
+svc.micom
+svc.action
+svc.config
+reboot
+shutdown
+poweroff
+halt
+systemd
+systemctl
+procd
+daemon
+dvrdvs
+upgrade
+
+== 0x499c8
+/sbin/reboot
+/sbin/shutdown
+/sbin/poweroff
+/sbin/halt
+/bin/reboot
+/bin/shutdown
+/bin/poweroff
+/bin/halt
+/usr/sbin/reboot
+/usr/sbin/shutdown
+/usr/sbin/poweroff
+/usr/sbin/halt
+/usr/bin/reboot
+/usr/bin/shutdown
+/usr/bin/poweroff
+/usr/bin/halt
+/system/bin/reboot
+/system/bin/shutdown
+/system/bin/poweroff
+/system/bin/halt
+
+== 0x4b788
+login:
+login :
+username
+user name
+user:
+user :
+password
+pass
+$
+#
+>
+incorrect
+denied
+invalid
+failed
+assword
+ogin:
+is a directory
+unexpected
+-bash:
+bash: 
+/bin/bash:
+programs included with the debian
+programs included with the gnu
+the programs included with the
+debian gnu/linux comes with absolutely no warranty
+gnu/linux comes with absolutely no warranty
+the exact distribution terms for each program
+individual files in /usr/share/doc
+ubuntu comes with absolutely no warranty
+command is not existed
+error::
+not existed
+unknown command
+invalid command
+tejl
+uname -m
+cat /proc
+cat:
+/proc
+attempt
+last login
+pass:
+/dev/urandom
+/proc/meminfo
+MemAvailable:
+MemFree:
+
+== 0x4bc50
+http://
+GET 
+ HTTP/1.1\r\nHost: 
+\r\nConnection: close\r\n\r\n
+/proc/self/exe
+/proc/self/cmdline
+
+== 0x4bdbc
+0123456789abcdef
+"%s":"
+job_id
+blob
+target
+seed_hash
+id
+"status":"OK"
+{"id":1,"jsonrpc":"2.0","method":"login","params":{"login":"%s","pass":"%s","rigid":"%s"}}\n
+{"id":2,"jsonrpc":"2.0","method":"submit","params":{"id":"%s","job_id":"%s","nonce":"%s","result":"%s"}}\n
+1
+/sys/fs/cgroup/memory.max
+/sys/fs/cgroup/memory/memory.max
+/sys/fs/cgroup/memory/memory.limit_in_bytes
+/sys/fs/cgroup/memory.current
+/sys/fs/cgroup/memory/memory.current
+/sys/fs/cgroup/memory/memory.usage_in_bytes
+/proc/meminfo
+MemAvailable:
+MemFree:
+Buffers:
+Cached:
+x

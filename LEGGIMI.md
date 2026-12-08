@@ -12,7 +12,7 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `01_Mirai_Echo_Loader/` | Mini-scaricatore Mirai inviato via Telnet in esadecimale (1.3 KB) | `101.53.134.34:2345` |
 | `02_Mirai_HTTP_Stager/` | Mini-scaricatore HTTP (versione ARM e x86) | `82.39.155.169:80` |
 | `03_Deathstar_Dropper/` | Script bash (`smhfatty.sh`) che scarica 11 versioni del malware | `5.175.221.19:9982` |
-| `04_STD000_DDoS_e_Miner/` | Botnet completa (312 KB): attacchi DDoS HTTP/2 + miner Monero + scanner Telnet | Payload: `77.239.124.124:8085` (C2 cifrato in `.rodata`) |
+| `04_STD000_DDoS_e_Miner/` | Botnet completa (312 KB): attacchi DDoS HTTP/2 + miner Monero + scanner Telnet | Payload: `77.239.124.124:8085` (C2 v5: `ordercatgo.duckdns.org:443`) |
 | `05_Docker_CryptoMiner_XMRig/` | Tentativo di avviare un miner Monero via Docker API (`:2375`) | `gulf.moneroocean.stream:10001` |
 | `06_KITFFB_Mozi_P2P/` | Botnet P2P **Mozi** (`Mozi.a` ARM `308 KB` + `Mozi.m` MIPS UPX `135 KB`) | Rete DHT (`112.248.163.35:60928`, `115.197.203.98:58475`, `196.190.0.118:58891`) |
 | `07_Web29c_Botnet/` | Botnet ARM DDoS multi-vettore (HTTP/2, SSDP, SIP) + bot killer (`341 KB`) | `77.239.124.166` (stesso `/24` di `std000`) |

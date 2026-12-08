@@ -6,6 +6,50 @@
   "notes": "Static-only defensive threat-intelligence manifest. Compiled binaries are excluded via .gitignore; SHA-256 hashes allow external correlation.",
   "samples": [
     {
+      "sha256": "425eadfede74358f4b404cedb70edb8f4b601a1c3d4f9d47f3d67e302139a5ba",
+      "capture_utc": "2026-12-08T15:07:00Z",
+      "campaign": "STD000 v5 pkgd (ARMv7l)",
+      "directory": "04_STD000_DDoS_e_Miner",
+      "service_vector": "telnet -> wget http",
+      "role": [
+        "c2",
+        "staging"
+      ],
+      "infrastructure": [
+        "ordercatgo.duckdns.org:443",
+        "77.239.124.124:8085"
+      ],
+      "artifacts": [
+        "04_STD000_DDoS_e_Miner/ANALISI_V5_PKGD.md",
+        "04_STD000_DDoS_e_Miner/decompiled/v5/pkgd_armv7l_v5_425eadfe.c"
+      ],
+      "yara_rules": [
+        "yara/std000_pkgd.yar"
+      ]
+    },
+    {
+      "sha256": "1d8d80accf29bcdeebfa93cb0aece6a4f6196c22dcbad473c292d9b3d9245d5e",
+      "capture_utc": "2026-12-08T15:07:00Z",
+      "campaign": "STD000 v5 pkgd (ARMv4l)",
+      "directory": "04_STD000_DDoS_e_Miner",
+      "service_vector": "telnet -> wget http",
+      "role": [
+        "c2",
+        "staging"
+      ],
+      "infrastructure": [
+        "ordercatgo.duckdns.org:443",
+        "77.239.124.124:8085"
+      ],
+      "artifacts": [
+        "04_STD000_DDoS_e_Miner/ANALISI_V5_PKGD.md",
+        "04_STD000_DDoS_e_Miner/decompiled/v5/pkgd_armv4l_v5_1d8d80ac.c"
+      ],
+      "yara_rules": [
+        "yara/std000_pkgd.yar"
+      ]
+    },
+    {
       "sha256": "a966813a945350c07f9ad82a0ce957ca5e646957c4c7d896eccafcad49b771f5",
       "capture_utc": "2026-12-08T12:57:05Z",
       "campaign": "PostgreSQL XMRig (XOR wrapper)",
