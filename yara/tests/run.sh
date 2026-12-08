@@ -64,4 +64,17 @@ perfctl_bin_expect upx_magic_spostata "$elf64${pad}x${upxm}xx$upxm$upxm" ""
 perfctl_expect go_tor_onion "$(printf '\x7fELF')go1.19 %v.onion:%v HiddenServiceDir src/core/or/x.c" "Perfctl_Unpacked_Go_Tor"
 perfctl_expect tor_senza_onion "$(printf '\x7fELF')go1.19 HiddenServiceDir src/core/or/x.c orport=" ""
 
+xmr_expect() { # nome, contenuto (formato printf), risultato atteso
+  printf "$2" > "$work/$1"
+  got=$(yara "$here/postgresql_xmrig_xor.yar" "$work/$1" | awk '{print $1}' | sort | paste -sd' ' -)
+  if [ "$got" = "$3" ]; then echo "ok       $1"; else echo "FAIL     $1: atteso '$3', ottenuto '$got'"; fail=1; fi
+}
+xmr_expect watch_runner   'D=/tmp/.x; PL=/look/xmrig.bin\n"$D/[kworker]" k="Jv42"' "PostgreSQL_XMRig_Watch_Runner"
+xmr_expect watch_due      'D=/tmp/.x; "$D/[kworker]"'                              ""
+xmr_expect kworker_unit   '[Service]\nExecStart=/tmp/.x/[kworker] -c /tmp/.x/config.json' "PostgreSQL_XMRig_Kworker_Service"
+xmr_expect pwnkit_elf     '\x7fELFmodule UTF-8// PKEXEC// pkexec 2 GCONV_PATH=./.pkexec CHARSET=pkexec .pkexec/pkexec.so' "PwnKit_ly4k_Shared_Object"
+xmr_expect pwnkit_non_elf 'module UTF-8// PKEXEC// pkexec 2 GCONV_PATH=./.pkexec CHARSET=pkexec .pkexec/pkexec.so' ""
+xmr_expect pwnkit_script  'mkdir GCONV_PATH=.; gconv_init; /usr/bin/pkexec; CHARSET=PWNKIT' "PwnKit_Compile_On_Target_Script"
+xmr_expect pkexec_legit   '/usr/bin/pkexec --help; gconv_init' ""
+
 exit $fail

@@ -74,3 +74,9 @@ la5scs63vyavww6m2nxskeceesxqbjglzuwkrr3e5s7ajx4vn5h5blyd.onion,domain,c2,18_Post
 6rwbijatxsduhvbwavqvrayfqki6vi6k4k62yjkujpr5dufdogldljid.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Tor onion C2 (ports 443/80) decrypted from perfctl binary
 6kzilz46krj47gfywu7qpcvo4gayfo7ttv4sqqo6tfzkln7ue4aibaid.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Onion in perfctl config; role undetermined
 tivdagigpkjr6sn7futgyripfq3bao6yfgxnhx7eansqysvk2mttfwyd.onion,domain,c2,18_PostgreSQL_Perfctl_Dropper,2026-12-08T19:39Z,Onion in perfctl config; role undetermined
+201.103.151.187,ipv4,scan_source,16_PostgreSQL_XMRig_XOR,2026-12-08T20:40Z,Full COPY PROGRAM chain: miner + persistence + PwnKit (Uninet AS8151 MX)
+pg.vietnam852.com,domain,c2,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,Bot telemetry /count/xmr.php on TCP/88; resolves to 177.104.169.18
+15.235.234.220,ipv4,egress_check,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,TCP/443 connect test before install; role unconfirmed (OVH CA)
+xmr-ru.kryptex.network,domain,mining_pool,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,Public pool TCP/7029 in config.json
+xmr-hk.kryptex.network,domain,mining_pool,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,Public pool TCP/7029 in config.json
+xmr-us-east1.nanopool.org,domain,mining_pool,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,Public pool TCP/10300 in config.json

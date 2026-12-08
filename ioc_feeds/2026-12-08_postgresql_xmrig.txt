@@ -8,3 +8,23 @@ k.vietnam852.com:88       # staging | /look/xmrig.x
 
 # XOR-wrapped payload (key "Jv42")
 a966813a945350c07f9ad82a0ce957ca5e646957c4c7d896eccafcad49b771f5
+
+# PostgreSQL (activity 2026-12-08 20:40-20:44 UTC, full session, payload fetched 20:53 UTC)
+201.103.151.187        # scan_source | SQL execution chain, miner + PwnKit
+pg.vietnam852.com:88      # c2 | bot telemetry /count/xmr.php?data=<id>|<hashrate>|<shares>|0|<pool>|rx/0|0|0
+177.104.169.18:88          # staging + telemetry | k. and pg.vietnam852.com as resolved on 2026-12-08 20:5x
+k.vietnam852.com:88       # staging | /look/xmrig.bin (plaintext XMRig 6.26.0), ftp://123:123@ fallback
+15.235.234.220:443         # egress_check | TCP connect test only (OVH CA), role unconfirmed
+xmr-ru.kryptex.network:7029        # mining_pool | public pool abused
+xmr-hk.kryptex.network:7029        # mining_pool | public pool abused
+xmr-us-east1.nanopool.org:10300    # mining_pool | public pool abused
+
+# Monero wallet (worker PG1028PL)
+4Ao7AGamzR4cs4E4uK5tcFF9TR6ouXMY4LAi64jHGYQZRWYCupQ7coBGzE7BtcHBWvQFreNEMg1s9iws7ejgwZtB1gQ55Uq
+
+# Files written on target (watch.sh hash withheld: contains sensor identifier)
+95f5df410163b693ce1109bd47bacdf9d0e88b43e171f98eeb33e6f6cc711136  # /tmp/.x/config.json
+bec7c9a853ad40d30b140064537c839d57432b2a8fcc272ce0635cb538a2f006  # km.service -> /etc/systemd/system/[kworker].service
+e67d30bd2dfb446eb8ace3a1cf9ecbf195a2c2f2269a8a92b48189cc695c33c1  # kw.service (systemd --user)
+44e83f84a5d5219e2f7c3cf1e4f02489cae81361227f46946abe4b8d8245b879  # /tmp/.pk PwnKit ELF (CVE-2021-4034)
+115b910a67aa7f94f3eebbc0981dc4d60058c705cd0462608566c4a75eeaaa88  # /tmp/.pks PwnKit compile script

@@ -148,14 +148,37 @@
       ],
       "infrastructure": [
         "k.vietnam852.com:88",
-        "62.84.182.254"
+        "62.84.182.254",
+        "pg.vietnam852.com:88",
+        "201.103.151.187"
       ],
       "artifacts": [
         "16_PostgreSQL_XMRig_XOR/INFO.md",
-        "16_PostgreSQL_XMRig_XOR/modules/02_runner.sh"
+        "16_PostgreSQL_XMRig_XOR/modules/02_runner.sh",
+        "16_PostgreSQL_XMRig_XOR/modules/06_sessione_2026-12-08.md",
+        "16_PostgreSQL_XMRig_XOR/modules/07_watch.sh",
+        "16_PostgreSQL_XMRig_XOR/modules/08_config_completa.md",
+        "16_PostgreSQL_XMRig_XOR/modules/09_persistenza.md",
+        "16_PostgreSQL_XMRig_XOR/modules/10_pwnkit.md"
       ],
       "yara_rules": [
         "yara/postgresql_xmrig_xor.yar"
+      ],
+      "related_captures": [
+        {
+          "capture_utc": "2026-12-08T20:42:30Z",
+          "source_ip": "201.103.151.187",
+          "service_vector": "postgresql -> COPY PROGRAM -> base64 files",
+          "sha256": [
+            "95f5df410163b693ce1109bd47bacdf9d0e88b43e171f98eeb33e6f6cc711136",
+            "bec7c9a853ad40d30b140064537c839d57432b2a8fcc272ce0635cb538a2f006",
+            "e67d30bd2dfb446eb8ace3a1cf9ecbf195a2c2f2269a8a92b48189cc695c33c1",
+            "44e83f84a5d5219e2f7c3cf1e4f02489cae81361227f46946abe4b8d8245b879",
+            "115b910a67aa7f94f3eebbc0981dc4d60058c705cd0462608566c4a75eeaaa88"
+          ],
+          "payload_fetched_utc": "2026-12-08T20:53:59Z",
+          "payload_sha256": "b20f39fc00d242e706b6c30367ad811c676e0575050a4ec2f30104b696944b49"
+        }
       ]
     },
     {
