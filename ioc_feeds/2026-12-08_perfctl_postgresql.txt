@@ -8,5 +8,9 @@
 # SHA-256 (dropper script)
 d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd
 
-# MD5 of the expected /tmp/httpd (11155383 bytes, not captured)
+# perfctl main binary /tmp/httpd (11155383 bytes, served only to User-Agent curl/7.74.9)
+dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438
+# same, after UPX unpacking
+58c09d9eaa2ce48bfdb7625359634fce00410405379ab4edd4264eeeb07d12ef
+# MD5 checked by the dropper
 088fcfc676ea316276a653dc5867a607

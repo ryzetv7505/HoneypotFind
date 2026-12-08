@@ -1,6 +1,6 @@
 # 18 — Dropper perfctl via PostgreSQL
 
-Cattura `2026-12-08 19:28 UTC`, honeypot PostgreSQL (`5432/tcp`). Solo lettura del sorgente: **mai eseguito**, nessuna connessione al server di distribuzione o all'indirizzo nascosto nello script.
+Cattura `2026-12-08 19:28 UTC` (script) e `19:39 UTC` (binario), honeypot PostgreSQL (`5432/tcp`). Solo analisi statica: **niente è stato eseguito**, nessuna connessione all'indirizzo nascosto nello script né alla rete Tor.
 
 ## Dati principali
 
@@ -12,7 +12,8 @@ Cattura `2026-12-08 19:28 UTC`, honeypot PostgreSQL (`5432/tcp`). Solo lettura d
 | Server payload | `hxxp://74.207.235[.]70/promocioni4.php` (Linode / Akamai, US) |
 | Indirizzo nascosto | `169.58.53[.]74:40208` (AS51167 Contabo, DE), scritto in `/tmp/.xdiag/int/xppi` |
 | Attaccante | `154.16.112[.]232` (HostForWeb / IPXO, US) |
-| Binario atteso | `/tmp/httpd`, 11155383 byte, MD5 `088fcfc676ea316276a653dc5867a607` (**non catturato**) |
+| Binario | `/tmp/httpd`, 11155383 byte, MD5 `088fcfc676ea316276a653dc5867a607`, SHA-256 `dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438` |
+| Binario decompresso | 20473440 byte, SHA-256 `58c09d9eaa2ce48bfdb7625359634fce00410405379ab4edd4264eeeb07d12ef` |
 
 ## Catena d'infezione
 
@@ -32,17 +33,24 @@ Dettagli delle query in [modules/01_catena_sql.md](modules/01_catena_sql.md).
 - **Scarica il binario** in `/tmp/httpd` con tre metodi in fila: `curl`, `wget`, e infine HTTP scritto a mano su `/dev/tcp`. Tutti e tre usano lo User-Agent **`curl/7.74.9`**.
 - **Verifica dimensione e MD5**, poi lo avvia come `httpd` con `KRI=kr` nell'ambiente e `/tmp` in testa al `PATH`. Ne lascia una copia con nome casuale di 14 lettere in `/dev/shm` o `/tmp`, che riusa alla prossima infezione.
 
-## Perché il binario non è stato catturato
+## Consegna condizionata dallo User-Agent (confermata)
 
-L'honeypot ha seguito l'URL alle `19:29:00` e ha ricevuto `HTTP 200` con un corpo di **1 byte** (`1`), salvato come `6b86b273…_postgresql_promocioni4.php`. È lo SHA-256 della stringa `1`, non un malware.
+Alle `19:29:00` l'honeypot ha seguito l'URL presentandosi come `curl/7.81.0` e ha ricevuto `HTTP 200` con un corpo di **1 byte** (`1`), lo SHA-256 `6b86b273…` della stringa `1`.
 
-Il server sceglie la risposta in base allo **User-Agent**. L'honeypot si presentava come `curl/7.81.0`, mentre lo script usa `curl/7.74.9` in tutti e tre i metodi di download. Aqua Nautilus ha documentato lo stesso comportamento per perfctl: il binario arriva solo con lo User-Agent giusto.
+Alle `19:39:55` la stessa richiesta, con lo User-Agent dello script **`curl/7.74.9`**, ha restituito il binario vero: dimensione e MD5 coincidono esattamente con quelli che lo script controlla. Il server consegna il malware solo a chi si presenta come il dropper, come Aqua Nautilus aveva documentato per perfctl. Chi analizza con strumenti propri riceve `1`.
 
-Altre condizioni (IP, Referer, numero di richieste) non sono escluse. La prova definitiva è una nuova richiesta con `curl/7.74.9`, che non abbiamo fatto.
+## Binario principale (analisi statica)
+
+- **Impacchettato con UPX modificato** per bloccare `upx -d`: la firma `UPX!` è sostituita da `3D F2 B7 9B` (4 occorrenze, header e trailer) e dopo il trailer ci sono 3 byte in più (`INF`). Ripristinata la firma e tolti i 3 byte, UPX 5.3.1 lo decomprime normalmente (20 MB).
+- **Programma Go 1.19 offuscato con [garble](https://github.com/burrowers/garble)**: nomi di pacchetti e funzioni casuali (anche quelli della libreria standard), build info cifrata, stringhe letterali cifrate. Percorsi, indirizzi e configurazione non compaiono in chiaro.
+- **Contiene Tor 0.4.9.15 completo**, compilato in C e collegato staticamente insieme a libevent, OpenSSL e zstd, con 211 relay *fallback* per il bootstrap. Sono inclusi il client, i circuiti e gli **onion service** (`HiddenServiceDir`, punti di introduzione e rendezvous).
+- Nel codice Go c'è il formato `%v.onion:%v`: l'indirizzo `.onion` del C2 viene composto a runtime e non è recuperabile senza decifrare le stringhe di garble.
+
+**Limiti:** non abbiamo ricavato l'indirizzo `.onion`, i comandi né i meccanismi di persistenza. Servono la decifratura delle stringhe garble (emulazione delle singole funzioni) o un'analisi dinamica in sandbox isolata, che non abbiamo fatto. Il dump di Ghidra non è pubblicato perché, con questo livello di offuscamento, sarebbe solo rumore.
 
 ## Attribuzione a perfctl
 
-Coincidono con i report pubblici su perfctl: la cartella `/tmp/.xdiag`, la cartella `/tmp/.perf.c`, il binario `httpd` in `/tmp`, il nome `perfctl` nel `pkill`, la consegna condizionata dallo User-Agent e l'elenco di miner concorrenti eliminati. Il binario non è stato analizzato, quindi l'attribuzione resta **probabile**. La dimensione attesa (11 MB) è più grande dei circa 9 MB riportati nel 2024: è plausibilmente una versione più recente.
+Coincidono con i report pubblici su perfctl: la cartella `/tmp/.xdiag`, la cartella `/tmp/.perf.c`, il binario `httpd` in `/tmp`, il nome `perfctl` nel `pkill`, la consegna condizionata dallo User-Agent e l'elenco di miner concorrenti eliminati. Il binario aggiunge altri due punti in comune: comunicazione via Tor e impacchettamento UPX. L'attribuzione è **solida ma non definitiva**, perché la logica Go non è stata decifrata. Con 11 MB è più grande dei circa 9 MB riportati nel 2024 e include Tor 0.4.9.15, quindi è una versione più recente.
 
 ## Difetti del codice
 
@@ -52,7 +60,8 @@ Coincidono con i report pubblici su perfctl: la cartella `/tmp/.xdiag`, la carte
 
 ## Rilevamento
 
-- Regola [`../yara/perfctl_dropper.yar`](../yara/perfctl_dropper.yar).
+- Regole [`../yara/perfctl_dropper.yar`](../yara/perfctl_dropper.yar): lo script, il binario impacchettato (firma UPX `3D F2 B7 9B`) e quello decompresso.
+- Un processo che non è Tor ma contiene Tor (traffico verso i relay Tor da un `httpd` in `/tmp`).
 - Cartelle `/tmp/.xdiag` e `/tmp/.perf.c`, file `/tmp/.xdiag/int/xppi`, `/tmp/.xdiag/p`, `/tmp/.xdiag/ver`, `/tmp/.install.pid*`.
 - Processo `httpd` con eseguibile in `/tmp` o `/dev/shm`; variabile d'ambiente `KRI=kr`.
 - Richieste HTTP con User-Agent esatto `curl/7.74.9`.
@@ -75,6 +84,8 @@ Coincidono con i report pubblici su perfctl: la cartella `/tmp/.xdiag`, la carte
 | `T1105` | Ingress Tool Transfer | `curl`/`wget`/`/dev/tcp` | codice |
 | `T1489` | Service Stop | uccisione dei miner concorrenti | codice |
 | `T1222.002` | Linux File and Directory Permissions Modification | `chattr -ia`, `chmod` | codice |
+| `T1027.002` | Software Packing | UPX con firma alterata | analisi statica |
+| `T1090.003` | Multi-hop Proxy | Tor incorporato, onion service | analisi statica |
 | `T1036.005` | Match Legitimate Resource Name or Location | binario chiamato `httpd` | codice |
 | `T1082` | System Information Discovery | `uname -m`, `SELECT version()` | osservato |
 

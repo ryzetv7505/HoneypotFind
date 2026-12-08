@@ -52,7 +52,7 @@ flowchart LR
 | [`15_SSH_Miner_Prep_Chain/`](15_SSH_Miner_Prep_Chain) | **SSH Miner Preparation Chain** | SSH `scp` | Canary disassembly, killer & pool-probe decompiled `.c`, shell script, XMR wallet |
 | [`16_PostgreSQL_XMRig_XOR/`](16_PostgreSQL_XMRig_XOR) | **PostgreSQL → XMRig (XOR)** | PostgreSQL `:5432` | SQL attack chain, shell fragments, XOR wrapper analysis (stock XMRig 6.26.0) |
 | [`17_SSH_PerlBot_IRC/`](17_SSH_PerlBot_IRC) | **Perl IRC bot** (`wei`) | SSH `:22` | Static analysis, command list, IOC, YARA (full script not published) |
-| [`18_PostgreSQL_Perfctl_Dropper/`](18_PostgreSQL_Perfctl_Dropper) | **perfctl dropper** | PostgreSQL `:5432` | SQL chain, annotated dropper, User-Agent-gated delivery (binary not captured), YARA |
+| [`18_PostgreSQL_Perfctl_Dropper/`](18_PostgreSQL_Perfctl_Dropper) | **perfctl dropper** | PostgreSQL `:5432` | SQL chain, annotated dropper, User-Agent-gated delivery (confirmed), unpacked Go + embedded Tor binary, YARA |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
@@ -69,7 +69,7 @@ flowchart LR
 - [`ioc_feeds/2026-12-08_ssh_miner_prep.txt`](ioc_feeds/2026-12-08_ssh_miner_prep.txt) — Timestamped snapshot for `2026-12-08` captures (diff-friendly)
 - [`ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt`](ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) — Timestamped snapshot for `2026-12-06` captures (diff-friendly)
 - [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`7` domains)
-- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`36` hashes)
+- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`37` hashes)
 - [`ioc_feeds/c2_watch.json`](ioc_feeds/c2_watch.json) — Structured C2 & staging infrastructure watchlist
 - [`ioc_feeds/c2_watch.jsonl`](ioc_feeds/c2_watch.jsonl) — Append-only IOC event stream
 - [`LEGGIMI.md`](LEGGIMI.md) — Italian archive overview

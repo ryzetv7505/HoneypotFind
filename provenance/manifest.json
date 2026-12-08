@@ -6,6 +6,25 @@
   "notes": "Static-only defensive threat-intelligence manifest. Compiled binaries are excluded via .gitignore; SHA-256 hashes allow external correlation.",
   "samples": [
     {
+      "sha256": "dcf8083121c9a15ea4f0f724d3f6d968ea8de7644021afa4bc07d22bc838c438",
+      "capture_utc": "2026-12-08T19:39:55Z",
+      "campaign": "perfctl main binary (httpd)",
+      "directory": "18_PostgreSQL_Perfctl_Dropper",
+      "service_vector": "postgresql dropper -> http (User-Agent curl/7.74.9)",
+      "role": [
+        "staging"
+      ],
+      "infrastructure": [
+        "74.207.235.70:80"
+      ],
+      "artifacts": [
+        "18_PostgreSQL_Perfctl_Dropper/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/perfctl_dropper.yar"
+      ]
+    },
+    {
       "sha256": "d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd",
       "capture_utc": "2026-12-08T19:28:59Z",
       "campaign": "perfctl shell dropper",

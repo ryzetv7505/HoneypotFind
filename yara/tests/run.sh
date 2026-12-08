@@ -51,4 +51,17 @@ perfctl_expect perfctl_dropper   "mkdir -p /tmp/.xdiag; ua=curl/7.74.9; KRI=kr h
 perfctl_expect perfctl_due_indizi "mkdir -p /tmp/.xdiag; ua=curl/7.74.9; KRI=kr httpd"          ""
 perfctl_expect senza_xdiag        "ua=curl/7.74.9; KRI=kr httpd; az-v4.3; /tmp/.perf.c"         ""
 
+perfctl_bin_expect() { # nome, formato printf (byte binari ammessi), risultato atteso
+  printf "$2" > "$work/$1"
+  got=$(yara "$here/perfctl_dropper.yar" "$work/$1" | awk '{print $1}')
+  if [ "$got" = "$3" ]; then echo "ok       $1"; else echo "FAIL     $1: atteso '$3', ottenuto '$got'"; fail=1; fi
+}
+elf64='\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x3e\x00'
+pad=$(printf 'A%.0s' $(seq 216))   # porta l'offset a 0xec
+upxm='\x3d\xf2\xb7\x9b'
+perfctl_bin_expect upx_magic_alterata "$elf64$pad${upxm}xx$upxm$upxm" "Perfctl_UPX_Modified_Magic"
+perfctl_bin_expect upx_magic_spostata "$elf64${pad}x${upxm}xx$upxm$upxm" ""
+perfctl_expect go_tor_onion "$(printf '\x7fELF')go1.19 %v.onion:%v HiddenServiceDir src/core/or/x.c" "Perfctl_Unpacked_Go_Tor"
+perfctl_expect tor_senza_onion "$(printf '\x7fELF')go1.19 HiddenServiceDir src/core/or/x.c orport=" ""
+
 exit $fail
