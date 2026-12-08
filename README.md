@@ -49,6 +49,7 @@ flowchart LR
 | [`12_Telnet_Kla_Dropper/`](12_Telnet_Kla_Dropper) | **Kla 15-Arch Dropper** (`kla.sh`) | Telnet / HTTP | Shell dropper & IOCs (`85.121.148.131`) |
 | [`13_Telnet_Zkd_Bot/`](13_Telnet_Zkd_Bot) | **Mirai-MRX v3 Bot** (`.zkd`, `MRX3` C2) | Telnet / HTTP | Unstripped ARM7 decompiled `.c`, `MRX3` crypto & IOCs (`204.10.161.68:8443`) |
 | [`14_Redis_Microsocks_Proxy/`](14_Redis_Microsocks_Proxy) | **Redis `a4hunt` / `.a4m2` (`microsocks`)** | Redis `:6379` | Static x86-64 ELF (`1.2 MB`, unstripped), 18-fn disassembly, SOCKS5 `:23448` proxyjacking (`54.86.87.30:8899`) |
+| [`15_SSH_Miner_Prep_Chain/`](15_SSH_Miner_Prep_Chain) | **SSH Miner Preparation Chain** | SSH `scp` | Canary disassembly, killer & pool-probe decompiled `.c`, shell script, XMR wallet |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
@@ -56,11 +57,11 @@ flowchart LR
 ## 🔍 IOC Feeds & Detection
 
 - [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Mirai-MRX3`, `Beekeeper ADB`, `Hagaseca`, `UFO Miner`, `kla.sh`)
-- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`20` IPs; see `ioc_classified.csv` for role separation)
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`38` IPs; see `ioc_classified.csv` for role separation)
 - [`ioc_feeds/ioc_classified.csv`](ioc_feeds/ioc_classified.csv) — Role-tagged IOCs (`c2`, `staging`, `scan_source`, `mining_pool`) with first-seen UTC timestamps
 - [`ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt`](ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) — Timestamped snapshot for `2026-12-06` captures (diff-friendly)
-- [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`3` domains)
-- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`23` hashes)
+- [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`4` domains)
+- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`31` hashes)
 - [`ioc_feeds/c2_watch.json`](ioc_feeds/c2_watch.json) — Structured C2 & staging infrastructure watchlist
 - [`ioc_feeds/c2_watch.jsonl`](ioc_feeds/c2_watch.jsonl) — Append-only IOC event stream
 - [`LEGGIMI.md`](LEGGIMI.md) — Italian archive overview
@@ -74,6 +75,7 @@ flowchart LR
 
 | Capture Date (UTC) | Campaign / Family | Service / Vector | Source / Infrastructure (Role) | Original Sample SHA-256 |
 |---|---|---|---|---|
+| `2026-12-08 09:41` | **SSH Miner Prep** (`knrm`) | SSH (`scp`) | `192.42.116[.]106` (`scan_source`) | `a8c6ea842d9bd64debb5a46cf7c44aea403855e4f3ac534d73e678061fecefbf` |
 | `2026-12-06 03:08` | **Beekeeper Stage-1** (`.bk`) | Android ADB (`5555/tcp`) | `93.115.172[.]195` (`c2 \| scan_source`) | `5ce0ecba24c121691fbfc0821bdafb2b6d24f54ea121b0801e3f23e0a909b789` |
 | `2026-12-06 03:08` | **Beekeeper XMRig ARM32** (`.bkx`) | Android ADB (`5555/tcp`) | `45.32.65[.]138:3333` (`mining_pool`) | `1517ce40463359b9c9503b5aa58c45821a0fcd047e19eb5a38e794d8d4444b1f` |
 | `2026-12-06 02:07` | **Wowowcow Mirai ARM7 `v5`** | Telnet / HTTP (`8080/tcp`) | `77.239.124[.]166` / `wowowcow[.]dns[.]army` (`c2 \| staging`) | `b17fb91f18f121fb218af7f4f6014b1d5e6d6f0ac0781c4269615c7179195919` |

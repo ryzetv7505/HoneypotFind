@@ -34,3 +34,9 @@ dash-server.132546.xyz,domain,c2,11_SSH_Nezha_Agent_C2,2026-12-05T09:17Z,Nezha-r
 222.137.231.185,ipv4,c2,BusyBox_Canary,2026-12-07T10:30Z,Telnet C2_NEW :37129 (src 202.47.52.176)
 202.47.52.176,ipv4,scan_source,BusyBox_Canary,2026-12-07T10:30Z,Telnet scanner source
 54.86.87.30,ipv4,c2|staging,14_Redis_Microsocks_Proxy,2026-12-07T16:06Z,AWS EC2 serving static x86-64 microsocks on :8899 via Redis cron (a4hunt/.a4m2 :23448)
+192.42.116.57,ipv4,scan_source,15_SSH_Miner_Prep_Chain,2026-12-08T08:57Z,SSH canary upload; possible Tor exit (unverified)
+192.42.116.106,ipv4,scan_source,15_SSH_Miner_Prep_Chain,2026-12-08T09:41Z,SSH full chain upload; possible Tor exit (unverified)
+pool.supportxmr.com,domain,mining_pool,15_SSH_Miner_Prep_Chain,2026-12-08T09:42Z,Public pool abused by chooseServer1 on TCP/80
+141.94.96.195,ipv4,mining_pool,15_SSH_Miner_Prep_Chain,2026-12-08T09:42Z,Hardcoded pool address in chooseServer1 TCP/80
+141.94.96.71,ipv4,mining_pool,15_SSH_Miner_Prep_Chain,2026-12-08T09:42Z,Hardcoded pool address in chooseServer1 TCP/80
+141.94.96.144,ipv4,mining_pool,15_SSH_Miner_Prep_Chain,2026-12-08T09:42Z,Hardcoded pool address in chooseServer1 TCP/80

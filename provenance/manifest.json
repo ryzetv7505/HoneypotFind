@@ -6,6 +6,101 @@
   "notes": "Static-only defensive threat-intelligence manifest. Compiled binaries are excluded via .gitignore; SHA-256 hashes allow external correlation.",
   "samples": [
     {
+      "sha256": "5c96cf20bbbd50841b58a8d1f7942fc8e36b117057f4c4ab7667dbcd05a51970",
+      "capture_utc": "2026-12-08T09:42:14Z",
+      "campaign": "chooseServer1 XMR pool probe",
+      "directory": "15_SSH_Miner_Prep_Chain",
+      "service_vector": "ssh -> scp upload",
+      "role": [
+        "scan_source"
+      ],
+      "infrastructure": [
+        "192.42.116.106"
+      ],
+      "artifacts": [
+        "15_SSH_Miner_Prep_Chain/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/ssh_miner_prep_chain.yar"
+      ]
+    },
+    {
+      "sha256": "f3250fec129279430098555102b3ceba7d0ce4ccd67ddf307f505047f62f431d",
+      "capture_utc": "2026-12-08T09:41:48Z",
+      "campaign": "removeMalware1 script",
+      "directory": "15_SSH_Miner_Prep_Chain",
+      "service_vector": "ssh -> scp upload",
+      "role": [
+        "scan_source"
+      ],
+      "infrastructure": [
+        "192.42.116.106"
+      ],
+      "artifacts": [
+        "15_SSH_Miner_Prep_Chain/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/ssh_miner_prep_chain.yar"
+      ]
+    },
+    {
+      "sha256": "a8c6ea842d9bd64debb5a46cf7c44aea403855e4f3ac534d73e678061fecefbf",
+      "capture_utc": "2026-12-08T09:41:45Z",
+      "campaign": "knrm competitor killer",
+      "directory": "15_SSH_Miner_Prep_Chain",
+      "service_vector": "ssh -> scp upload",
+      "role": [
+        "scan_source"
+      ],
+      "infrastructure": [
+        "192.42.116.106"
+      ],
+      "artifacts": [
+        "15_SSH_Miner_Prep_Chain/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/ssh_miner_prep_chain.yar"
+      ]
+    },
+    {
+      "sha256": "f74a8b06db4f8f48f4a19ea5c01bade2a0dfb9290c4ed04a3f1a3eaa298a843d",
+      "capture_utc": "2026-12-08T08:57:16Z",
+      "campaign": "Execution canary i386",
+      "directory": "15_SSH_Miner_Prep_Chain",
+      "service_vector": "ssh -> scp upload",
+      "role": [
+        "scan_source"
+      ],
+      "infrastructure": [
+        "192.42.116.57"
+      ],
+      "artifacts": [
+        "15_SSH_Miner_Prep_Chain/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/ssh_miner_prep_chain.yar"
+      ]
+    },
+    {
+      "sha256": "e374a7ad447d2cf791ecae122894a51ba723901ea132e7fa16cd47c44e4a1769",
+      "capture_utc": "2026-12-08T08:57:09Z",
+      "campaign": "Execution canary x86-64",
+      "directory": "15_SSH_Miner_Prep_Chain",
+      "service_vector": "ssh -> scp upload",
+      "role": [
+        "scan_source"
+      ],
+      "infrastructure": [
+        "192.42.116.57"
+      ],
+      "artifacts": [
+        "15_SSH_Miner_Prep_Chain/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/ssh_miner_prep_chain.yar"
+      ]
+    },
+    {
       "sha256": "64a1e3e32d2370e8bbe428dd13cd5b114bc183a3456c67b5ce87b3b9515e5c0e",
       "capture_utc": "2026-12-07T18:51:20Z",
       "campaign": "Redis a4hunt / .a4m2 Wave-4 Stager (/d?p=23448)",
