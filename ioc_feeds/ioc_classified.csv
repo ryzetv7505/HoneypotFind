@@ -101,3 +101,6 @@ bc1qfd3xlyjtwjjzzk25d4nkatczx2hs03nsldx0fh,bitcoin_address,ransom_wallet,22_Post
 23.150.4.29,ipv4,scan_source,23_Redis_Cron_XMRig_Linux,2026-12-09T19:13Z,SSH scp of XMRig to /usr/lib/.cache/.sysd
 46.29.166.88,ipv4,scan_source,23_Redis_Cron_XMRig_Linux,2026-12-09T18:57Z,SSH session; connectivity check to 1.1.1.1
 gulf.moneroocean.stream,domain,mining_pool,23_Redis_Cron_XMRig_Linux,2026-12-09T19:13Z,XMRig sysd config port 10128 rig-id n87
+8.218.171.146,ipv4,c2,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Node listed in decrypted worm config (60130/tcp)
+8.217.47.248,ipv4,c2,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Node listed in decrypted worm config (60109/tcp)
+47.242.113.239,ipv4,c2,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Node listed in decrypted worm config (60109/tcp)
