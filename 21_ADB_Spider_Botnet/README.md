@@ -5,5 +5,7 @@
 | Ordine | File | Difficoltà | Cosa trovi dentro |
 |---|---|---|---|
 | **1** | [INFO.md](INFO.md) | 🔴 Avanzato | Cattura, script di installazione, tabella dei 14 binari, moduli, rilevamento, limiti |
+| **2** | [adb_spider_installer.sh](adb_spider_installer.sh) | 🟢 Facile | Script eseguito via ADB (defanged, non eseguibile) |
+| **3** | [decompiled/](decompiled/spider_x86_64_dffaa3b6.c) · [stringhe/](stringhe/spider_x86_64_stringhe.txt) | 🔴 Avanzato | Sorgente C (Ghidra, 1868 funzioni) e stringhe della build `x86_64` |
 
 I binari **non sono pubblicati**: gli hash in [INFO.md](INFO.md) permettono la correlazione.

@@ -39,6 +39,8 @@ Lo stub UPX legge `/proc/self/exe`, ricrea in memoria il programma e lo esegue. 
 | `0x234920` | la stringa `LinuxDdosWatch9F2C` |
 | `0x245000`–`0x26c000` | codice ARM del client |
 
+La configurazione decodificata è in [config_LDCFG1.txt](config_LDCFG1.txt); il sorgente C dell'immagine decompressa (ricostruita con un ELF minimo, quindi i nomi delle funzioni sono quelli generati da Ghidra) è in [decompiled/](decompiled/client_decompresso_ricostruito.c).
+
 ## 3. Configurazione in coda al file
 
 Gli ultimi **468 byte** del file (anche compresso, in chiaro) sono la configurazione:

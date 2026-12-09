@@ -5,3 +5,4 @@
 | Ordine | File | Difficoltà | Cosa trovi dentro |
 |---|---|---|---|
 | **1** | [INFO.md](INFO.md) | 🟢 Facile | Sequenza SQL, messaggio, indicatori, rilevamento, limiti |
+| **2** | [psg2_b03d15d5.html](psg2_b03d15d5.html) | 🟢 Facile | Pagina `paste.sh` catturata (contiene l'appunto cifrato) |

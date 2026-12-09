@@ -21,6 +21,8 @@ SHA-256 `b51215d1d2756be738c1203f709a239208f59cda0e502a8452fa3bcb560002fa`, 567 
 3. scarica da `hxxp://2.26.252[.]209:8000/<nome>` con `wget`, poi `busybox wget`, poi `curl`;
 4. `chmod 755` e lancio in background.
 
+Sorgente C ricostruito (Ghidra, `x86_64`): [decompiled/bot_x86_64_7c1e5f20.c](decompiled/bot_x86_64_7c1e5f20.c); stringhe: [stringhe/](stringhe/bot_x86_64_stringhe.txt).
+
 ## 3. Binari
 
 Tutti: ELF statici in C con tabella dei simboli e informazioni di debug (non rimossi). I nomi dei thread di attacco (`*_flood_thread`) compaiono nei simboli. Il binario `x86_64` usa musl; `bot_mipsel` è un caso a parte, vedi sotto.
