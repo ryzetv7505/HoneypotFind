@@ -31,6 +31,7 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `20_Telnet_UPX_XMRig_Dropper/` | Client **ARM** con **XMRig 6.27.0** incorporato (UPX, XOR `0xA7`) e configurazione `LDCFG1` in coda al file | `154.219.116.232` (`80`, `8889`) |
 | `21_ADB_Spider_Botnet/` | Agente **`spider`** via **ADB** per 14 architetture: miner, DDoS e diffusione | `45.198.224.34:48180` |
 | `22_PostgreSQL_Ransom_Note/` | Richiesta di riscatto su **PostgreSQL** (`readme_to_recover`, 0.0105 BTC) | `176.65.132.39` |
+| `23_Redis_Cron_XMRig_Linux/` | **Redis** `SLAVEOF` → modulo `exp.so` (`system.exec`) → cron con `/dev/tcp` → **worm Rust** (UPX, brute force SSH) e miner XMRig `sysd` | C2 `8.218.74[.]162:60123` (+5) |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali
