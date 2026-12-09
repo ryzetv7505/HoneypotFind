@@ -85,4 +85,18 @@ qk_expect() { # nome, contenuto (formato printf), risultato atteso
 qk_expect qkuys_bot       '\x7fELFAGENT %%s %%s %%s sshd: [guard] udp_ovh /dev/shm/.g --once' "Qkuys_DDoS_Bot_75Pro"
 qk_expect qkuys_due_soli  '\x7fELFAGENT %%s %%s %%s sshd: [guard]'                           ""
 
+ps_expect() { # nome, contenuto (formato printf), risultato atteso
+  printf "$2" > "$work/$1"
+  got=$(yara "$here/poseidon_spider_rupy_ldcfg.yar" "$work/$1" | awk '{print $1}' | sort | paste -sd' ' -)
+  if [ "$got" = "$3" ]; then echo "ok       $1"; else echo "FAIL     $1: atteso '$3', ottenuto '$got'"; fail=1; fi
+}
+ps_expect poseidon_chiave   '\x7fELFPoseidonCustomChachaKey2026Secur'                                   "Poseidon_DDoS_Bot"
+ps_expect poseidon_thread   '\x7fELFrust_flood_thread raknet_flood_thread system-net-d'                 "Poseidon_DDoS_Bot"
+ps_expect poseidon_un_thread '\x7fELFrust_flood_thread'                                                 ""
+ps_expect spider_tre        '\x7fELFspiderminer/2.0-xmr Spider-UA kawpow selftest'                       "Spider_Miner_DDoS_Agent"
+ps_expect spider_due        '\x7fELFSpider-UA kawpow selftest'                                          ""
+ps_expect rupy_tre          '\x7fELF/usr/local/bin/.sysupd chattr +i /etc/passwd tlsplusbypass'          "Rupy_Bot_ARM"
+ps_expect unpacked_tre      '\x7fELFLinuxDdosWatch9F2C no space to drop miner --donate-level=0'          "Telnet_Miner_Client_Unpacked"
+ps_expect rupy_due          '\x7fELF/usr/local/bin/.sysupd tlsplusbypass'                               ""
+
 exit $fail

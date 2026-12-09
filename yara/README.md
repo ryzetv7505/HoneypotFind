@@ -12,6 +12,7 @@
 | [perlbot_irc_wei.yar](perlbot_irc_wei.yar) | Bot IRC in Perl, variante `wei` |
 | [std000_pkgd.yar](std000_pkgd.yar) | Famiglia STD000 (cifrario stringhe) e build `pkgd` |
 | [postgresql_xmrig_xor.yar](postgresql_xmrig_xor.yar) | Wrapper XOR `Jv42` e script dropper XMRig via PostgreSQL |
+| [poseidon_spider_rupy_ldcfg.yar](poseidon_spider_rupy_ldcfg.yar) | Bot Poseidon, agente `spider`, client ARM `LDCFG1` (compresso e decompresso), bot `rupy` |
 
 ```bash
 yara -r yara/ /path/to/samples/

@@ -27,6 +27,10 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `16_PostgreSQL_XMRig_XOR/` | Attacco a **PostgreSQL** (`COPY ... PROGRAM`) che installa XMRig (XOR o in chiaro) come `[kworker]`, con sei persistenze ed escalation PwnKit | `k.vietnam852.com:88`, `pg.vietnam852.com:88` (telemetria) |
 | `17_SSH_PerlBot_IRC/` | **Bot IRC in Perl** arrivato via SSH: DDoS, shell remota, scansioni | C2 IRC: `210.143.111.146:3303` |
 | `18_PostgreSQL_Perfctl_Dropper/` | Dropper **perfctl** via **PostgreSQL**: binario Go con Tor incorporato, consegnato solo allo User-Agent `curl/7.74.9` | 10 C2 `.onion`, `38.87.219.14:48504` e altri 3 C2 diretti |
+| `19_HTTP_Poseidon_Bot/` | **Bot DDoS Poseidon** via Hikvision (CVE-2021-36260): C2 cifrato con ChaCha20 a costante modificata, 14 metodi di attacco | `2.26.252.209` (porte `5558`, `6969`, `7898`) |
+| `20_Telnet_UPX_XMRig_Dropper/` | Client **ARM** con **XMRig 6.27.0** incorporato (UPX, XOR `0xA7`) e configurazione `LDCFG1` in coda al file | `154.219.116.232` (`80`, `8889`) |
+| `21_ADB_Spider_Botnet/` | Agente **`spider`** via **ADB** per 14 architetture: miner, DDoS e diffusione | `45.198.224.34:48180` |
+| `22_PostgreSQL_Ransom_Note/` | Richiesta di riscatto su **PostgreSQL** (`readme_to_recover`, 0.0105 BTC) | `176.65.132.39` |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

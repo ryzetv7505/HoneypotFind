@@ -81,3 +81,13 @@ xmr-ru.kryptex.network,domain,mining_pool,16_PostgreSQL_XMRig_XOR,2026-12-08T20:
 xmr-hk.kryptex.network,domain,mining_pool,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,Public pool TCP/7029 in config.json
 xmr-us-east1.nanopool.org,domain,mining_pool,16_PostgreSQL_XMRig_XOR,2026-12-08T20:42Z,Public pool TCP/10300 in config.json
 45.39.198.74,ipv4,scan_source,08_ADB_Android_Malware/07_Install_sh_Bot,2026-12-08T20:42Z,ADB install.sh delivery (Subnet Digital LLC US)
+2.26.252.209,ipv4,c2|staging,19_HTTP_Poseidon_Bot,2026-12-09T04:31Z,Hikvision CVE-2021-36260 attacker; staging 8000/tcp, C2 5558/6969/7898
+154.219.116.232,ipv4,scan_source|staging|mining_pool|c2,20_Telnet_UPX_XMRig_Dropper,2026-12-09T03:42Z,Telnet attacker; /a7 on 80/tcp, pool 8889/tcp, config port 2027
+4AAjsvwrMQxBJpExraeoqdKrV8bwz2kkJG7P4axGTSip46CjmCrvSa8dztbNC4n6XuLr8wiXYgxS9c979hpdmi6s3LCNNja,monero_wallet,wallet,20_Telnet_UPX_XMRig_Dropper,2026-12-09T03:42Z,LDCFG1 config trailer
+104.43.15.41,ipv4,scan_source,21_ADB_Spider_Botnet,2026-12-09T09:19Z,ADB session running the spider installer
+45.198.224.34,ipv4,staging,21_ADB_Spider_Botnet,2026-12-09T09:19Z,/spider.<arch> on 48180/tcp
+77.239.124.18,ipv4,scan_source,08_ADB_Android_Malware/08_Rupy_Bot,2026-12-09T09:14Z,ADB session; anti-honeypot write test
+77.239.124.172,ipv4,c2|staging,08_ADB_Android_Malware/08_Rupy_Bot,2026-12-09T09:14Z,8732/tcp; plaintext bot protocol, bins.sh cron
+77-239-124-172.sslip.io,domain,c2|staging,08_ADB_Android_Malware/08_Rupy_Bot,2026-12-09T09:14Z,sslip.io alias of 77.239.124.172
+176.65.132.39,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-08T23:33Z,PostgreSQL ransom note, DB readme_to_recover
+bc1qfd3xlyjtwjjzzk25d4nkatczx2hs03nsldx0fh,bitcoin_address,ransom_wallet,22_PostgreSQL_Ransom_Note,2026-12-08T23:33Z,0.0105 BTC requested

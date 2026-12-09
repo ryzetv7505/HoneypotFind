@@ -632,6 +632,115 @@
       "yara_rules": [
         "yara/qkuys_bot_75pro.yar"
       ]
+    },
+    {
+      "sha256": "b03d15d5641c4bb4e89ed4a479d9480bf02c42b510c4c3644efbd2e91b45c6d8",
+      "capture_utc": "2026-12-08T23:33:49Z",
+      "campaign": "PostgreSQL ransom note (readme_to_recover)",
+      "directory": "22_PostgreSQL_Ransom_Note",
+      "service_vector": "postgresql -> paste.sh page",
+      "role": [
+        "scan_source"
+      ],
+      "infrastructure": [
+        "176.65.132.39",
+        "bc1qfd3xlyjtwjjzzk25d4nkatczx2hs03nsldx0fh"
+      ],
+      "artifacts": [
+        "22_PostgreSQL_Ransom_Note/INFO.md"
+      ],
+      "yara_rules": []
+    },
+    {
+      "sha256": "2a051d1dd88ba3857581fe4b4e461fe8107104328bbc3305e544e1ad69b798f4",
+      "capture_utc": "2026-12-09T03:42:25Z",
+      "campaign": "ARM client with embedded XMRig 6.27.0 (LDCFG1)",
+      "directory": "20_Telnet_UPX_XMRig_Dropper",
+      "service_vector": "telnet -> http",
+      "role": [
+        "scan_source",
+        "staging",
+        "mining_pool"
+      ],
+      "infrastructure": [
+        "154.219.116.232:80",
+        "154.219.116.232:8889"
+      ],
+      "artifacts": [
+        "20_Telnet_UPX_XMRig_Dropper/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/poseidon_spider_rupy_ldcfg.yar"
+      ]
+    },
+    {
+      "sha256": "7c1e5f20180a736bcf269bb32e39f5a6c6dee8b870e440de3bb8be019eafe413",
+      "capture_utc": "2026-12-09T04:32:03Z",
+      "campaign": "Poseidon DDoS bot",
+      "directory": "19_HTTP_Poseidon_Bot",
+      "service_vector": "http (CVE-2021-36260) -> http",
+      "role": [
+        "c2",
+        "staging",
+        "scan_source"
+      ],
+      "infrastructure": [
+        "2.26.252.209:8000",
+        "2.26.252.209:5558",
+        "2.26.252.209:6969",
+        "2.26.252.209:7898"
+      ],
+      "artifacts": [
+        "19_HTTP_Poseidon_Bot/INFO.md",
+        "19_HTTP_Poseidon_Bot/p_b51215d1.sh"
+      ],
+      "yara_rules": [
+        "yara/poseidon_spider_rupy_ldcfg.yar"
+      ]
+    },
+    {
+      "sha256": "a49e3a7b94323e418260fb6f93fa0cffc4689ab7c928fc9d8f70f42a20f9d8a0",
+      "capture_utc": "2026-12-09T09:14:09Z",
+      "campaign": "rupy bot",
+      "directory": "08_ADB_Android_Malware/08_Rupy_Bot",
+      "service_vector": "adb -> http",
+      "role": [
+        "c2",
+        "staging",
+        "scan_source"
+      ],
+      "infrastructure": [
+        "77.239.124.172:8732",
+        "77-239-124-172.sslip.io",
+        "77.239.124.18"
+      ],
+      "artifacts": [
+        "08_ADB_Android_Malware/08_Rupy_Bot/REPORT.md"
+      ],
+      "yara_rules": [
+        "yara/poseidon_spider_rupy_ldcfg.yar"
+      ]
+    },
+    {
+      "sha256": "dffaa3b6fc301eee556a645fedc16e37be496abaaae197ebfd0558956c9b12a6",
+      "capture_utc": "2026-12-09T09:19:21Z",
+      "campaign": "spider agent (14 builds)",
+      "directory": "21_ADB_Spider_Botnet",
+      "service_vector": "adb -> http",
+      "role": [
+        "staging",
+        "scan_source"
+      ],
+      "infrastructure": [
+        "45.198.224.34:48180",
+        "104.43.15.41"
+      ],
+      "artifacts": [
+        "21_ADB_Spider_Botnet/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/poseidon_spider_rupy_ldcfg.yar"
+      ]
     }
   ]
 }

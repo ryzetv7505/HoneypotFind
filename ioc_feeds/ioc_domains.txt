@@ -21,3 +21,4 @@ pg.vietnam852.com
 xmr-ru.kryptex.network
 xmr-hk.kryptex.network
 xmr-us-east1.nanopool.org
+77-239-124-172.sslip.io

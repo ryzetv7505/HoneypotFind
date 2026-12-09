@@ -17,3 +17,7 @@ Un attaccante ha effettuato brute-force SSH (`104.244.79.113`, `AS53667 FranTech
 
 ## File in quarantena (`chmod 400`, mai eseguire)
 - `agent2.sh` (`118 KB`, `2,847` righe, installer `nezha-rs` v2.1.0) — SHA-256: `88024f63821ddad4e004f237ad3b0960c3b930a7031a542e79bf0c7d79aead42`
+
+## Aggiornamento 2026-12-09
+
+Lo stesso indirizzo (`104.244.79.113`) ha ripetuto il comando `wget … agent.sh` con gli stessi parametri alle `08:07:54 UTC`. L'honeypot ha salvato anche la pagina `hxxp://sock-server.132546[.]xyz/nezha/v2.1.0` (indice di directory, `6573` byte, SHA-256 `9de687838d361b1226c9d61fcdde2df4deb7f46987c8e92eacc428c80c26d604`): elenca, datati `02-Dec-2026 15:40`, `SHA256SUMS.txt`, `manifest.json` e gli agenti `nezha-agent-rust-v2.1.0-*` (e le versioni `UPX-…`) per Linux (arm64, armv5/6/7, mips32 e mips64 big e little endian, ppc32/64, s390x, x86 e x86-64), OpenBSD (arm64, armv5/6/7, x86 e x86-64) e Windows x86-64. Il server offre quindi build per decine di architetture; nessun binario è stato scaricato dall'honeypot.

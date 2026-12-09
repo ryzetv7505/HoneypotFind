@@ -502,5 +502,51 @@
     "family": "qkuys_75pro",
     "delivery": "ADB shell -> http://45.207.157.28/install.sh -> /bot_<arch>",
     "status": "not_probed"
+  },
+  {
+    "ip": "2.26.252.209",
+    "port": 5558,
+    "first_seen": "2026-12-09T04:31:57Z",
+    "source_ip": "2.26.252.209",
+    "context": "poseidon_bot_c2",
+    "binary_sha256": "7c1e5f20180a736bcf269bb32e39f5a6c6dee8b870e440de3bb8be019eafe413",
+    "family": "poseidon",
+    "delivery": "HTTP PUT /SDK/webLanguage (CVE-2021-36260) -> p.sh -> /bot_<arch> on 8000/tcp",
+    "note": "C2 rotates ports 5558, 6969, 7898",
+    "status": "not_probed"
+  },
+  {
+    "ip": "154.219.116.232",
+    "port": 8889,
+    "first_seen": "2026-12-09T03:42:25Z",
+    "source_ip": "154.219.116.232",
+    "context": "telnet_miner_client_pool",
+    "binary_sha256": "2a051d1dd88ba3857581fe4b4e461fe8107104328bbc3305e544e1ad69b798f4",
+    "family": "ldcfg_xmrig_client",
+    "delivery": "Telnet default credentials -> http://154.219.116.232/a7",
+    "note": "pool in LDCFG1 trailer; server port 2027 in the same trailer (role unverified)",
+    "status": "not_probed"
+  },
+  {
+    "ip": "77.239.124.172",
+    "port": 8732,
+    "first_seen": "2026-12-09T09:14:09Z",
+    "source_ip": "77.239.124.18",
+    "context": "adb_rupy_bot_c2",
+    "binary_sha256": "a49e3a7b94323e418260fb6f93fa0cffc4689ab7c928fc9d8f70f42a20f9d8a0",
+    "family": "rupy",
+    "delivery": "ADB shell -> busybox wget /k9m2x7q4/w3e8r1t6v5/a7s2d9f4g1/d5s2x9",
+    "status": "not_probed"
+  },
+  {
+    "ip": "45.198.224.34",
+    "port": 48180,
+    "first_seen": "2026-12-09T09:19:21Z",
+    "source_ip": "104.43.15.41",
+    "context": "adb_spider_staging",
+    "binary_sha256": "dffaa3b6fc301eee556a645fedc16e37be496abaaae197ebfd0558956c9b12a6",
+    "family": "spider",
+    "delivery": "ADB shell -> /spider.<arch>",
+    "status": "not_probed"
   }
 ]

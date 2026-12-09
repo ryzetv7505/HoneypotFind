@@ -3,6 +3,7 @@
 | File | Formato | Uso consigliato |
 |---|---|---|
 | [ioc_classified.csv](ioc_classified.csv) | CSV | **Consigliato per SIEM/SOAR:** separa `c2`, `staging`, `scan_source`, `mining_pool`, `egress_check` |
+| [2026-12-09_poseidon_spider_rupy_ldcfg.txt](2026-12-09_poseidon_spider_rupy_ldcfg.txt) | TXT (datato) | Snapshot Poseidon, client Telnet XMRig, spider, rupy, riscatto PostgreSQL (`2026-12-09`) |
 | [2026-12-08_adb_qkuys_bot.txt](2026-12-08_adb_qkuys_bot.txt) | TXT (datato) | Snapshot bot ADB `7.5Pro` (`2026-12-08`) |
 | [2026-12-08_perfctl_postgresql.txt](2026-12-08_perfctl_postgresql.txt) | TXT (datato) | Snapshot dropper perfctl via PostgreSQL (`2026-12-08`) |
 | [2026-12-08_perlbot_irc.txt](2026-12-08_perlbot_irc.txt) | TXT (datato) | Snapshot bot IRC Perl (`2026-12-08`) |
@@ -11,7 +12,7 @@
 | [2026-12-08_ssh_miner_prep.txt](2026-12-08_ssh_miner_prep.txt) | TXT (datato) | Snapshot giornaliero SSH miner prep (`2026-12-08`) |
 | [2026-12-07_redis_docker_mozi.txt](2026-12-07_redis_docker_mozi.txt) | TXT (datato) | Snapshot giornaliero Redis / Docker / Mozi (`2026-12-07`) |
 | [2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt](2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) | TXT (datato) | Snapshot giornaliero per diff rapidi |
-| [ioc_ips.txt](ioc_ips.txt) | TXT (`54` IP) | Blocklist cumulativa IPv4 (applicare TTL sugli scanner) |
-| [ioc_domains.txt](ioc_domains.txt) | TXT (`23` domini) | Domini C2 / staging (anche `.onion`) |
-| [ioc_sha256.txt](ioc_sha256.txt) | TXT (`59` hash) | Tutti gli SHA-256 dei campioni archiviati |
+| [ioc_ips.txt](ioc_ips.txt) | TXT (`61` IP) | Blocklist cumulativa IPv4 (applicare TTL sugli scanner) |
+| [ioc_domains.txt](ioc_domains.txt) | TXT (`24` domini) | Domini C2 / staging (anche `.onion`) |
+| [ioc_sha256.txt](ioc_sha256.txt) | TXT (`85` hash) | Tutti gli SHA-256 dei campioni archiviati |
 | [c2_watch.json](c2_watch.json) / [c2_watch.jsonl](c2_watch.jsonl) | JSON / JSONL | Watchlist strutturata ed eventi append-only |

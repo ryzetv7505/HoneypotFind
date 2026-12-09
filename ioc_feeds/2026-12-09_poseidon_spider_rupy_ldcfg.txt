@@ -1,0 +1,43 @@
+# AEGIS // SENTINEL — Daily IOC Snapshot (2026-12-09)
+# Campaigns: Poseidon DDoS bot (Hikvision CVE-2021-36260), Telnet XMRig client (LDCFG1), ADB spider agent, ADB rupy bot, PostgreSQL ransom note
+
+2.26.252.209           # c2|staging | Poseidon: 8000/tcp staging; C2 5558, 6969, 7898
+154.219.116.232        # scan_source|staging|pool | Telnet attacker; /a7 on 80; pool 8889; config port 2027
+45.198.224.34:48180    # staging | /spider.<arch>
+104.43.15.41           # scan_source | ADB session, spider installer
+77.239.124.18          # scan_source | ADB session, rupy installer
+77.239.124.172:8732    # c2|staging | rupy bot, plaintext protocol
+77-239-124-172.sslip.io  # c2|staging | alias of 77.239.124.172
+176.65.132.39          # scan_source | PostgreSQL ransom note (2026-12-08 23:33)
+
+# Wallets
+4AAjsvwrMQxBJpExraeoqdKrV8bwz2kkJG7P4axGTSip46CjmCrvSa8dztbNC4n6XuLr8wiXYgxS9c979hpdmi6s3LCNNja   # Monero, LDCFG1 client
+bc1qfd3xlyjtwjjzzk25d4nkatczx2hs03nsldx0fh   # Bitcoin, ransom note
+
+# Samples (SHA-256)
+a49e3a7b94323e418260fb6f93fa0cffc4689ab7c928fc9d8f70f42a20f9d8a0   # adb_d5s2x9
+eff2027356c914bbcbbd052e8c323ec74dd24d776fa147fa7d01ffb62124e691   # adb_spider.aarch64
+60b2109a67ea40d9b64d524d2f19491ada41dddabc3e2c2ca697f07996626a8b   # adb_spider.arc
+f67ee84f892e04997148415a2195ba374e539e57ff2173fe4bfb355a62245e21   # adb_spider.armv4l
+73b6f74f75d46139b495817805b5440f8b5340a6879644ca70e9f2ccceea9319   # adb_spider.armv5l
+d0b993e243a17a4d690b80030d37e100f9ccce7cc99addc9d9adb77c34c49118   # adb_spider.armv6l
+b682f73d6e52ba7a8e00b31b936dbcf2743ac47316e580ceeaae82a1d5be8568   # adb_spider.armv7l
+20c703ad7985643f7d2614375f422a033aa5d0998fe4f1a3689ebd2c3d3087ef   # adb_spider.m68k
+aa19f69b169c46ec7288cfa60a02164919986fb193f4d624f42421fc5f13bef0   # adb_spider.mips
+f5bb5c17ce9d228c3b30619fcdb14aa42a3c31b91b5010e4b66df1e9cd1a483f   # adb_spider.mipsel
+2c5caaa2429215ebe372d9732220cbd0a3037fc167adf89c8b541903a9b99865   # adb_spider.powerpc
+99f2eda79812a4f20f4acaceb24f4b52353fa88aeea464c9d14d7d1c71d7b422   # adb_spider.powerpc-440fp
+0286c20415c10f4d454421938a52566a5b2489517c11b4b00706726a3fd1c026   # adb_spider.sh4
+e43ec557b678021c6d3b1be53a36b4f1b3ac58fef34f0d2eb57dc66e768e96bf   # adb_spider.x86
+dffaa3b6fc301eee556a645fedc16e37be496abaaae197ebfd0558956c9b12a6   # adb_spider.x86_64
+d28e49bf58c3e7b01eb301af02249e67d7bf2f547f18f55ce4bf8c099ab72049   # http_bot_aarch64
+c45640d98c958b0d5b477d38bb2f69881a7c7aed027e61258e0d38383f9de5d2   # http_bot_armv5l
+05a249b00088ba605f7fee1014cd9279f480ebc2dccff317e95ebc65b84fce57   # http_bot_armv7l
+6f6bfaf2be599fd171597e61462cf4dfe4f2b87966539ce305e135045cccb6aa   # http_bot_mips
+7bbcbe804ba4abd1504ecae9579a5c5b708d4a7144fe79684cc2137f8efb8260   # http_bot_mipsel
+83c0d55cd973250c9b34cf80bde856fbc69855b9db71497c9bf56c8b8a62419e   # http_bot_x86
+7c1e5f20180a736bcf269bb32e39f5a6c6dee8b870e440de3bb8be019eafe413   # http_bot_x86_64
+b51215d1d2756be738c1203f709a239208f59cda0e502a8452fa3bcb560002fa   # http_p.sh
+b03d15d5641c4bb4e89ed4a479d9480bf02c42b510c4c3644efbd2e91b45c6d8   # postgresql_psg2
+9de687838d361b1226c9d61fcdde2df4deb7f46987c8e92eacc428c80c26d604   # ssh_v2.1.0
+2a051d1dd88ba3857581fe4b4e461fe8107104328bbc3305e544e1ad69b798f4   # telnet_a7

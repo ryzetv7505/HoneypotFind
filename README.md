@@ -53,6 +53,10 @@ flowchart LR
 | [`16_PostgreSQL_XMRig_XOR/`](16_PostgreSQL_XMRig_XOR) | **PostgreSQL → XMRig (XOR)** | PostgreSQL `:5432` | SQL attack chain, full `watch.sh` runner, wallet & pools, 6 persistence paths, PwnKit (CVE-2021-4034) RE, XOR wrapper analysis (stock XMRig 6.26.0) |
 | [`17_SSH_PerlBot_IRC/`](17_SSH_PerlBot_IRC) | **Perl IRC bot** (`wei`) | SSH `:22` | Static analysis, command list, IOC, YARA (full script not published) |
 | [`18_PostgreSQL_Perfctl_Dropper/`](18_PostgreSQL_Perfctl_Dropper) | **perfctl dropper** | PostgreSQL `:5432` | SQL chain, annotated dropper, User-Agent-gated delivery (confirmed), unpacked Go + embedded Tor binary, 2506 decrypted strings, 10 onion + 4 direct C2, YARA |
+| [`19_HTTP_Poseidon_Bot/`](19_HTTP_Poseidon_Bot) | **Poseidon DDoS bot** (7 builds) | HTTP (Hikvision CVE-2021-36260) | ChaCha20 C2 with a modified constant, 14 attack methods (many for game servers), persistence, detection notes |
+| [`20_Telnet_UPX_XMRig_Dropper/`](20_Telnet_UPX_XMRig_Dropper) | **ARM client with embedded XMRig 6.27.0** | Telnet `:23` | UPX unpacked by emulation, `LDCFG1` config trailer (server, pool, wallet), XOR `0xA7` miner blob |
+| [`21_ADB_Spider_Botnet/`](21_ADB_Spider_Botnet) | **`spider` agent** (14 architectures) | ADB `:5555` | Installer script, miner (RandomX/KawPoW), DDoS and spreading modules |
+| [`22_PostgreSQL_Ransom_Note/`](22_PostgreSQL_Ransom_Note) | **`readme_to_recover` ransom note** | PostgreSQL `:5432` | SQL sequence, message, wallet and contact |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
@@ -60,17 +64,18 @@ flowchart LR
 ## 🔍 IOC Feeds & Detection
 
 - [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Mirai-MRX3`, `Beekeeper ADB`, `Hagaseca`, `UFO Miner`, `kla.sh`)
-- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`54` IPs; see `ioc_classified.csv` for role separation)
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`61` IPs; see `ioc_classified.csv` for role separation)
 - [`ioc_feeds/ioc_classified.csv`](ioc_feeds/ioc_classified.csv) — Role-tagged IOCs (`c2`, `staging`, `scan_source`, `mining_pool`) with first-seen UTC timestamps
 - [`ioc_feeds/2026-12-08_postgresql_xmrig.txt`](ioc_feeds/2026-12-08_postgresql_xmrig.txt) — Timestamped snapshot for the `2026-12-08` PostgreSQL miner (diff-friendly)
 - [`ioc_feeds/2026-12-08_std000_pkgd.txt`](ioc_feeds/2026-12-08_std000_pkgd.txt) — Timestamped snapshot for the `2026-12-08` STD000 `pkgd` build (diff-friendly)
+- [`ioc_feeds/2026-12-09_poseidon_spider_rupy_ldcfg.txt`](ioc_feeds/2026-12-09_poseidon_spider_rupy_ldcfg.txt) — Timestamped snapshot for `2026-12-09` (Poseidon, LDCFG1 client, spider, rupy, PostgreSQL ransom note)
 - [`ioc_feeds/2026-12-08_adb_qkuys_bot.txt`](ioc_feeds/2026-12-08_adb_qkuys_bot.txt) — Timestamped snapshot for the `2026-12-08` ADB `7.5Pro` bot (diff-friendly)
 - [`ioc_feeds/2026-12-08_perfctl_postgresql.txt`](ioc_feeds/2026-12-08_perfctl_postgresql.txt) — Timestamped snapshot for the `2026-12-08` perfctl dropper (diff-friendly)
 - [`ioc_feeds/2026-12-08_perlbot_irc.txt`](ioc_feeds/2026-12-08_perlbot_irc.txt) — Timestamped snapshot for the `2026-12-08` Perl IRC bot (diff-friendly)
 - [`ioc_feeds/2026-12-08_ssh_miner_prep.txt`](ioc_feeds/2026-12-08_ssh_miner_prep.txt) — Timestamped snapshot for `2026-12-08` captures (diff-friendly)
 - [`ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt`](ioc_feeds/2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) — Timestamped snapshot for `2026-12-06` captures (diff-friendly)
-- [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`23` domains)
-- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`59` hashes)
+- [`ioc_feeds/ioc_domains.txt`](ioc_feeds/ioc_domains.txt) — Plaintext C2 & staging domains (`24` domains)
+- [`ioc_feeds/ioc_sha256.txt`](ioc_feeds/ioc_sha256.txt) — Captured payload SHA-256 hashes (`85` hashes)
 - [`ioc_feeds/c2_watch.json`](ioc_feeds/c2_watch.json) — Structured C2 & staging infrastructure watchlist
 - [`ioc_feeds/c2_watch.jsonl`](ioc_feeds/c2_watch.jsonl) — Append-only IOC event stream
 - [`LEGGIMI.md`](LEGGIMI.md) — Italian archive overview
@@ -84,6 +89,11 @@ flowchart LR
 
 | Capture Date (UTC) | Campaign / Family | Service / Vector | Source / Infrastructure (Role) | Original Sample SHA-256 |
 |---|---|---|---|---|
+| `2026-12-09 09:19` | **`spider` agent** (14 builds) | ADB (`5555/tcp`) | `45.198.224[.]34:48180` (`staging`) / `104.43.15[.]41` (`scan_source`) | `dffaa3b6fc301eee556a645fedc16e37be496abaaae197ebfd0558956c9b12a6` |
+| `2026-12-09 09:14` | **`rupy` bot** | ADB (`5555/tcp`) | `77.239.124[.]172:8732` (`c2`, `staging`) / `77.239.124[.]18` (`scan_source`) | `a49e3a7b94323e418260fb6f93fa0cffc4689ab7c928fc9d8f70f42a20f9d8a0` |
+| `2026-12-09 04:31` | **Poseidon DDoS bot** (7 builds, Hikvision CVE-2021-36260) | HTTP | `2.26.252[.]209` (`c2` `5558/6969/7898`, `staging` `8000`, `scan_source`) | `7c1e5f20180a736bcf269bb32e39f5a6c6dee8b870e440de3bb8be019eafe413` |
+| `2026-12-09 03:42` | **ARM client with XMRig 6.27.0** (`LDCFG1`) | Telnet (`23/tcp`) | `154.219.116[.]232` (`scan_source`, `staging` `80`, pool `8889`) | `2a051d1dd88ba3857581fe4b4e461fe8107104328bbc3305e544e1ad69b798f4` |
+| `2026-12-08 23:33` | **PostgreSQL ransom note** (`readme_to_recover`) | PostgreSQL (`5432/tcp`) | `176.65.132[.]39` (`scan_source`) | `b03d15d5641c4bb4e89ed4a479d9480bf02c42b510c4c3644efbd2e91b45c6d8` |
 | `2026-12-08 20:42` | **Qkuys `7.5Pro` DDoS bot** (`install.sh`, 16 builds) | ADB (`5555/tcp`) | `45.207.157[.]28:9999` (`c2`), `:80` (`staging`) / `45.39.198[.]74` (`scan_source`) | `a83af1cd22836e54134314e0a22c344e033e49a60c45abf432a0a91a97729ff2` |
 | `2026-12-08 20:42` | **PostgreSQL XMRig** (`watch.sh`, `[kworker]`, PwnKit) | PostgreSQL (`5432/tcp`) | `k.vietnam852[.]com:88`, `pg.vietnam852[.]com:88` (`staging`, telemetry) / `201.103.151[.]187` (`scan_source`) | `44e83f84a5d5219e2f7c3cf1e4f02489cae81361227f46946abe4b8d8245b879` |
 | `2026-12-08 19:28` | **perfctl dropper** (`promocioni4.php`) | PostgreSQL (`5432/tcp`) | `74.207.235[.]70` (`staging`) / 10 `.onion` + `38.87.219[.]14:48504`, `103.245.231[.]81:51845`, `209.141.59[.]180:15633`, `46.182.223[.]25:29582` (`c2`) / `169.58.53[.]74:40208` (unverified) / `154.16.112[.]232` (`scan_source`) | `d5e229bed52a31897591fa479613bfca3de4fccb572db8cefdab6b8e912365cd` |
