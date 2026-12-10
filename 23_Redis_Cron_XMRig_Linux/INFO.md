@@ -63,5 +63,7 @@ A 47.242.16[.]134:60147 47.83.139[.]186:60128 8.218.74[.]162:60123 8.218.26[.]12
 - `23.150.4[.]29` esegue `scp` di XMRig in `/usr/lib/.cache/.sysd` e della config in `/usr/lib/.cache/.sysd.json` (nome del processo `sysd`, `huge-pages` attivo, `donate-level` 1).
 - `46.29.166[.]88` esegue un controllo di connettività verso 1.1.1.1.
 
+- Il 2026-12-09 20:16 UTC `79.112.109[.]134` ha consegnato via `scp` una seconda config XMRig, `kworker` (`~/.cache/kworker.json`, SHA-256 `a295cf73ccbdd6aa7f437350cbd0b89cb37ae2c05722e035d46571445c9b95ab`), con lo stesso pool e `rig-id` `n87`: stesso attore probabile.
+
 ## Rilevamento
 Regole YARA in `../yara/redis_cron_rust_worm.yar`; IOC in `ioc_feeds/`.

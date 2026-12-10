@@ -104,3 +104,7 @@ gulf.moneroocean.stream,domain,mining_pool,23_Redis_Cron_XMRig_Linux,2026-12-09T
 8.218.171.146,ipv4,c2,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Node listed in decrypted worm config (60130/tcp)
 8.217.47.248,ipv4,c2,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Node listed in decrypted worm config (60109/tcp)
 47.242.113.239,ipv4,c2,23_Redis_Cron_XMRig_Linux,2026-12-09T17:00Z,Node listed in decrypted worm config (60109/tcp)
+heybich.duckdns.org,domain,c2,24_Telnet_Flutter_Downloader,2026-12-10T06:49Z,Serves dl.sh and flutter.<arch> on 80/tcp
+36.255.97.219,ipv4,scan_source,24_Telnet_Flutter_Downloader,2026-12-10T06:49Z,Telnet root; wget dl.sh
+186.179.103.146,ipv4,scan_source,24_Telnet_Flutter_Downloader,2026-12-10T08:39Z,Telnet; echo-hex proc exe deleted killer
+79.112.109.134,ipv4,scan_source,23_Redis_Cron_XMRig_Linux,2026-12-09T20:16Z,SSH scp kworker.json (same pool/rig n87)

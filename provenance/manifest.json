@@ -773,6 +773,27 @@
       "yara_rules": [
         "yara/redis_cron_rust_worm.yar"
       ]
+    },
+    {
+      "sha256": "bd0de49bbbe6144e75577270eb49d84b7e504fd213cf79ca067c18274248b893",
+      "capture_utc": "2026-12-10T06:49:11Z",
+      "campaign": "Flutter Botnet downloader (dl.sh)",
+      "directory": "24_Telnet_Flutter_Downloader",
+      "service_vector": "telnet -> wget",
+      "role": [
+        "c2",
+        "scan_source"
+      ],
+      "infrastructure": [
+        "heybich.duckdns[.]org",
+        "36.255.97[.]219"
+      ],
+      "artifacts": [
+        "24_Telnet_Flutter_Downloader/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/flutter_downloader.yar"
+      ]
     }
   ]
 }

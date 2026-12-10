@@ -32,6 +32,7 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `21_ADB_Spider_Botnet/` | Agente **`spider`** via **ADB** per 14 architetture: miner, DDoS e diffusione | `45.198.224.34:48180` |
 | `22_PostgreSQL_Ransom_Note/` | Richiesta di riscatto su **PostgreSQL** (`readme_to_recover`, 0.0105 BTC) | `176.65.132.39` |
 | `23_Redis_Cron_XMRig_Linux/` | **Redis** `SLAVEOF` → modulo `exp.so` (`system.exec`) → cron con `/dev/tcp` → **worm Rust** (UPX, brute force SSH) e miner XMRig `sysd` | C2 `8.218.74[.]162:60123` (+5) |
+| `24_Telnet_Flutter_Downloader/` | Downloader **"Flutter Botnet"** (`dl.sh`): `flutter.<arch>` su 11 architetture, persistenza con 7 meccanismi | C2 `heybich.duckdns[.]org` |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

@@ -58,6 +58,7 @@ flowchart LR
 | [`21_ADB_Spider_Botnet/`](21_ADB_Spider_Botnet) | **`spider` agent** (14 architectures) | ADB `:5555` | Installer script, miner (RandomX/KawPoW), DDoS and spreading modules |
 | [`22_PostgreSQL_Ransom_Note/`](22_PostgreSQL_Ransom_Note) | **`readme_to_recover` ransom note** | PostgreSQL `:5432` | SQL sequence, message, wallet and contact |
 | [`23_Redis_Cron_XMRig_Linux/`](23_Redis_Cron_XMRig_Linux) | **Redis `SLAVEOF` → `exp.so` → `/dev/tcp` cron → Rust worm + XMRig** | Redis `:6379`, SSH | Module decompiled `.c`, UPX unpack script, YARA, IOCs |
+| [`24_Telnet_Flutter_Downloader/`](24_Telnet_Flutter_Downloader) | **"Flutter Botnet" downloader** (`dl.sh`, 11 arch, 7 persistence methods) | Telnet | Defanged script, YARA, IOCs (`heybich.duckdns[.]org`) |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
@@ -65,7 +66,7 @@ flowchart LR
 ## 🔍 IOC Feeds & Detection
 
 - [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Mirai-MRX3`, `Beekeeper ADB`, `Hagaseca`, `UFO Miner`, `kla.sh`)
-- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`73` IPs; see `ioc_classified.csv` for role separation)
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`76` IPs; see `ioc_classified.csv` for role separation)
 - [`ioc_feeds/ioc_classified.csv`](ioc_feeds/ioc_classified.csv) — Role-tagged IOCs (`c2`, `staging`, `scan_source`, `mining_pool`) with first-seen UTC timestamps
 - [`ioc_feeds/2026-12-08_postgresql_xmrig.txt`](ioc_feeds/2026-12-08_postgresql_xmrig.txt) — Timestamped snapshot for the `2026-12-08` PostgreSQL miner (diff-friendly)
 - [`ioc_feeds/2026-12-08_std000_pkgd.txt`](ioc_feeds/2026-12-08_std000_pkgd.txt) — Timestamped snapshot for the `2026-12-08` STD000 `pkgd` build (diff-friendly)

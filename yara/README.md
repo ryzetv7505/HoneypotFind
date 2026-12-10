@@ -14,6 +14,7 @@
 | [postgresql_xmrig_xor.yar](postgresql_xmrig_xor.yar) | Wrapper XOR `Jv42` e script dropper XMRig via PostgreSQL |
 | [poseidon_spider_rupy_ldcfg.yar](poseidon_spider_rupy_ldcfg.yar) | Bot Poseidon, agente `spider`, client ARM `LDCFG1` (compresso e decompresso), bot `rupy` |
 | [redis_cron_rust_worm.yar](redis_cron_rust_worm.yar) | Riga cron `/dev/tcp` via Redis, modulo Redis `system.exec`/reverse shell, worm Rust decompresso |
+| [flutter_downloader.yar](flutter_downloader.yar) | Script `dl.sh` "Flutter Botnet" e script che uccide processi con `exe` cancellato |
 
 ```bash
 yara -r yara/ /path/to/samples/

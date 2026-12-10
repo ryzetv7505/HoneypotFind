@@ -1,0 +1,11 @@
+# AEGIS // SENTINEL — Daily IOC Snapshot (2026-12-10)
+# Campaign: 24_Telnet_Flutter_Downloader (+ kworker config for 23)
+
+heybich.duckdns.org:80  # c2|staging | dl.sh, flutter.<arch>
+36.255.97.219  # scan_source | Telnet root
+186.179.103.146  # scan_source | Telnet enable, .k killer
+79.112.109.134  # scan_source | SSH scp kworker.json
+
+bd0de49bbbe6144e75577270eb49d84b7e504fd213cf79ca067c18274248b893  # bd0de49b
+0c99433c7d433d65ab890dcee20b330f262379d532bc76f91e18f09ecfa5fb54  # 0c99433c
+a295cf73ccbdd6aa7f437350cbd0b89cb37ae2c05722e035d46571445c9b95ab  # a295cf73

@@ -107,4 +107,10 @@ cr redis_mod_due    '\x7fELFRedisModule_GetApi RedisModule_CreateCommand DoComma
 cr rust_worm_tre    '\x7fELFsrc/exp/redis.rs src/exp/ssh.rs src/app/land.rs'                              "Rust_SSH_Redis_Worm_Unpacked"
 cr rust_worm_due    '\x7fELFsrc/exp/redis.rs src/exp/ssh.rs'                                             ""
 
+fl() { printf "$2" > "$work/$1"; got=$(yara "$here/flutter_downloader.yar" "$work/$1" | awk '{print $1}' | sort | paste -sd' ' -); if [ "$got" = "$3" ]; then echo "ok       $1"; else echo "FAIL     $1: atteso '$3', ottenuto '$got'"; fail=1; fi; }
+fl flutter_tre  '# Flutter Botnet\nBOT=flutter.x86_64 /tmp/.m_http'          "Flutter_Botnet_Downloader_Script"
+fl flutter_uno  '# Flutter Botnet\n'                                          ""
+fl killer_tre   'for d in /proc/*; do ls -l /proc/$p/exe (deleted) kill -9'      "Proc_Exe_Deleted_Killer_Script"
+fl killer_due   'ls -l /proc/$p/exe (deleted)'                                 ""
+
 exit $fail
