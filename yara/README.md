@@ -15,6 +15,10 @@
 | [poseidon_spider_rupy_ldcfg.yar](poseidon_spider_rupy_ldcfg.yar) | Bot Poseidon, agente `spider`, client ARM `LDCFG1` (compresso e decompresso), bot `rupy` |
 | [redis_cron_rust_worm.yar](redis_cron_rust_worm.yar) | Riga cron `/dev/tcp` via Redis, modulo Redis `system.exec`/reverse shell, worm Rust decompresso |
 | [flutter_downloader.yar](flutter_downloader.yar) | Script `dl.sh` "Flutter Botnet" e script che uccide processi con `exe` cancellato |
+| [docker_td_agent.yar](docker_td_agent.yar) | Script `sh-v1` e agente Rust `td` |
+| [juan_qv3_bot.yar](juan_qv3_bot.yar) | Bot ARM `qv3` |
+| [adb_tv_worm.yar](adb_tv_worm.yar) | Propagatore ADB `log` |
+| [redis_lua_miner.yar](redis_lua_miner.yar) | Script e propagatore Redis (CVE-2022-0543) |
 
 ```bash
 yara -r yara/ /path/to/samples/

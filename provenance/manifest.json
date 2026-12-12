@@ -794,6 +794,107 @@
       "yara_rules": [
         "yara/flutter_downloader.yar"
       ]
+    },
+    {
+      "sha256": "a6678c9b8b0cecd48ff53eac3d0bbadfa2468d17131b792cb4b8d8909ff9c9d8",
+      "capture_utc": "2026-12-11T11:02:00Z",
+      "campaign": "Docker R2 Agent",
+      "directory": "25_Docker_R2_Agent",
+      "service_vector": "docker api -> r2.dev",
+      "role": [
+        "c2",
+        "scan_source",
+        "staging"
+      ],
+      "infrastructure": [
+        "149.104.111[.]81",
+        "pub-9156483da38d45109355f96a7ae12cc1.r2.dev",
+        "td-pool-01.f1push-eino.workers.dev",
+        "888317.xyz"
+      ],
+      "artifacts": [
+        "25_Docker_R2_Agent/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/docker_td_agent.yar"
+      ]
+    },
+    {
+      "sha256": "eb66c52b94ef368a673a04cd22ef2eca202223e9772a0370439f329c126cdd75",
+      "capture_utc": "2026-12-11T20:54:00Z",
+      "campaign": "ADB Juan Bot",
+      "directory": "26_ADB_Juan_Bot",
+      "service_vector": "adb -> http",
+      "role": [
+        "c2",
+        "staging"
+      ],
+      "infrastructure": [
+        "64.89.163[.]224"
+      ],
+      "artifacts": [
+        "26_ADB_Juan_Bot/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/juan_qv3_bot.yar"
+      ]
+    },
+    {
+      "sha256": "608ee011537005f368c9731f4c4dee6a247b620cde52908ed0678df28c617971",
+      "capture_utc": "2026-12-12T04:24:00Z",
+      "campaign": "ADB TV Worm",
+      "directory": "27_ADB_TV_Worm",
+      "service_vector": "adb push",
+      "role": [
+        "scan_source"
+      ],
+      "infrastructure": [
+        "66.183.103[.]46"
+      ],
+      "artifacts": [
+        "27_ADB_TV_Worm/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/adb_tv_worm.yar"
+      ]
+    },
+    {
+      "sha256": "be6e1b6c5354d3118eede007eb2b5e5240b8ac908275867e2846d5bd472116dd",
+      "capture_utc": "2026-12-11T12:22:00Z",
+      "campaign": "Redis Lua Miner",
+      "directory": "28_Redis_Lua_Miner",
+      "service_vector": "redis EVAL -> http",
+      "role": [
+        "scan_source",
+        "staging"
+      ],
+      "infrastructure": [
+        "45.146.91[.]110",
+        "118.25.20[.]114"
+      ],
+      "artifacts": [
+        "28_Redis_Lua_Miner/INFO.md"
+      ],
+      "yara_rules": [
+        "yara/redis_lua_miner.yar"
+      ]
+    },
+    {
+      "sha256": "72d589cede792e18e7959ddf25af4365851059df44e708d0784af37d6600d5b2",
+      "capture_utc": "2026-12-11T04:19:00Z",
+      "campaign": "SSH ProxyBase",
+      "directory": "29_SSH_ProxyBase",
+      "service_vector": "ssh -> github release",
+      "role": [
+        "scan_source"
+      ],
+      "infrastructure": [
+        "104.28.205[.]117"
+      ],
+      "artifacts": [
+        "29_SSH_ProxyBase/INFO.md"
+      ],
+      "yara_rules": []
     }
   ]
 }

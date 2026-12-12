@@ -108,3 +108,17 @@ heybich.duckdns.org,domain,c2,24_Telnet_Flutter_Downloader,2026-12-10T06:49Z,Ser
 36.255.97.219,ipv4,scan_source,24_Telnet_Flutter_Downloader,2026-12-10T06:49Z,Telnet root; wget dl.sh
 186.179.103.146,ipv4,scan_source,24_Telnet_Flutter_Downloader,2026-12-10T08:39Z,Telnet; echo-hex proc exe deleted killer
 79.112.109.134,ipv4,scan_source,23_Redis_Cron_XMRig_Linux,2026-12-09T20:16Z,SSH scp kworker.json (same pool/rig n87)
+149.104.111.81,ipv4,scan_source,25_Docker_R2_Agent,2026-12-11T11:02Z,Docker API container create
+pub-9156483da38d45109355f96a7ae12cc1.r2.dev,domain,staging,25_Docker_R2_Agent,2026-12-11T11:02Z,sh-v1.txt and agent-linux*
+td-pool-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-11T11:03Z,Agent pool URL (from strings)
+888317.xyz,domain,c2,25_Docker_R2_Agent,2026-12-11T11:03Z,Domain in agent strings; role not verified
+64.89.163.224,ipv4,c2|staging,26_ADB_Juan_Bot,2026-12-11T20:54Z,juan.apk, armv7l; qv3 C2 38491/tcp
+66.183.103.46,ipv4,scan_source,27_ADB_TV_Worm,2026-12-12T04:24Z,adb push tv.apk log bdat nohup
+45.146.91.110,ipv4,staging,28_Redis_Lua_Miner,2026-12-11T12:22Z,HTTP /s03 /m02; scp 56722
+118.25.20.114,ipv4,scan_source,28_Redis_Lua_Miner,2026-12-11T12:22Z,Redis EVAL Lua escape
+104.28.205.117,ipv4,scan_source,29_SSH_ProxyBase,2026-12-11T04:19Z,SSH; proxybase-cli (shared CDN egress range possible: do not block blindly)
+64.89.163.82,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-10T22:51Z,PostgreSQL ransom note
+64.89.163.133,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-11T14:26Z,PostgreSQL ransom note
+64.89.163.134,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-12T09:08Z,PostgreSQL ransom note
+45.156.87.10,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-11T23:59Z,PostgreSQL ransom note
+43Hwpn4QfEa82caFUWcTNSGD5XNNR58m4XJ5M2BE4oVvFJFEXwWsfv8Ky76EcRxLEGc99CA254Hjy8kVvPBnHhb7JHbzqdD,monero_address,mining_wallet,23_Redis_Cron_XMRig_Linux,2026-12-10T17:34Z,XMRig kworker config wallet

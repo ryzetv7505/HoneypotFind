@@ -1,0 +1,737 @@
+<!doctype html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+
+        <script src="/cryptojs/core.js" integrity="sha256-J+rNifeY/oCTf6N0pQRiRCEePpfMeFLIjLoHds/Cty8="></script>
+        <script src="/cryptojs/enc-base64.js" integrity="sha256-ZI1+CuyNcia+Vucl/2bX6SZHichglaL8L1gyw8l8j1c="></script>
+        <script src="/cryptojs/evpkdf.js" integrity="sha256-BugM3Jj5NhEB4AhjoExCxAfyo2pmlE3EQuwdSxvSMk8="></script>
+        <script src="/cryptojs/hmac.js" integrity="sha256-pietFDNE66M/Oh2TMiCEF4NGVSvrq6IMKKBnHZegIEE="></script>
+        <script src="/cryptojs/pbkdf2.js" integrity="sha256-uA2803UHxZZKqjf0OKZI5jUV0LWWGxhw5DEx9R7u5wU="></script>
+        <script src="/cryptojs/cipher-core.js" integrity="sha256-MtuPdcLFCdAzdf3zQay8pkxDrd6uJ3Hqeezg9opuiPY="></script>
+        <script src="/cryptojs/aes.js" integrity="sha256-zv8VFScGndG98F3RFjK9E94Tkc6hmNuIF5mUTPrPMpA="></script>
+        <script src="/cryptojs/x64-core.js" integrity="sha256-pazpxy7vEXKRc5u5MZt9vArdACbkqM5evVRenrJwhek="></script>
+        <script src="/cryptojs/sha512.js" integrity="sha256-7jMSjFvKwTzCu7HXcbN1ydvyD1CEj9tMDmzwGrpekxo="></script>
+        <script src="/cryptojs/opensslpbkdf2.js" integrity="sha256-oMd+FVHsOUPYtC3Blivb/17OQ/dTtJQ3959UFKn7G/0="></script>
+
+        <title>paste.sh &middot; encrypted pastebin</title>
+        <script>
+            const placeholder="This is an encrypted paste site. Simply type or paste code here and share the URL. Saving is automatic 🪄\n\n🐚 For command line users there is paste.sh, a command line script, see about for more details.";
+
+            var paste = {
+              id: "",
+              clientkey: "",
+              shouldSave: false,
+              saveTimer: null,
+              text: "",
+              subject: "",
+              ct: "",
+              lastLength: 0,
+            };
+
+            const rawHTMLPolicy = window.trustedTypes && location.pathname.length == 6 && location.pathname.substr(0, 3) == "/ab" ? trustedTypes.createPolicy("raw", {
+              createHTML: (string) => string,
+            }) : null;;
+
+            var editable, serverkey = "", ptype, etag;
+
+            onload = function() {
+              var content = document.forms.bootstrap.content.value;
+              serverkey = document.forms.bootstrap.serverkey.value;
+              editable = document.forms.bootstrap.editable.value;
+              ptype = document.forms.bootstrap.type.value;
+              etag = document.forms.bootstrap.etag.value;
+
+              var textarea = document.getElementById('x');
+              var subjectArea = document.getElementById('s');
+
+              document.querySelector('#settings').addEventListener('click', e => {
+                document.querySelector('#controls').className = 'open';
+              });
+              textarea.onfocus = function() {
+                document.querySelector('#controls').classNAme = '';
+              }
+
+              if (navigator.userAgent.match(/iPhone;/)) {
+                // Avoid zoom in when editing.
+                textarea.style.fontSize = '16px';
+              }
+
+              if (location.hash.match(/:/)) {
+                // PWA special
+                let m = location.hash.match(/:(pasteauth=[A-Za-z0-9_-]+)$/);
+                if (m && !document.cookie.match(/pasteauth=/)) {
+                  document.cookie = m[1];
+                  location.reload();
+                }
+                location.hash = location.hash.replace(/:(.*)/, "");
+              }
+
+              var raw = document.getElementById('raw');
+              raw.onclick = raw.oncontextmenu = e => rawme(e.srcElement);
+
+              paste.id = location.pathname.substr(1);
+
+              if (content.length > 0) {
+                try {
+                  let text = decrypt(getKey(), content, etag);
+                  if (ptype == 'v3') {
+                    let endHeader = text.indexOf("\n\n");
+                    let header = text.slice(0, endHeader);
+                    let subject = header.match(/^Subject:\s*(.*)/im);
+                    if (subject) {
+                      paste.subject = document.getElementById('s').innerText = subject[1];
+                      updateTitle(paste.subject);
+                    }
+                    let ct = header.match(/^Content-Type:\s*(.*)/im);
+                    if (ct) {
+                      paste.ct = ct[1];
+                    }
+                    text = text.slice(endHeader + 2);
+                  }
+                  paste.text = textarea.value = text;
+
+                  if (location.pathname.length == 6 && location.pathname.substr(0, 3) == "/ab") {
+                    if (rawHTMLPolicy) {
+                      textarea.outerHTML = rawHTMLPolicy.createHTML("<div id=x>" + paste.text + "</div>");
+                    } else {
+                      textarea.outerHTML = "<div id=x>" + paste.text + "</div>";
+                    }
+                  }
+
+                  if (paste.ct.match(/^image\//)) {
+                    let img = document.createElement("img");
+                    img.id = "i";
+                    img.src = rawit();
+                    textarea.parentElement.insertBefore(img, textarea);
+                    setTimeout(() => textarea.style.maxHeight = textarea.style.minHeight = (textarea.clientHeight - img.height) + "px", 0);
+                  }
+
+                  let manifest = document.createElement("link");
+                  manifest.rel = "manifest";
+                  // XXX: awfulness https://stackoverflow.com/questions/12271547/shouldnt-json-stringify-escape-unicode-characters
+                  escapeUnicode = s => [...s].map(c => /^[\x20-\x7f]$/.test(c) ? c : c.split("").map(a => "\\u" + a.charCodeAt().toString(16).padStart(4, "0")).join("")).join("");
+                  manifest.href = "data:application/manifest+json;base64," + btoa(escapeUnicode(JSON.stringify({
+                      name: paste.subject || "paste.sh",
+                      display: "standalone",
+                      start_url: "https://paste.sh/" + paste.id + location.hash + ":" + document.cookie,
+                      theme_color: "#254B85",
+                      icons: []
+                    })));
+                  document.head.appendChild(manifest);
+
+                } catch(e) {
+                  textarea.value = "Decryption failed (" + e + ")";
+                  editable = false;
+                }
+              } else {
+                textarea.setAttribute("placeholder", placeholder);
+                if (editable) {
+                  paste.clientkey = randomStr(18);
+                }
+              }
+              textarea.focus();
+              textarea.selectionStart = 0;
+              textarea.selectionEnd = 0;
+              textarea.scrollTo(0, 0);
+
+              if(!editable) {
+                textarea.setAttribute('spellcheck', false);
+                subjectArea.removeAttribute('contenteditable');
+                subjectArea.style.cursor = 'pointer';
+                subjectArea.addEventListener("click", _ => location = '/');
+              } else {
+                subjectArea.setAttribute('contenteditable', navigator.vendor.match(/Google/) ?  "plaintext-only" : "");
+              }
+
+              textarea.onmousedown = function(e) {
+                if(!editable) return;
+              }
+
+              textarea.onbeforeinput = editWarning;
+              // Note the content changed and we should save this.
+              textarea.onchange = shouldSave;
+              textarea.oninput = shouldSave;
+              subjectArea.addEventListener("input", shouldSave);
+
+              subjectArea.addEventListener("keydown", function(e) {
+                if (e.key == 'Enter') {
+                  e.preventDefault();
+                  textarea.focus();
+                }
+              });
+
+              subjectArea.addEventListener("paste", e => {
+                e.preventDefault();
+                let paste = (e.clipboardData || window.clipboardData).getData("text");
+                paste = paste.replace(/\n/g, "");
+                const selection = window.getSelection();
+                if (!selection.rangeCount) return;
+                selection.deleteFromDocument();
+                selection.getRangeAt(0).insertNode(document.createTextNode(paste));
+                selection.collapseToEnd();
+              });
+
+              textarea.onkeydown = function(e) {
+                if(!editable) return;
+                if(!e.ctrlKey && !e.altKey && !e.metaKey) {
+                  shouldSave();
+                }
+                // Make tab key work, keep shift+tab as a method to get to the URL bar.
+                if(e.keyCode == 9 && !e.shiftKey && !e.ctrlKey) {
+                  e.preventDefault();
+                  var s = this.selectionStart;
+                  this.value = this.value.substring(0, this.selectionStart) + "\t" +
+                    this.value.substring(this.selectionEnd);
+                  this.selectionEnd = s + 1;
+                }
+              }
+              // Ensure typing and ctrl-a works even if the textarea wasn't focused
+              window.onkeydown = function(e) {
+                if (e.ctrlKey || e.keyCode >= 32) {
+                  if (e.target.id != "s" && e.target.id != "x") {
+                    textarea.focus();
+                  }
+                }
+              }
+
+              // If the document loses focus save right away (the idea being this is likely
+              // someone selecting the URL to share).
+              window.onblur = maybeSave;
+              window.onresize = maybeSave;
+              textarea.onmouseout = maybeSave;
+              textarea.onblur = maybeSave;
+
+              window.onbeforeunload = function() {
+                if(paste.shouldSave) {
+                  maybeSave();
+                  return "Data is still being saved. You may lose data if you leave the page now.";
+                }
+                return null;
+              }
+            }
+
+            function updateTitle(subject) {
+              if (subject && !subject.match(/^(📋🔐|[\p{Letter}\p{Number}])/u)) {
+                const canvas = document.createElement("canvas");
+                canvas.width = 96;
+                canvas.height = 96;
+                const contex = canvas.getContext("2d");
+                contex.font = (navigator.platform == 'Win32' || /Linux/.test(navigator.platform)) ? '80px serif' : '96px serif';
+                contex.textAlign = "left";
+                contex.textBaseline = "top";
+                let chars = [...subject];
+                contex.fillText(chars[0], 0, 14);
+                let oldIcon = document.querySelector("link[rel='shortcut icon']");
+                if (oldIcon) oldIcon.remove();
+                let link = document.createElement("link");
+                link.rel = "shortcut icon";
+                link.href = canvas.toDataURL('image/png');
+                document.head.appendChild(link)
+              }
+              if (subject && !subject.match(/ paste\.sh$/)) {
+                let chars = [...subject];
+                if (!subject.match(/^[\p{Letter}\p{Number}]/u)) {
+                  chars.shift();
+                }
+                let newTitle = chars.join("");
+                document.title = newTitle.replace(/^(🔐|\s+)/g, "") + " · paste.sh";
+              }
+            }
+
+            function getKey() {
+              if (!paste.clientkey) {
+                // Remove "." from the end or other characters that corrupt the key unintentionally.
+                paste.clientkey = location.hash.substr(1).replace(/[^A-Za-z0-9_-]/g, "");
+              }
+              let hash = paste.clientkey;
+              // Allow empty keys on special URLs like /about and public pastes (/p.{8}) but not encrypted ones.
+              if(hash.length < 18 && (paste.id.length == 7 ||
+                    (paste.id.length >= 8 && paste.id[0] != 'p'))) {
+                throw "Invalid hash, ensure you have the full URL, including the full '#xxxx' part at the end";
+              }
+              return paste.id + serverkey + hash + 'https://paste.sh';
+            }
+
+            function maybeSave() {
+              if(paste.shouldSave) {
+                let status = document.getElementById('status')
+                status.textContent = 'Saving...';
+                status.className = '';
+                paste.lastLength = paste.text.length;
+                try {
+                  if (serverkey) {
+                    // This keeps the key unique per save
+                    serverkey = serverkey.substr(0, 8) + randomStr(6);
+                  }
+                  // Always upgrade to v3 on save
+                  let version = 3;
+                  let ec = encrypt(getKey(), version);
+                  serverSave("/" + paste.id, ec.ciphertext, version, ec.auth);
+                } catch(e) {
+                  alert(e);
+                }
+              }
+            }
+
+            function serverSave(path, content, version, auth) {
+              if (paste.saving) return;
+              paste.saving = true;
+              var xhr = new XMLHttpRequest;
+              xhr.open("PUT", path, true);
+              xhr.setRequestHeader('X-Server-Key', serverkey);
+              xhr.setRequestHeader('ETag', '"' + auth + '"');
+              if (etag) {
+                xhr.setRequestHeader('If-Match', '"' + etag + '"');
+              }
+              xhr.setRequestHeader('Content-Type',
+                version == 3 ? 'text/vnd.paste.sh-v3' :
+                version == 2 ? 'text/vnd.paste.sh-v2' :'text/plain');
+              xhr.onreadystatechange = function() {
+                if(this.readyState == this.DONE) {
+                  let status = document.getElementById('status')
+                  status.textContent = this.responseText;
+                  paste.saving = false;
+                  switch (this.status) {
+                    case 403:
+                      if (!etag) {
+                        // (Unlikely) ID clash, try a new ID...
+                        generate();
+                        maybeSave();
+                      } else {
+                        paste.shouldSave = false;
+                      }
+                      return;
+                    case 400:
+                    case 413:
+                      paste.shouldSave = false;
+                      return;
+                    case 412:
+                      // TODO: conflict resolution?
+                      document.getElementById('status').style.color = 'red';
+                      document.getElementById('x').disabled = true;
+                      paste.shouldSave = false;
+                      return;
+                    case 0:
+                    case 500:
+                    case 502:
+                    case 503:
+                    case 504:
+                      // XXX: for 502-504 it is possible the server saw the request but didn't
+                      // respond, should potentially add to "If-Match" list.
+                      return;
+                  }
+                  paste.shouldSave = false;
+                  status.className = 'low';
+                  status.style.color = '';
+                  etag = auth;
+                  if (location.pathname != ('/' + paste.id) || location.hash != "#" + paste.clientkey) {
+                    history.replaceState(null, '', '/' + paste.id + (paste.clientkey ? '#' + paste.clientkey : ''));
+                  }
+                }
+              }
+              xhr.onerror = function(e) {
+                let status = document.getElementById('status');
+                status.textContent = "Error saving!";
+                status.style.color = 'red';
+                status.className = '';
+                paste.saving = false;
+              }
+              xhr.send(content);
+            }
+
+            var oldwarning = false;
+
+            function editWarning(e) {
+              var textarea = document.getElementById('x');
+              var subjectArea = document.getElementById('s');
+
+              if(!('crypto' in window) || !('getRandomValues' in window.crypto)) {
+                if(!oldwarning) {
+                  alert('This browser does not have crypto.getRandomValues. To securely create pastes please upgrade to a recent browser.');
+                  oldwarning = true;
+                }
+                document.getElementById('x').disabled = true;
+                e.preventDefault();
+                return;
+              }
+
+              if(!editable) {
+                if (confirm("You can't edit this paste, would you like to create a copy? You'll need to share the new URL.")) {
+                  editable = true;
+                  generate();
+                  textarea.removeAttribute('spellcheck');
+                } else {
+                  e.preventDefault();
+                }
+              }
+            }
+
+            function shouldSave(e) {
+              var textarea = document.getElementById('x');
+              var subjectArea = document.getElementById('s');
+
+              if(!('crypto' in window) || !('getRandomValues' in window.crypto)) {
+                return;
+              }
+
+              if(!editable) return /* should be unreachable, assuming onbeforeinput support */;
+
+              if(paste.id == "" && location.pathname == '/') {
+                generate();
+              }
+
+              let subjectChanged = paste.subject != subjectArea.innerText;
+              if(paste.text != textarea.value || subjectChanged) {
+                paste.shouldSave = true;
+                let delta = Math.abs(paste.lastLength - textarea.value.length);
+                paste.text = textarea.value;
+                if (subjectChanged) {
+                  paste.subject = subjectArea.innerText;
+                  updateTitle(paste.subject);
+                }
+                let status = document.getElementById('status');
+                status.textContent = 'Unsaved 💾';
+                status.className = '';
+                if (paste.saveTimer)
+                  clearTimeout(paste.saveTimer);
+                paste.saveTimer = setTimeout(maybeSave, delta > 2 ? 5000 / Math.log(delta) : 5000);
+              }
+            }
+
+            function randomStr(n) {
+              return  CryptoJS.lib.WordArray.random(n).toString(
+                  CryptoJS.enc.Base64).replace(/[\+\/]/g, function(x) { return x == '+' ? '-' : '_'});
+            }
+
+            function generate() {
+              if(!document.cookie.match(/pasteauth=/)) {
+                document.cookie = 'pasteauth=' + randomStr(18);
+                let status = document.querySelector('#status');
+              }
+              paste.id = randomStr(6);;
+              paste.clientkey = randomStr(18);
+            }
+
+            function encrypt(password, version) {
+              message = document.getElementById('x').value;
+              if (version == 3) {
+                message = "Subject: " + document.getElementById('s').innerText.replace(/\n/g, "") + "\n\n" +
+                  message;
+              }
+
+              var e;
+              if (version == 1) {
+                // This matches "openssl enc -aes-256-cbc -md sha512"
+                e = CryptoJS.lib.PasswordBasedCipher.encrypt(
+                  CryptoJS.algo.AES, message, password,
+                  { hasher: CryptoJS.algo.SHA512 });
+              } else {
+                // This matches "openssl enc -aes-256-cbc -md sha512 -iter 1" (PBKDF2)
+                let kdf = OpenSSLPbkdf2;
+                e = CryptoJS.lib.PasswordBasedCipher.encrypt(
+                  CryptoJS.algo.AES, message, password,
+                  { kdf: kdf, hasher: CryptoJS.algo.SHA512 });
+              }
+
+              // This is OpenSSLFormatter.stringify, without base64 encoding, to avoid base64 roundtrip for
+              // MAC.
+              let ciphertext = CryptoJS.lib.WordArray.create([0x53616c74, 0x65645f5f]).concat(e.salt).concat(e.ciphertext);
+
+              // This adds an extra HMAC step to avoid directly using the secret key as the HMAC secret, mostly out of paranoia.
+              // This way both keys are derived differently, with a salt included in the derivation above and the HMAC construction used below.
+              // It would be better to directly use HKDF on both, but in order to be compatible with the
+              // openssl command line we need to use PBKDF2 above.
+              // Some discussion: https://security.stackexchange.com/questions/37880/why-cant-i-use-the-same-key-for-encryption-and-mac
+
+              let hmacInner = CryptoJS.HmacSHA512(password, "auth key");
+              let hmac = CryptoJS.HmacSHA512(ciphertext,
+                hmacInner).toString(CryptoJS.enc.Base64).replace(/=+$/, "");
+
+              return {
+                  ciphertext: ciphertext.toString(CryptoJS.enc.Base64),
+                  auth: hmac,
+              };
+            }
+
+            function decrypt(password, message, auth) {
+              var wa = CryptoJS.enc.Base64.parse(message);
+
+              if (auth) {
+                let hmacInner = CryptoJS.HmacSHA512(password, "auth key");
+                let hmac = CryptoJS.HmacSHA512(wa,
+                  hmacInner).toString(CryptoJS.enc.Base64).replace(/=+$/, "");
+                if (auth != hmac) {
+                  throw "Invalid decryption key or damaged data";
+                }
+              }
+
+              let ciphertext = CryptoJS.format.OpenSSL.parse(wa);
+
+              var e;
+              let version = ptype == 'v2' || ptype == 'v3' ? 2 : 1;
+              if (version == 1) {
+                e = CryptoJS.lib.PasswordBasedCipher.decrypt(
+                    CryptoJS.algo.AES, ciphertext, password,
+                    { hasher: CryptoJS.algo.SHA512 });
+              } else {
+                let kdf = OpenSSLPbkdf2;
+                e = CryptoJS.lib.PasswordBasedCipher.decrypt(
+                  CryptoJS.algo.AES, ciphertext, password,
+                  { kdf: kdf, hasher: CryptoJS.algo.SHA512 });
+              }
+              let out;
+              try {
+                out = e.toString(CryptoJS.enc.Utf8);
+              } catch(err) {
+                console.error(err);
+                out = e.toString(CryptoJS.enc.Latin1);
+              }
+              return out;
+            }
+
+            function rawit() {
+              let ct = paste.ct != "";
+              let data;
+              if (ct && !/^image\/(png|jpeg|gif)/.test(paste.ct)) {
+                ct = false;
+              } else {
+                data = new Uint8Array([...paste.text].map(x => x.charCodeAt(0)));
+              }
+              let text = data ? [data.buffer] : [document.getElementById('x').value || paste.text];
+              let blob = new Blob(text, { type: ct ? paste.ct : "text/plain" });
+              return URL.createObjectURL(blob);
+            }
+
+            function rawme(l) {
+              l.href = rawit();
+            }
+        </script>
+
+        <style>
+            body {
+                margin: 0;
+                padding: .6em;
+                padding-top: .4em;
+                background: #eee;
+                overflow: hidden;
+            }
+            #settings {
+              display: none;
+              float: right;
+              text-align: right;
+              cursor: pointer;
+            }
+            #settings, #s {
+              font-size: 120%;
+            }
+            #s {
+              float: left;
+              width: calc(100% - 4ex);
+              font-weight: bold;
+              color: #777;
+              height: 3ex;
+              margin-left: .2em;
+              vertical-align: bottom;
+              overflow: hidden;
+              white-space: nowrap;
+              text-overflow: ellipsis;
+            }
+            #x {
+                width: 100%;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                -webkit-box-sizing: border-box;
+                -moz-box-sizing: border-box;
+                box-sizing: border-box;
+                margin-bottom: .5em;
+                margin-top: .5em;
+                padding: .8em;
+                min-height: calc(100dvh - 5em);
+                max-height: calc(100dvh - 4em);
+                font-family:
+                    Consolas,
+                    Monaco,
+                    Lucida Console,
+                    Liberation Mono,
+                    DejaVu Sans Mono,
+                    Bitstream Vera Sans Mono,
+                    Courier New,
+                    monospace;
+                font-size: small;
+            }
+            @media only screen and (max-width: 900px) {
+              body {
+                padding: .5em;
+                padding-top: .3em;
+              }
+              #x {
+                border-radius: 5px;
+                padding: .7em;
+              }
+            }
+            @media only screen and (min-width: 451px) {
+              #controls, #status {
+                position: absolute;
+                bottom: 0;
+                padding-bottom: .15em;
+              }
+              #controls {
+                right: 1.25em;
+              }
+              #status {
+                right: 22ex;
+              }
+            }
+            @media only screen and (max-width: 450px) {
+              body {
+                padding: 0;
+                padding-top: .2em;
+              }
+              #settings {
+                position: absolute;
+                display: block;
+                right: 0;
+                top: .2rem;
+              }
+              #controls {
+                display: none;
+                position: absolute;
+                right: 0;
+                top: .2rem;
+                z-index: 10;
+                height: 2.5em;
+                padding-left: 1em;
+                font-size: 120%;
+              }
+              #controls::after {
+                content: "⚙️";
+              }
+              #controls.open, #settings:active + #controls, #controls:hover, #controls:active {
+                display: inline-block;
+              }
+              #x {
+                border-radius: 0px;
+                border: none;
+                border-top: 1px solid #ddd;
+                margin: 0;
+                margin-top: .3em;
+                padding: .5em;
+                min-height: calc(100dvh - 2.5em);
+              }
+              #status {
+                position: absolute;
+                font-size: 120%;
+                right: 3ex;
+                top: .2rem;
+                z-index: 9;
+              }
+              #controls:hover + #status, #controls:active + #status, #controls.open + #status {
+                right: 22ex;
+              }
+            }
+            input {
+              width: 20em;
+              font-size: 120%;
+            }
+            div#x {
+              overflow: scroll;
+              overflow-x: auto;
+              display: inline-block;
+              font-size: small;
+            }
+            div#x,
+            textarea#x:focus,
+            textarea#x:active,
+            textarea:disabled {
+                background: white;
+                color: black;
+                outline: none;
+                resize: none;
+            }
+            #controls {
+                color: #aaa;
+            }
+            #status {
+                color: #aaa;
+                opacity: 1;
+            }
+
+            #status.low {
+              opacity: 0;
+              transition: opacity 11s ease-in;
+            }
+
+            #i {
+              text-align: center;
+              padding: .4em;
+              max-height: 88vh;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                body {
+                  background: #222;
+                  color: #999;
+                }
+
+                #s {
+                  color: #bbb;
+                }
+
+                #x {
+                  color: #ddd;
+                  background: black;
+                  border-color: #555;
+                }
+                div#x, #x:focus, textarea#x:focus, textarea#x:active, textarea:disabled {
+                  color: white;
+                  background: black;
+                }
+
+                a {
+                  color: #ccf;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <form name="bootstrap">
+          <input type="hidden" name='content' value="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">
+          <input type="hidden" name="editable" value="">
+          <input type="hidden" name="serverkey"value="">
+          <input type="hidden" name="type" value="v3">
+          <input type="hidden" name="etag" value="HJyy/3V4hhpuHNLNWqT0KHA4yHkyAptHk1FZO4D3rqCO3aZbm8Go+62RturO87lNumbpPjkzYG5KrLLwNfa3ig">
+        </form>
+        <noscript>
+            This site requires JavaScript. However there is a command line
+            client:
+            <br />
+            <pre>
+    cd ~/bin
+    curl -OJ https://paste.sh
+    chmod +x paste.sh
+  </pre
+            >
+            Then use either:
+            <pre>
+    $ paste.sh some-file
+  </pre
+            >
+            to upload text, or:
+            <pre>
+    $ paste.sh https://paste.sh/...
+  </pre
+            >
+            to view text. See
+            <a href="https://github.com/dgl/paste.sh">github</a> for more details.
+        </noscript>
+        <div id="s">📋🔐 paste.sh</div>
+        <div id="settings">⚙️</div>
+        <span id="controls">
+            <a href="" id="raw">raw</a> &bull; <a href="/">new</a> &bull; <a href="/about">about</a>
+        </span>
+        <span id="status"></span>
+        <textarea id="x"></textarea>
+    </body>
+</html>

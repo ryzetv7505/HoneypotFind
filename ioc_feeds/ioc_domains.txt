@@ -24,3 +24,6 @@ xmr-us-east1.nanopool.org
 77-239-124-172.sslip.io
 gulf.moneroocean.stream
 heybich.duckdns.org
+pub-9156483da38d45109355f96a7ae12cc1.r2.dev
+td-pool-01.f1push-eino.workers.dev
+888317.xyz

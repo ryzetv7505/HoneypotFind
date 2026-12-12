@@ -33,6 +33,11 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `22_PostgreSQL_Ransom_Note/` | Richiesta di riscatto su **PostgreSQL** (`readme_to_recover`, 0.0105 BTC) | `176.65.132.39` |
 | `23_Redis_Cron_XMRig_Linux/` | **Redis** `SLAVEOF` → modulo `exp.so` (`system.exec`) → cron con `/dev/tcp` → **worm Rust** (UPX, brute force SSH) e miner XMRig `sysd` | C2 `8.218.74[.]162:60123` (+5) |
 | `24_Telnet_Flutter_Downloader/` | Downloader **"Flutter Botnet"** (`dl.sh`): `flutter.<arch>` su 11 architetture, persistenza con 7 meccanismi | C2 `heybich.duckdns[.]org` |
+| `25_Docker_R2_Agent/` | Docker API: script da `r2.dev` e **agente Rust** persistente via cron | `149.104.111[.]81` |
+| `26_ADB_Juan_Bot/` | **`juan.apk` e bot `qv3`** via ADB: DDoS, miner, killer | C2 `64.89.163[.]224:38491` |
+| `27_ADB_TV_Worm/` | App `tv.apk` con **CoinHive** e **worm ADB** `log` con dati cifrati | `66.183.103[.]46` |
+| `28_Redis_Lua_Miner/` | **Redis `EVAL`** (CVE-2022-0543): propagatore `e1` e miner `miad64` | `45.146.91[.]110` |
+| `29_SSH_ProxyBase/` | **Proxyjacking** via SSH con il client `proxybase-cli` | `104.28.205[.]117` |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

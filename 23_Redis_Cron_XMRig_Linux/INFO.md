@@ -67,3 +67,6 @@ A 47.242.16[.]134:60147 47.83.139[.]186:60128 8.218.74[.]162:60123 8.218.26[.]12
 
 ## Rilevamento
 Regole YARA in `../yara/redis_cron_rust_worm.yar`; IOC in `ioc_feeds/`.
+
+## Aggiornamento 2026-12-10
+Altra config `kworker` da `79.112.109[.]134` (SHA-256 `3e93db894279b171742edcf5b3f0580be77209ca925b365eb908ecabbf543661`): stesso pool e `rig-id` `n87`, wallet in chiaro `43Hwpn4QfEa82caFUWcTNSGD5XNNR58m4XJ5M2BE4oVvFJFEXwWsfv8Ky76EcRxLEGc99CA254Hjy8kVvPBnHhb7JHbzqdD`.

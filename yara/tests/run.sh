@@ -113,4 +113,14 @@ fl flutter_uno  '# Flutter Botnet\n'                                          ""
 fl killer_tre   'for d in /proc/*; do ls -l /proc/$p/exe (deleted) kill -9'      "Proc_Exe_Deleted_Killer_Script"
 fl killer_due   'ls -l /proc/$p/exe (deleted)'                                 ""
 
+nw() { printf "$3" > "$work/$1"; got=$(yara "$here/$2.yar" "$work/$1" | awk '{print $1}' | sort | paste -sd' ' -); if [ "$got" = "$4" ]; then echo "ok       $1"; else echo "FAIL     $1: atteso '$4', ottenuto '$got'"; fail=1; fi; }
+nw td_si      docker_td_agent  '.td-agent agent-linux --bypass'                  "Docker_TD_Installer_Script"
+nw td_no      docker_td_agent  'agent-linux --bypass'                             ""
+nw qv3_si     juan_qv3_bot     '\x7fELFQV3_HOST /tmp/.qv3u'                      "Juan_QV3_Bot"
+nw qv3_no     juan_qv3_bot     '\x7fELFQV3_HOST'                                 ""
+nw tv_si      adb_tv_worm      '\x7fELF/data/local/tmp/bdat /data/local/tmp/rtsh.sh' "ADB_TV_Worm_Loader"
+nw tv_no      adb_tv_worm      '\x7fELF/data/local/tmp/bdat'                     ""
+nw lua_si     redis_lua_miner  'scp-download-only miar32'                          "Redis_Lua_Escape_Dropper_Script"
+nw lua_no     redis_lua_miner  'miar32'                                            ""
+
 exit $fail

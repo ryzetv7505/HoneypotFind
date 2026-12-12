@@ -59,6 +59,11 @@ flowchart LR
 | [`22_PostgreSQL_Ransom_Note/`](22_PostgreSQL_Ransom_Note) | **`readme_to_recover` ransom note** | PostgreSQL `:5432` | SQL sequence, message, wallet and contact |
 | [`23_Redis_Cron_XMRig_Linux/`](23_Redis_Cron_XMRig_Linux) | **Redis `SLAVEOF` → `exp.so` → `/dev/tcp` cron → Rust worm + XMRig** | Redis `:6379`, SSH | Module decompiled `.c`, UPX unpack script, YARA, IOCs |
 | [`24_Telnet_Flutter_Downloader/`](24_Telnet_Flutter_Downloader) | **"Flutter Botnet" downloader** (`dl.sh`, 11 arch, 7 persistence methods) | Telnet | Defanged script, YARA, IOCs (`heybich.duckdns[.]org`) |
+| [`25_Docker_R2_Agent/`](25_Docker_R2_Agent) | **Docker API → `sh-v1.txt` → Rust agent** | Docker `:2375` | Docs, code, YARA, IOCs |
+| [`26_ADB_Juan_Bot/`](26_ADB_Juan_Bot) | **`juan.apk` + `qv3` bot** (DDoS, miner, killer) | ADB `:5555` | Docs, code, YARA, IOCs |
+| [`27_ADB_TV_Worm/`](27_ADB_TV_Worm) | **`tv.apk` (CoinHive) + ADB worm** | ADB `adb push` | Docs, code, YARA, IOCs |
+| [`28_Redis_Lua_Miner/`](28_Redis_Lua_Miner) | **Lua sandbox escape → spreader + miner** | Redis `:6379` | Docs, code, YARA, IOCs |
+| [`29_SSH_ProxyBase/`](29_SSH_ProxyBase) | **ProxyBase proxyjacking** | SSH | Docs, code, YARA, IOCs |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
@@ -66,11 +71,12 @@ flowchart LR
 ## 🔍 IOC Feeds & Detection
 
 - [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Mirai-MRX3`, `Beekeeper ADB`, `Hagaseca`, `UFO Miner`, `kla.sh`)
-- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`76` IPs; see `ioc_classified.csv` for role separation)
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`85` IPs; see `ioc_classified.csv` for role separation)
 - [`ioc_feeds/ioc_classified.csv`](ioc_feeds/ioc_classified.csv) — Role-tagged IOCs (`c2`, `staging`, `scan_source`, `mining_pool`) with first-seen UTC timestamps
 - [`ioc_feeds/2026-12-08_postgresql_xmrig.txt`](ioc_feeds/2026-12-08_postgresql_xmrig.txt) — Timestamped snapshot for the `2026-12-08` PostgreSQL miner (diff-friendly)
 - [`ioc_feeds/2026-12-08_std000_pkgd.txt`](ioc_feeds/2026-12-08_std000_pkgd.txt) — Timestamped snapshot for the `2026-12-08` STD000 `pkgd` build (diff-friendly)
 - [`ioc_feeds/2026-12-09_poseidon_spider_rupy_ldcfg.txt`](ioc_feeds/2026-12-09_poseidon_spider_rupy_ldcfg.txt) — Timestamped snapshot for `2026-12-09` (Poseidon, LDCFG1 client, spider, rupy, PostgreSQL ransom note)
+- [`ioc_feeds/2026-12-12_docker_adb_redis_ssh.txt`](ioc_feeds/2026-12-12_docker_adb_redis_ssh.txt) — Timestamped snapshot for `2026-12-10/12`
 - [`ioc_feeds/2026-12-09_redis_cron_rust_worm.txt`](ioc_feeds/2026-12-09_redis_cron_rust_worm.txt) — Timestamped snapshot for `2026-12-09` Redis cron / Rust worm / XMRig
 - [`ioc_feeds/2026-12-08_adb_qkuys_bot.txt`](ioc_feeds/2026-12-08_adb_qkuys_bot.txt) — Timestamped snapshot for the `2026-12-08` ADB `7.5Pro` bot (diff-friendly)
 - [`ioc_feeds/2026-12-08_perfctl_postgresql.txt`](ioc_feeds/2026-12-08_perfctl_postgresql.txt) — Timestamped snapshot for the `2026-12-08` perfctl dropper (diff-friendly)

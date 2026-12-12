@@ -45,3 +45,10 @@ Il link `tinu[.]be/psg2` (`34065` byte, SHA-256 `b03d15d5641c4bb4e89ed4a479d9480
 
 - Una sola sessione di 16 secondi; nessuna fase successiva (esfiltrazione, cancellazione) osservata.
 - Il testo dell'appunto cifrato non è leggibile senza la chiave, che non compare nel messaggio.
+
+## Aggiornamento 2026-12-12
+Altre 4 catture della stessa pagina `paste.sh` (contenuto cifrato, non decifrato), da `64.89.163[.]82`, `.133`, `.134` e `45.156.87[.]10` tra il 10 e il 12 dicembre:
+- `1675b09df3e34aa2025eb760d0c0965ff45670a85c72ed9353cd84e1440afae4`
+- `390695693a586e3dabf62fe5d9aa3846ff09343ee6fd4180d09b534aa526b389`
+- `51a7670906764b982f0ecfae94c23143207b001b40f12199f3f3394a75beec53`
+- `ab955589ebc78c261f45099b5f9320d883f3781e6f814508a0967eb99fd77491`
