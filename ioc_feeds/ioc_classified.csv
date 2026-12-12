@@ -122,3 +122,6 @@ td-pool-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-11T11:03
 64.89.163.134,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-12T09:08Z,PostgreSQL ransom note
 45.156.87.10,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-11T23:59Z,PostgreSQL ransom note
 43Hwpn4QfEa82caFUWcTNSGD5XNNR58m4XJ5M2BE4oVvFJFEXwWsfv8Ky76EcRxLEGc99CA254Hjy8kVvPBnHhb7JHbzqdD,monero_address,mining_wallet,23_Redis_Cron_XMRig_Linux,2026-12-10T17:34Z,XMRig kworker config wallet
+139.99.9.133,ipv4,mining_pool,27_ADB_TV_Worm,2026-12-12T04:26Z,XMRig rig pool 5555/tcp (from decrypted bdat)
+78.46.89.102,ipv4,mining_pool,27_ADB_TV_Worm,2026-12-12T04:26Z,XMRig rig pool 7777/tcp (from decrypted bdat)
+44XT4KvmobTQfeWa6PCQF5RDosr2MLWm43AsaE3o5iNRXXTfDbYk2VPHTVedTQHZyfXNzMn8YYF2466d3FSDT7gJS8gdHAr,monero_address,mining_wallet,27_ADB_TV_Worm,2026-12-12T04:26Z,XMRig rig configured wallet

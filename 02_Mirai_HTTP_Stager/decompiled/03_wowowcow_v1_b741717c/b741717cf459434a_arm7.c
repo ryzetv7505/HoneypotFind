@@ -1,12 +1,7 @@
-/*
- * Decompiled by Ghidra 11.4.3
- * Program: b741717cf459434a_.f
- * Arch: ARM:LE:32:v8
- */
+// Ripulito: 167 funzioni su 170 (rimosse le funzioni identiche a libc/runtime noti); avvisi di Ghidra rimossi.
+// Selezione automatica: il dump completo resta nella cronologia git e nell'archivio locale.
 
-// ---------------------------------------------------------
 // Function: entry @ 00036e50
-// ---------------------------------------------------------
 
 void processEntry entry(void)
 
@@ -25,10 +20,7 @@ void processEntry entry(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00036e74 @ 00036e74
-// ---------------------------------------------------------
 
 void FUN_00036e74(undefined4 *param_1)
 
@@ -38,396 +30,7 @@ void FUN_00036e74(undefined4 *param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
-// Function: FUN_00036ed0 @ 00036ed0
-// ---------------------------------------------------------
-
-uint * FUN_00036ed0(uint *param_1,uint *param_2,uint param_3,byte param_4)
-
-{
-  uint *puVar1;
-  uint *puVar2;
-  byte *pbVar3;
-  uint *puVar4;
-  uint *puVar5;
-  uint uVar6;
-  uint unaff_r4;
-  uint uVar7;
-  uint unaff_r5;
-  uint uVar8;
-  uint unaff_r6;
-  uint uVar9;
-  uint unaff_r7;
-  uint uVar10;
-  uint unaff_r8;
-  uint uVar11;
-  uint unaff_r9;
-  uint uVar12;
-  uint uVar13;
-  uint uVar14;
-  uint uVar15;
-  byte in_r12;
-  uint uVar16;
-  uint uVar17;
-  uint uVar18;
-  bool bVar19;
-  bool bVar20;
-  
-  puVar1 = param_1;
-  puVar2 = param_2;
-  if (3 < param_3) {
-    uVar6 = -(int)param_2 & 3;
-    if (uVar6 != 0) {
-      bVar20 = SUB41(uVar6 >> 1,0);
-      uVar16 = uVar6 << 0x1f;
-      bVar19 = (int)uVar16 < 0;
-      param_3 = param_3 - uVar6;
-      if (bVar19) {
-        uVar6 = (uint)(byte)*param_2;
-        param_2 = (uint *)((int)param_2 + 1);
-      }
-      if (bVar20) {
-        pbVar3 = (byte *)((int)param_2 + 1);
-        unaff_r4 = (uint)(byte)*param_2;
-        param_2 = (uint *)((int)param_2 + 2);
-        uVar16 = (uint)*pbVar3;
-      }
-      if (bVar19) {
-        puVar1 = (uint *)((int)param_1 + 1);
-        *(byte *)param_1 = (byte)uVar6;
-      }
-      if (bVar20) {
-        pbVar3 = (byte *)((int)puVar1 + 1);
-        *(byte *)puVar1 = (byte)unaff_r4;
-        puVar1 = (uint *)((int)puVar1 + 2);
-        *pbVar3 = (byte)uVar16;
-      }
-    }
-    param_4 = (byte)uVar6;
-    in_r12 = (byte)((uint)puVar1 ^ (uint)param_2);
-    if ((((uint)puVar1 ^ (uint)param_2) & 3) == 0) {
-      uVar6 = -(int)puVar1 & 0x1c;
-      if (uVar6 != 0) {
-        if (param_3 < uVar6) {
-          uVar6 = param_3 & 0x1c;
-        }
-        bVar20 = SUB41(uVar6 >> 4,0);
-        bVar19 = (int)(uVar6 << 0x1c) < 0;
-        if (bVar20) {
-          unaff_r4 = *param_2;
-          unaff_r5 = param_2[1];
-          unaff_r6 = param_2[2];
-          unaff_r7 = param_2[3];
-          param_2 = param_2 + 4;
-        }
-        if (bVar19) {
-          unaff_r8 = *param_2;
-          unaff_r9 = param_2[1];
-          param_2 = param_2 + 2;
-        }
-        puVar2 = puVar1;
-        if (bVar20) {
-          *puVar1 = unaff_r4;
-          puVar1[1] = unaff_r5;
-          puVar1[2] = unaff_r6;
-          puVar1[3] = unaff_r7;
-          puVar2 = puVar1 + 4;
-        }
-        if (bVar19) {
-          *puVar2 = unaff_r8;
-          puVar2[1] = unaff_r9;
-          puVar2 = puVar2 + 2;
-        }
-        puVar1 = puVar2;
-        if ((uVar6 & 4) != 0) {
-          puVar1 = puVar2 + 1;
-          *puVar2 = *param_2;
-          param_2 = param_2 + 1;
-        }
-        param_3 = param_3 - uVar6;
-      }
-      uVar14 = param_3 - 0x20;
-      uVar16 = param_3 - 0x20;
-      while (uVar18 = uVar14, 0x1f < param_3) {
-        unaff_r4 = *param_2;
-        unaff_r5 = param_2[1];
-        unaff_r6 = param_2[2];
-        unaff_r7 = param_2[3];
-        unaff_r8 = param_2[4];
-        unaff_r9 = param_2[5];
-        uVar16 = param_2[6];
-        uVar14 = param_2[7];
-        param_2 = param_2 + 8;
-        *puVar1 = unaff_r4;
-        puVar1[1] = unaff_r5;
-        puVar1[2] = unaff_r6;
-        puVar1[3] = unaff_r7;
-        puVar1[4] = unaff_r8;
-        puVar1[5] = unaff_r9;
-        puVar1[6] = uVar16;
-        puVar1[7] = uVar14;
-        puVar1 = puVar1 + 8;
-        uVar14 = uVar18 - 0x20;
-        uVar16 = uVar18;
-        param_3 = uVar18;
-      }
-      if ((uVar16 & 0x1f) != 0) {
-        bVar19 = (bool)((byte)(uVar16 >> 4) & 1);
-        bVar20 = (int)(uVar16 << 0x1c) < 0;
-        if (bVar19) {
-          unaff_r4 = *param_2;
-          unaff_r5 = param_2[1];
-          unaff_r6 = param_2[2];
-          unaff_r7 = param_2[3];
-          param_2 = param_2 + 4;
-        }
-        if (bVar20) {
-          unaff_r8 = *param_2;
-          unaff_r9 = param_2[1];
-          param_2 = param_2 + 2;
-        }
-        if (bVar19) {
-          *puVar1 = unaff_r4;
-          puVar1[1] = unaff_r5;
-          puVar1[2] = unaff_r6;
-          puVar1[3] = unaff_r7;
-          puVar1 = puVar1 + 4;
-        }
-        if (bVar20) {
-          *puVar1 = unaff_r8;
-          puVar1[1] = unaff_r9;
-          puVar1 = puVar1 + 2;
-        }
-        bVar19 = (bool)((byte)(uVar16 >> 2) & 1);
-        bVar20 = (int)(uVar16 << 0x1e) < 0;
-        puVar2 = param_2;
-        if (bVar19) {
-          puVar2 = param_2 + 1;
-          uVar6 = *param_2;
-        }
-        puVar4 = puVar2;
-        if (bVar20) {
-          puVar4 = (uint *)((int)puVar2 + 2);
-          unaff_r4 = (uint)(ushort)*puVar2;
-        }
-        puVar2 = puVar1;
-        if (bVar19) {
-          puVar2 = puVar1 + 1;
-          *puVar1 = uVar6;
-        }
-        puVar1 = puVar2;
-        if (bVar20) {
-          puVar1 = (uint *)((int)puVar2 + 2);
-          *(short *)puVar2 = (short)unaff_r4;
-        }
-        if ((uVar16 & 1) != 0) {
-          *(byte *)puVar1 = (byte)*puVar4;
-        }
-      }
-      return param_1;
-    }
-    puVar2 = param_2;
-    if (3 < param_3) {
-      uVar14 = -(int)puVar1 & 3;
-      uVar6 = uVar14 * 8;
-      uVar18 = uVar14 * -8 + 0x20;
-      puVar2 = param_2 + 1;
-      uVar16 = *param_2;
-      param_3 = param_3 - 4;
-      puVar4 = puVar1;
-      if ((int)(uVar14 << 0x1f) < 0) {
-        puVar4 = (uint *)((int)puVar1 + 1);
-        *(byte *)puVar1 = (byte)uVar16;
-        uVar16 = uVar16 >> 8;
-      }
-      if (SUB41(uVar14 >> 1,0)) {
-        pbVar3 = (byte *)((int)puVar4 + 1);
-        *(byte *)puVar4 = (byte)uVar16;
-        puVar4 = (uint *)((int)puVar4 + 2);
-        *pbVar3 = (byte)(uVar16 >> 8);
-        uVar16 = uVar16 >> 0x10;
-      }
-      puVar1 = puVar4;
-      puVar5 = puVar2;
-      if (3 < param_3) {
-        do {
-          puVar4 = puVar1;
-          puVar2 = puVar5;
-          if (((uint)puVar1 & 0x1c) == 0) goto LAB_0003702c;
-          puVar2 = puVar5 + 1;
-          param_3 = param_3 - 4;
-          uVar7 = *puVar5 << (uVar18 & 0xff) | uVar16;
-          uVar16 = *puVar5 >> uVar6;
-          puVar4 = puVar1 + 1;
-          *puVar1 = uVar7;
-          puVar1 = puVar4;
-          puVar5 = puVar2;
-        } while (3 < param_3);
-        if (3 < param_3) {
-LAB_0003702c:
-          uVar7 = param_3 - 0x20;
-          if (0x1f < param_3) {
-            if (uVar14 == 3) {
-              puVar1 = puVar2 + 1;
-              uVar6 = *puVar2;
-              do {
-                uVar8 = *puVar1;
-                uVar9 = puVar1[1];
-                uVar10 = puVar1[2];
-                uVar11 = puVar1[3];
-                uVar12 = puVar1[4];
-                uVar13 = puVar1[5];
-                uVar15 = puVar1[6];
-                bVar20 = 0x1f < uVar7;
-                uVar7 = uVar7 - 0x20;
-                puVar2 = puVar1 + 7;
-                uVar17 = uVar6;
-                if (bVar20) {
-                  puVar2 = puVar1 + 8;
-                  uVar17 = puVar1[7];
-                }
-                *puVar4 = uVar16 | uVar6 << 8;
-                puVar4[1] = uVar6 >> 0x18 | uVar8 << 8;
-                puVar4[2] = uVar8 >> 0x18 | uVar9 << 8;
-                puVar4[3] = uVar9 >> 0x18 | uVar10 << 8;
-                puVar4[4] = uVar10 >> 0x18 | uVar11 << 8;
-                puVar4[5] = uVar11 >> 0x18 | uVar12 << 8;
-                puVar4[6] = uVar12 >> 0x18 | uVar13 << 8;
-                puVar4[7] = uVar13 >> 0x18 | uVar15 << 8;
-                puVar4 = puVar4 + 8;
-                uVar16 = uVar15 >> 0x18;
-                puVar1 = puVar2;
-                uVar6 = uVar17;
-              } while (bVar20);
-            }
-            else if (uVar14 == 1) {
-              puVar1 = puVar2 + 1;
-              uVar6 = *puVar2;
-              do {
-                uVar8 = *puVar1;
-                uVar9 = puVar1[1];
-                uVar10 = puVar1[2];
-                uVar11 = puVar1[3];
-                uVar12 = puVar1[4];
-                uVar13 = puVar1[5];
-                uVar15 = puVar1[6];
-                bVar20 = 0x1f < uVar7;
-                uVar7 = uVar7 - 0x20;
-                puVar2 = puVar1 + 7;
-                uVar17 = uVar6;
-                if (bVar20) {
-                  puVar2 = puVar1 + 8;
-                  uVar17 = puVar1[7];
-                }
-                *puVar4 = uVar16 | uVar6 << 0x18;
-                puVar4[1] = uVar6 >> 8 | uVar8 << 0x18;
-                puVar4[2] = uVar8 >> 8 | uVar9 << 0x18;
-                puVar4[3] = uVar9 >> 8 | uVar10 << 0x18;
-                puVar4[4] = uVar10 >> 8 | uVar11 << 0x18;
-                puVar4[5] = uVar11 >> 8 | uVar12 << 0x18;
-                puVar4[6] = uVar12 >> 8 | uVar13 << 0x18;
-                puVar4[7] = uVar13 >> 8 | uVar15 << 0x18;
-                puVar4 = puVar4 + 8;
-                uVar16 = uVar15 >> 8;
-                puVar1 = puVar2;
-                uVar6 = uVar17;
-              } while (bVar20);
-            }
-            else {
-              puVar1 = puVar2 + 1;
-              uVar6 = *puVar2;
-              do {
-                uVar8 = *puVar1;
-                uVar9 = puVar1[1];
-                uVar10 = puVar1[2];
-                uVar11 = puVar1[3];
-                uVar12 = puVar1[4];
-                uVar13 = puVar1[5];
-                uVar15 = puVar1[6];
-                bVar20 = 0x1f < uVar7;
-                uVar7 = uVar7 - 0x20;
-                puVar2 = puVar1 + 7;
-                uVar17 = uVar6;
-                if (bVar20) {
-                  puVar2 = puVar1 + 8;
-                  uVar17 = puVar1[7];
-                }
-                *puVar4 = uVar16 | uVar6 << 0x10;
-                puVar4[1] = uVar6 >> 0x10 | uVar8 << 0x10;
-                puVar4[2] = uVar8 >> 0x10 | uVar9 << 0x10;
-                puVar4[3] = uVar9 >> 0x10 | uVar10 << 0x10;
-                puVar4[4] = uVar10 >> 0x10 | uVar11 << 0x10;
-                puVar4[5] = uVar11 >> 0x10 | uVar12 << 0x10;
-                puVar4[6] = uVar12 >> 0x10 | uVar13 << 0x10;
-                puVar4[7] = uVar13 >> 0x10 | uVar15 << 0x10;
-                puVar4 = puVar4 + 8;
-                uVar16 = uVar15 >> 0x10;
-                puVar1 = puVar2;
-                uVar6 = uVar17;
-              } while (bVar20);
-            }
-          }
-          uVar6 = 0x20 - uVar18;
-          for (param_3 = uVar7 + 0x20; 3 < param_3; param_3 = param_3 - 4) {
-            uVar7 = *puVar2 << (uVar18 & 0xff) | uVar16;
-            uVar16 = *puVar2 >> (uVar6 & 0xff);
-            *puVar4 = uVar7;
-            puVar4 = puVar4 + 1;
-            puVar2 = puVar2 + 1;
-          }
-        }
-      }
-      in_r12 = (byte)uVar6;
-      bVar20 = (bool)((byte)(uVar18 >> 4) & 1);
-      puVar1 = puVar4;
-      if ((int)(uVar14 * -0x80000000) < 0) {
-        puVar1 = (uint *)((int)puVar4 + 1);
-        *(byte *)puVar4 = (byte)uVar16;
-        uVar16 = uVar16 >> 8;
-      }
-      puVar4 = puVar1;
-      if (bVar20) {
-        puVar4 = (uint *)((int)puVar1 + 1);
-        *(byte *)puVar1 = (byte)uVar16;
-        uVar16 = uVar16 >> 8;
-      }
-      param_4 = (byte)uVar16;
-      puVar1 = puVar4;
-      if (bVar20) {
-        puVar1 = (uint *)((int)puVar4 + 1);
-        *(byte *)puVar4 = param_4;
-      }
-    }
-  }
-  bVar19 = (bool)((byte)(param_3 >> 1) & 1);
-  param_3 = param_3 << 0x1f;
-  bVar20 = (int)param_3 < 0;
-  puVar4 = puVar2;
-  if (bVar20) {
-    puVar4 = (uint *)((int)puVar2 + 1);
-    param_3 = (uint)(byte)*puVar2;
-  }
-  if (bVar19) {
-    param_4 = (byte)*puVar4;
-    in_r12 = *(byte *)((int)puVar4 + 1);
-  }
-  puVar2 = puVar1;
-  if (bVar20) {
-    puVar2 = (uint *)((int)puVar1 + 1);
-    *(byte *)puVar1 = (byte)param_3;
-  }
-  if (bVar19) {
-    *(byte *)puVar2 = param_4;
-    *(byte *)((int)puVar2 + 1) = in_r12;
-  }
-  return param_1;
-}
-
-
-// ---------------------------------------------------------
 // Function: FUN_000371d4 @ 000371d4
-// ---------------------------------------------------------
 
 ulonglong FUN_000371d4(uint param_1,uint param_2,uint param_3,uint param_4,uint *param_5)
 
@@ -554,10 +157,7 @@ ulonglong FUN_000371d4(uint param_1,uint param_2,uint param_3,uint param_4,uint 
   return CONCAT44(uVar2,uVar9 + uVar8 * 0x10000);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00037430 @ 00037430
-// ---------------------------------------------------------
 
 void FUN_00037430(void)
 
@@ -566,10 +166,7 @@ void FUN_00037430(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00037454 @ 00037454
-// ---------------------------------------------------------
 
 void FUN_00037454(undefined4 *param_1,undefined1 param_2,undefined4 *param_3)
 
@@ -726,10 +323,7 @@ void FUN_00037454(undefined4 *param_1,undefined1 param_2,undefined4 *param_3)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000377ac @ 000377ac
-// ---------------------------------------------------------
 
 int FUN_000377ac(int param_1,uint param_2)
 
@@ -824,10 +418,7 @@ LAB_000379a0:
   return ((uVar8 >> 0x1d | uVar7 * 8) ^ uVar8) - (uVar7 ^ uVar7 >> 0x1d);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00037a50 @ 00037a50
-// ---------------------------------------------------------
 
 void FUN_00037a50(uint *param_1,uint *param_2,uint *param_3,uint *param_4,uint param_5)
 
@@ -1209,10 +800,7 @@ LAB_000380e0:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00038110 @ 00038110
-// ---------------------------------------------------------
 
 undefined4 FUN_00038110(undefined4 *param_1)
 
@@ -1390,10 +978,7 @@ LAB_00038444:
   return uVar9;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00038460 @ 00038460
-// ---------------------------------------------------------
 
 void FUN_00038460(undefined4 param_1,int *param_2)
 
@@ -1482,10 +1067,7 @@ void FUN_00038460(undefined4 param_1,int *param_2)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00038624 @ 00038624
-// ---------------------------------------------------------
 
 void FUN_00038624(undefined4 param_1,undefined4 *param_2)
 
@@ -1682,10 +1264,7 @@ LAB_00038764:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00038930 @ 00038930
-// ---------------------------------------------------------
 
 void FUN_00038930(uint param_1,uint param_2,undefined4 param_3,undefined4 param_4)
 
@@ -1765,10 +1344,7 @@ void FUN_00038930(uint param_1,uint param_2,undefined4 param_3,undefined4 param_
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00038a80 @ 00038a80
-// ---------------------------------------------------------
 
 int FUN_00038a80(undefined4 param_1,undefined4 param_2)
 
@@ -1797,10 +1373,7 @@ int FUN_00038a80(undefined4 param_1,undefined4 param_2)
   return -1;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00038b00 @ 00038b00
-// ---------------------------------------------------------
 
 bool FUN_00038b00(undefined4 *param_1,undefined4 param_2)
 
@@ -1848,10 +1421,7 @@ bool FUN_00038b00(undefined4 *param_1,undefined4 param_2)
   return iVar3 == 0;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00038c08 @ 00038c08
-// ---------------------------------------------------------
 
 void FUN_00038c08(undefined4 *param_1)
 
@@ -1986,10 +1556,7 @@ LAB_00038ee4:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00038ef4 @ 00038ef4
-// ---------------------------------------------------------
 
 undefined4 * FUN_00038ef4(int *param_1,uint *param_2)
 
@@ -2020,10 +1587,7 @@ undefined4 * FUN_00038ef4(int *param_1,uint *param_2)
   return puVar4;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00038f54 @ 00038f54
-// ---------------------------------------------------------
 
 void FUN_00038f54(undefined4 param_1,undefined4 *param_2)
 
@@ -2090,10 +1654,7 @@ void FUN_00038f54(undefined4 param_1,undefined4 *param_2)
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0003905c @ 0003905c
-// ---------------------------------------------------------
 
 void FUN_0003905c(int param_1)
 
@@ -2140,10 +1701,7 @@ void FUN_0003905c(int param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0003911c @ 0003911c
-// ---------------------------------------------------------
 
 void FUN_0003911c(undefined4 param_1,undefined4 param_2)
 
@@ -2272,10 +1830,7 @@ LAB_000393c4:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000394c0 @ 000394c0
-// ---------------------------------------------------------
 
 void FUN_000394c0(undefined8 *param_1)
 
@@ -2450,10 +2005,7 @@ void FUN_000394c0(undefined8 *param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000398a0 @ 000398a0
-// ---------------------------------------------------------
 
 void FUN_000398a0(int param_1,undefined4 param_2)
 
@@ -2464,10 +2016,7 @@ void FUN_000398a0(int param_1,undefined4 param_2)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000398c4 @ 000398c4
-// ---------------------------------------------------------
 
 void FUN_000398c4(int param_1)
 
@@ -2530,10 +2079,7 @@ void FUN_000398c4(int param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00039a00 @ 00039a00
-// ---------------------------------------------------------
 
 void FUN_00039a00(undefined8 *param_1)
 
@@ -2708,10 +2254,7 @@ void FUN_00039a00(undefined8 *param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00039de0 @ 00039de0
-// ---------------------------------------------------------
 
 undefined4 FUN_00039de0(int param_1)
 
@@ -2778,10 +2321,7 @@ undefined4 FUN_00039de0(int param_1)
   return uVar8;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00039f44 @ 00039f44
-// ---------------------------------------------------------
 
 int FUN_00039f44(uint param_1,uint param_2,uint param_3,int param_4,uint *param_5)
 
@@ -2884,10 +2424,7 @@ LAB_0003a184:
   return iVar5;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0003a238 @ 0003a238
-// ---------------------------------------------------------
 
 void FUN_0003a238(int param_1)
 
@@ -3485,10 +3022,7 @@ LAB_0003b084:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0003b15c @ 0003b15c
-// ---------------------------------------------------------
 
 void FUN_0003b15c(int param_1)
 
@@ -3949,10 +3483,7 @@ LAB_0003babc:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0003bda4 @ 0003bda4
-// ---------------------------------------------------------
 
 void FUN_0003bda4(int param_1)
 
@@ -4520,10 +4051,7 @@ LAB_0003cb90:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0003cc58 @ 0003cc58
-// ---------------------------------------------------------
 
 void FUN_0003cc58(int param_1)
 
@@ -5082,10 +4610,7 @@ LAB_0003d5b8:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0003da60 @ 0003da60
-// ---------------------------------------------------------
 
 void FUN_0003da60(int param_1)
 
@@ -5469,10 +4994,7 @@ LAB_0003e1ec:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0003e4c0 @ 0003e4c0
-// ---------------------------------------------------------
 
 void FUN_0003e4c0(int param_1)
 
@@ -5923,10 +5445,7 @@ LAB_0003e8a4:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0003edd4 @ 0003edd4
-// ---------------------------------------------------------
 
 void FUN_0003edd4(int param_1)
 
@@ -6609,10 +6128,7 @@ LAB_0003fdbc:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0003febc @ 0003febc
-// ---------------------------------------------------------
 
 void FUN_0003febc(int param_1)
 
@@ -7066,10 +6582,7 @@ LAB_00040020:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00040a08 @ 00040a08
-// ---------------------------------------------------------
 
 void FUN_00040a08(int param_1)
 
@@ -7532,10 +7045,7 @@ LAB_00040b6c:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00041564 @ 00041564
-// ---------------------------------------------------------
 
 void FUN_00041564(int param_1)
 
@@ -8002,10 +7512,7 @@ LAB_000416c8:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00042160 @ 00042160
-// ---------------------------------------------------------
 
 void FUN_00042160(int param_1)
 
@@ -8533,10 +8040,7 @@ LAB_00042e48:
   goto LAB_000423e8;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00042e6c @ 00042e6c
-// ---------------------------------------------------------
 
 void FUN_00042e6c(int param_1)
 
@@ -8963,10 +8467,7 @@ LAB_00043924:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00043970 @ 00043970
-// ---------------------------------------------------------
 
 void FUN_00043970(int param_1)
 
@@ -9453,10 +8954,7 @@ LAB_000445f4:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0004467c @ 0004467c
-// ---------------------------------------------------------
 
 void FUN_0004467c(int param_1)
 
@@ -10048,12 +9546,7 @@ LAB_0004545c:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000454f0 @ 000454f0
-// ---------------------------------------------------------
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void FUN_000454f0(int param_1)
 
@@ -10429,10 +9922,7 @@ LAB_0004562c:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00045ef0 @ 00045ef0
-// ---------------------------------------------------------
 
 void FUN_00045ef0(undefined4 param_1,int param_2)
 
@@ -10542,10 +10032,7 @@ void FUN_00045ef0(undefined4 param_1,int param_2)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000461b4 @ 000461b4
-// ---------------------------------------------------------
 
 void FUN_000461b4(void)
 
@@ -11035,12 +10522,7 @@ LAB_00046ed8:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00046f10 @ 00046f10
-// ---------------------------------------------------------
-
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 bool FUN_00046f10(undefined4 param_1,undefined4 *param_2)
 
@@ -11350,7 +10832,6 @@ bool FUN_00046f10(undefined4 param_1,undefined4 *param_2)
   if (-1 < iVar6) {
     iVar10 = FUN_00062fdc(iVar6,local_128,0x40);
     if (0 < iVar10) {
-                    /* WARNING: Ignoring partial resolution of indirect */
       uVar4 = 0x464c457f;
       VectorCopyLong(in_d16,1,1);
       uVar26 = VectorUnzip(in_d18,1);
@@ -11516,10 +10997,7 @@ LAB_00047a14:
   return 0 < (int)uVar24;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00047b4c @ 00047b4c
-// ---------------------------------------------------------
 
 void FUN_00047b4c(void)
 
@@ -11606,10 +11084,7 @@ void FUN_00047b4c(void)
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00047d04 @ 00047d04
-// ---------------------------------------------------------
 
 void FUN_00047d04(void)
 
@@ -11622,10 +11097,7 @@ void FUN_00047d04(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00047d2c @ 00047d2c
-// ---------------------------------------------------------
 
 void FUN_00047d2c(void)
 
@@ -11853,10 +11325,7 @@ LAB_00047edc:
   goto LAB_00047ef4;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00048264 @ 00048264
-// ---------------------------------------------------------
 
 void FUN_00048264(void)
 
@@ -11882,10 +11351,7 @@ void FUN_00048264(void)
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000482b4 @ 000482b4
-// ---------------------------------------------------------
 
 void FUN_000482b4(void)
 
@@ -11898,10 +11364,7 @@ void FUN_000482b4(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000482dc @ 000482dc
-// ---------------------------------------------------------
 
 void FUN_000482dc(void)
 
@@ -13114,10 +12577,7 @@ LAB_0004a6f0:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0004a794 @ 0004a794
-// ---------------------------------------------------------
 
 int FUN_0004a794(undefined4 param_1,undefined4 param_2)
 
@@ -13150,10 +12610,7 @@ int FUN_0004a794(undefined4 param_1,undefined4 param_2)
   return iVar3;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0004a83c @ 0004a83c
-// ---------------------------------------------------------
 
 void FUN_0004a83c(int *param_1,undefined4 param_2,undefined1 param_3)
 
@@ -13203,12 +12660,7 @@ void FUN_0004a83c(int *param_1,undefined4 param_2,undefined1 param_3)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0004a920 @ 0004a920
-// ---------------------------------------------------------
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void FUN_0004a920(void)
 
@@ -17538,10 +16990,7 @@ LAB_0005120c:
   goto LAB_0004bb50;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00051340 @ 00051340
-// ---------------------------------------------------------
 
 undefined4 FUN_00051340(int param_1,int *param_2,undefined4 param_3)
 
@@ -17903,10 +17352,7 @@ LAB_00051a8c:
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00051bac @ 00051bac
-// ---------------------------------------------------------
 
 undefined4 FUN_00051bac(void)
 
@@ -17931,10 +17377,7 @@ undefined4 FUN_00051bac(void)
   return local_1c;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00051c38 @ 00051c38
-// ---------------------------------------------------------
 
 int * FUN_00051c38(undefined4 param_1,undefined4 param_2)
 
@@ -18002,10 +17445,7 @@ LAB_00051d6c:
   return (int *)0x0;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00051d84 @ 00051d84
-// ---------------------------------------------------------
 
 void FUN_00051d84(int *param_1)
 
@@ -18035,10 +17475,7 @@ void FUN_00051d84(int *param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00051df0 @ 00051df0
-// ---------------------------------------------------------
 
 void FUN_00051df0(void)
 
@@ -18164,10 +17601,7 @@ LAB_000520c4:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00059b38 @ 00059b38
-// ---------------------------------------------------------
 
 bool FUN_00059b38(uint *param_1,int param_2,int *param_3)
 
@@ -18300,10 +17734,7 @@ LAB_00059d84:
   return false;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00059ddc @ 00059ddc
-// ---------------------------------------------------------
 
 uint FUN_00059ddc(uint param_1,uint param_2,uint param_3)
 
@@ -18359,10 +17790,7 @@ switchD_00059df4_caseD_2:
   return uVar1;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00059f18 @ 00059f18
-// ---------------------------------------------------------
 
 bool FUN_00059f18(uint param_1,byte *param_2)
 
@@ -18470,10 +17898,7 @@ switchD_0005a16c_caseD_45:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a27c @ 0005a27c
-// ---------------------------------------------------------
 
 void FUN_0005a27c(int param_1)
 
@@ -18495,10 +17920,7 @@ void FUN_0005a27c(int param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a2d0 @ 0005a2d0
-// ---------------------------------------------------------
 
 int FUN_0005a2d0(undefined4 param_1)
 
@@ -18522,10 +17944,7 @@ int FUN_0005a2d0(undefined4 param_1)
   return iVar3;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a320 @ 0005a320
-// ---------------------------------------------------------
 
 int FUN_0005a320(undefined4 *param_1)
 
@@ -18558,13 +17977,7 @@ int FUN_0005a320(undefined4 *param_1)
   return (int)param_1 + iVar1 + 0x18;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a3a0 @ 0005a3a0
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005a4ec) */
-/* WARNING: Removing unreachable block (ram,0x0005a7a0) */
 
 void FUN_0005a3a0(int param_1,char *param_2)
 
@@ -18759,19 +18172,14 @@ void FUN_0005a3a0(int param_1,char *param_2)
       DAT_0008695a = 1;
       return;
     }
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5a768);
     (*pcVar1)();
   }
-                    /* WARNING: Does not return */
   pcVar1 = (code *)software_udf(0,0x5a6c8);
   (*pcVar1)();
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a7c0 @ 0005a7c0
-// ---------------------------------------------------------
 
 void FUN_0005a7c0(code *param_1,int param_2,undefined4 *param_3)
 
@@ -18787,10 +18195,7 @@ void FUN_0005a7c0(code *param_1,int param_2,undefined4 *param_3)
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a82c @ 0005a82c
-// ---------------------------------------------------------
 
 void FUN_0005a82c(void)
 
@@ -18804,10 +18209,7 @@ void FUN_0005a82c(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a858 @ 0005a858
-// ---------------------------------------------------------
 
 int FUN_0005a858(void)
 
@@ -18818,10 +18220,7 @@ int FUN_0005a858(void)
   return iVar1 + -0x5c;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a88c @ 0005a88c
-// ---------------------------------------------------------
 
 undefined4 FUN_0005a88c(undefined4 param_1)
 
@@ -18836,10 +18235,7 @@ undefined4 FUN_0005a88c(undefined4 param_1)
   return param_1;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a8bc @ 0005a8bc
-// ---------------------------------------------------------
 
 uint FUN_0005a8bc(uint param_1)
 
@@ -18855,10 +18251,7 @@ uint FUN_0005a8bc(uint param_1)
   return param_1;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a914 @ 0005a914
-// ---------------------------------------------------------
 
 undefined8 FUN_0005a914(uint param_1,uint param_2)
 
@@ -18883,12 +18276,7 @@ undefined8 FUN_0005a914(uint param_1,uint param_2)
   return CONCAT44(uVar2,param_1);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005a9a8 @ 0005a9a8
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005aa04) */
 
 void FUN_0005a9a8(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -18909,10 +18297,7 @@ void FUN_0005a9a8(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005aa20 @ 0005aa20
-// ---------------------------------------------------------
 
 undefined1 * FUN_0005aa20(uint param_1,uint param_2,uint param_3)
 
@@ -18938,20 +18323,17 @@ undefined1 * FUN_0005aa20(uint param_1,uint param_2,uint param_3)
     puVar3 = (undefined1 *)FUN_0005b8cc(param_1,param_2,(int)uVar2);
     if (puVar3 != (undefined1 *)0x0) {
       if (((uint)puVar3 & 0xf) != 0) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5aa64);
         (*pcVar1)();
       }
       uVar11 = (uint)*(ushort *)(puVar3 + -2);
       if (puVar3[-4] != '\0') {
         if (uVar11 != 0) {
-                    /* WARNING: Does not return */
           pcVar1 = (code *)software_udf(0,0x5aa84);
           (*pcVar1)();
         }
         uVar11 = *(uint *)(puVar3 + -8);
         if ((int)uVar11 < 0x10000) {
-                    /* WARNING: Does not return */
           pcVar1 = (code *)software_udf(0,0x5aa94);
           (*pcVar1)();
         }
@@ -18959,52 +18341,43 @@ undefined1 * FUN_0005aa20(uint param_1,uint param_2,uint param_3)
       uVar10 = (byte)puVar3[-3] & 0x1f;
       uVar7 = *(uint *)(puVar3 + uVar11 * -0x10 + -0x10);
       if (*(uint **)(uVar7 + 8) != (uint *)(puVar3 + uVar11 * -0x10 + -0x10)) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5aab0);
         (*pcVar1)();
       }
       if ((*(uint *)(uVar7 + 0x14) & 0x1f) < uVar10) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5aac4);
         (*pcVar1)();
       }
       if ((*(uint *)(uVar7 + 0xc) & 1 << uVar10) != 0) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5aadc);
         (*pcVar1)();
       }
       if ((*(uint *)(uVar7 + 0x10) & 1 << uVar10) != 0) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5aaec);
         (*pcVar1)();
       }
       if (*(int *)(uVar7 & 0xfffff000) != DAT_000865d8 ||
           ((int *)(uVar7 & 0xfffff000))[1] != DAT_000865dc) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5ab1c);
         (*pcVar1)();
       }
       uVar8 = (uint)(*(int *)(uVar7 + 0x14) << 0x14) >> 0x1a;
       if (uVar8 < 0x30) {
         if ((int)uVar11 < (int)(*(ushort *)(&DAT_000260c0 + uVar8 * 2) * uVar10)) {
-                    /* WARNING: Does not return */
           pcVar1 = (code *)software_udf(0,0x5ab4c);
           (*pcVar1)();
         }
         if ((int)((uVar10 + 1) * (uint)*(ushort *)(&DAT_000260c0 + uVar8 * 2)) <= (int)uVar11) {
-                    /* WARNING: Does not return */
           pcVar1 = (code *)software_udf(0,0x5ab70);
           (*pcVar1)();
         }
       }
       else if (uVar8 != 0x3f) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5ab88);
         (*pcVar1)();
       }
       uVar7 = *(uint *)(uVar7 + 0x14);
       if ((0xfff < uVar7) && ((uVar7 >> 4 & 0xffffff00) - 1 < uVar11)) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5abac);
         (*pcVar1)();
       }
@@ -19137,403 +18510,7 @@ joined_r0x0005ad00:
   return (undefined1 *)0x0;
 }
 
-
-// ---------------------------------------------------------
-// Function: thunk_FUN_0005ae1c @ 0005ae14
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005aff8) */
-
-undefined4 * thunk_FUN_0005ae1c(undefined4 *param_1)
-
-{
-  code *pcVar1;
-  byte bVar2;
-  undefined4 *puVar3;
-  uint uVar4;
-  int iVar5;
-  char *pcVar6;
-  uint uVar7;
-  uint *puVar8;
-  uint uVar9;
-  uint uVar10;
-  uint uVar11;
-  bool bVar12;
-  undefined4 *puStack_20;
-  int iStack_1c;
-  
-  if (param_1 != (undefined4 *)0x0) {
-    puVar3 = (undefined4 *)FUN_0005b06c();
-    bVar2 = *(byte *)((int)param_1 + -3);
-    uVar4 = puVar3[5];
-    uVar11 = bVar2 & 0x1f;
-    if ((uVar4 < 0x1000) || ((uVar4 & 0x1f) != 0)) {
-      iVar5 = (uint)*(ushort *)(&DAT_000260c0 + ((uVar4 << 0x14) >> 0x1a) * 2) << 4;
-    }
-    else {
-      iVar5 = (uVar4 & 0xfffff000) - 0x10;
-    }
-    iVar5 = iVar5 * uVar11 + puVar3[2] + iVar5;
-    uVar4 = (uint)(bVar2 >> 5);
-    pcVar6 = (char *)(iVar5 + 0xc);
-    if (0x9f < bVar2) {
-      if (uVar4 != 5) {
-                    /* WARNING: Does not return */
-        pcVar1 = (code *)software_udf(0,0x5b03c);
-        (*pcVar1)();
-      }
-      uVar4 = *(uint *)(iVar5 + 8);
-      if (uVar4 < 5) {
-                    /* WARNING: Does not return */
-        pcVar1 = (code *)software_udf(0,0x5b04c);
-        (*pcVar1)();
-      }
-      if (*(char *)(iVar5 + 7) != '\0') {
-                    /* WARNING: Does not return */
-        pcVar1 = (code *)software_udf(0,0x5aeb4);
-        (*pcVar1)();
-      }
-    }
-    if ((uint)((int)pcVar6 - (int)param_1) < uVar4) {
-                    /* WARNING: Does not return */
-      pcVar1 = (code *)software_udf(0,0x5aec4);
-      (*pcVar1)();
-    }
-    if (pcVar6[-uVar4] != '\0') {
-                    /* WARNING: Does not return */
-      pcVar1 = (code *)software_udf(0,0x5aed4);
-      (*pcVar1)();
-    }
-    if (*pcVar6 != '\0') {
-                    /* WARNING: Does not return */
-      pcVar1 = (code *)software_udf(0,0x5aee4);
-      (*pcVar1)();
-    }
-    uVar7 = puVar3[5];
-    *(undefined2 *)((int)param_1 + -2) = 0;
-    *(undefined1 *)((int)param_1 + -3) = 0xff;
-    uVar4 = 1 << uVar11;
-    while( true ) {
-      uVar9 = puVar3[4];
-      uVar10 = puVar3[3] | uVar9;
-      if ((uVar10 & uVar4) != 0) {
-                    /* WARNING: Does not return */
-        pcVar1 = (code *)software_udf(0,0x5af68);
-        (*pcVar1)();
-      }
-      if (uVar9 != 0) {
-        uVar10 = uVar10 + uVar4;
-      }
-      if (uVar9 == 0 || uVar10 == (2 << (uVar7 & 0x1f)) - 1U) break;
-      if (DAT_0008695b == '\0') {
-        puVar3[4] = uVar9 + uVar4;
-        return puVar3;
-      }
-      DataMemoryBarrier(0xb);
-      while (puVar8 = puVar3 + 4, *puVar8 == uVar9) {
-        bVar12 = (bool)hasExclusiveAccess(puVar8);
-        if (bVar12) {
-          *puVar8 = uVar9 + uVar4;
-          DataMemoryBarrier(0xb);
-          return puVar3;
-        }
-      }
-      DataMemoryBarrier(0xb);
-    }
-    if (DAT_0008695b != '\0') {
-      FUN_0006243c(&DAT_00086824);
-    }
-    FUN_0005b1bc(&puStack_20,puVar3,uVar11);
-    param_1 = DAT_00086824;
-    if (DAT_00086824 == (undefined4 *)0xffffffff ||
-        (int)DAT_00086824 + 1 < 0 != SCARRY4((int)DAT_00086824,1)) {
-      DataMemoryBarrier(0xb);
-      do {
-        puVar3 = (undefined4 *)((int)DAT_00086824 + 0x7fffffff);
-        bVar12 = (bool)hasExclusiveAccess(0x86824);
-      } while (!bVar12);
-      bVar12 = DAT_00086824 != (undefined4 *)0x80000001;
-      DataMemoryBarrier(0xb);
-      DAT_00086824 = puVar3;
-      if (bVar12) {
-        software_interrupt(0);
-        param_1 = &DAT_00086824;
-      }
-    }
-    if (iStack_1c != 0) {
-      iVar5 = coproc_movefrom_User_R_Thread_and_Process_ID();
-      software_interrupt(0);
-      *(undefined4 *)(iVar5 + -0x5c) = *(undefined4 *)(iVar5 + -0x5c);
-      param_1 = puStack_20;
-    }
-  }
-  return param_1;
-}
-
-
-// ---------------------------------------------------------
-// Function: thunk_FUN_0005b8cc @ 0005ae18
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005bcc8) */
-/* WARNING: Removing unreachable block (ram,0x0005b93c) */
-/* WARNING: Removing unreachable block (ram,0x0005bb58) */
-/* WARNING: Removing unreachable block (ram,0x0005bbec) */
-/* WARNING: Removing unreachable block (ram,0x0005bb7c) */
-/* WARNING: Removing unreachable block (ram,0x0005b948) */
-
-longlong thunk_FUN_0005b8cc(undefined *param_1)
-
-{
-  code *pcVar1;
-  byte bVar2;
-  byte bVar3;
-  byte bVar4;
-  byte bVar5;
-  int iVar6;
-  int iVar7;
-  uint uVar8;
-  uint uVar9;
-  uint uVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  undefined *puVar14;
-  int iVar15;
-  bool bVar16;
-  
-  if ((undefined *)0x7fffeffe < param_1) {
-    uVar8 = coproc_movefrom_User_R_Thread_and_Process_ID();
-    *(undefined4 *)(uVar8 - 0x5c) = 0xc;
-    return (ulonglong)uVar8 << 0x20;
-  }
-  if (param_1 < &UNK_0001ffec) {
-    uVar8 = (uint)(param_1 + 3) >> 4;
-    if ((undefined *)0x9c < param_1) {
-      iVar6 = 0x7a;
-      if (uVar8 < *(ushort *)(&DAT_000260c0 + (LZCOUNT(uVar8 + 1) * -4 + 0x79) * 2)) {
-        iVar6 = 0x78;
-      }
-      uVar10 = iVar6 + LZCOUNT(uVar8 + 1) * -4;
-      bVar16 = *(ushort *)(&DAT_000260c0 + uVar10 * 2) <= uVar8;
-      uVar8 = uVar10;
-      if (bVar16) {
-        uVar8 = uVar10 | 1;
-      }
-    }
-    if (DAT_0008695b != '\0') {
-      FUN_0006243c(&DAT_00086824);
-    }
-    iVar6 = *(int *)(&DAT_00086608 + uVar8 * 4);
-    if ((((iVar6 == 0) && (3 < (int)uVar8)) && ((int)uVar8 < 0x20)) && (uVar8 != 6)) {
-      if (((uVar8 & 1) == 0) && (*(int *)(&DAT_000866c8 + uVar8 * 4) == 0)) {
-        iVar6 = (uVar8 | 1) * 4;
-        iVar15 = *(int *)(&DAT_00086608 + iVar6);
-        uVar10 = *(uint *)(&DAT_000866c8 + iVar6);
-        if (iVar15 == 0) {
-LAB_0005bc2c:
-          uVar10 = uVar10 + 3;
-        }
-        else {
-          bVar16 = *(int *)(iVar15 + 0xc) == 0;
-          if (bVar16) {
-            iVar15 = *(int *)(iVar15 + 0x10);
-          }
-          if (bVar16 && iVar15 == 0) goto LAB_0005bc2c;
-        }
-        if (uVar10 < 0xd) {
-          uVar8 = uVar8 | 1;
-        }
-        iVar6 = *(int *)(&DAT_00086608 + uVar8 * 4);
-        goto LAB_0005bc40;
-      }
-    }
-    else {
-LAB_0005bc40:
-      if (iVar6 == 0) {
-        iVar6 = 0;
-        uVar10 = 0;
-      }
-      else {
-        uVar10 = *(uint *)(iVar6 + 0xc);
-      }
-      uVar9 = uVar10 & -uVar10;
-      if (uVar9 != 0) {
-        *(uint *)(iVar6 + 0xc) = uVar10 - uVar9;
-        bVar3 = (byte)uVar9;
-        bVar4 = (byte)(uVar9 >> 8);
-        bVar5 = (byte)(uVar9 >> 0x10);
-        bVar2 = (byte)(uVar9 >> 0x18);
-        iVar15 = LZCOUNT((uint)(byte)((((((((bVar3 & 1) << 1 | bVar3 >> 1 & 1) << 1 | bVar3 >> 2 & 1
-                                          ) << 1 | bVar3 >> 3 & 1) << 1 | bVar3 >> 4 & 1) << 1 |
-                                       bVar3 >> 5 & 1) << 1 | bVar3 >> 6 & 1) << 1 | bVar3 >> 7) <<
-                         0x18 | (uint)(byte)((((((((bVar4 & 1) << 1 | bVar4 >> 1 & 1) << 1 |
-                                                 bVar4 >> 2 & 1) << 1 | bVar4 >> 3 & 1) << 1 |
-                                               bVar4 >> 4 & 1) << 1 | bVar4 >> 5 & 1) << 1 |
-                                             bVar4 >> 6 & 1) << 1 | bVar4 >> 7) << 0x10 |
-                         (uint)(byte)((((((((bVar5 & 1) << 1 | bVar5 >> 1 & 1) << 1 | bVar5 >> 2 & 1
-                                          ) << 1 | bVar5 >> 3 & 1) << 1 | bVar5 >> 4 & 1) << 1 |
-                                       bVar5 >> 5 & 1) << 1 | bVar5 >> 6 & 1) << 1 | bVar5 >> 7) <<
-                         8 | (uint)(byte)((((((((bVar2 & 1) << 1 | bVar2 >> 1 & 1) << 1 |
-                                              bVar2 >> 2 & 1) << 1 | bVar2 >> 3 & 1) << 1 |
-                                            bVar2 >> 4 & 1) << 1 | bVar2 >> 5 & 1) << 1 |
-                                          bVar2 >> 6 & 1) << 1 | bVar2 >> 7));
-        goto LAB_0005bc6c;
-      }
-    }
-    iVar15 = FUN_0005bdf8(uVar8,param_1);
-    if (iVar15 == -1 || iVar15 + 1 < 0 != SCARRY4(iVar15,1)) {
-      iVar7 = 0;
-      if (DAT_00086824 != 0xffffffff && (int)(DAT_00086824 + 1) < 0 == SCARRY4(DAT_00086824,1)) {
-        return 0x867e800000000;
-      }
-      DataMemoryBarrier(0xb);
-      do {
-        uVar8 = DAT_00086824 + 0x7fffffff;
-        bVar16 = (bool)hasExclusiveAccess(0x86824);
-      } while (!bVar16);
-      bVar16 = DAT_00086824 != 0x80000001;
-      DataMemoryBarrier(0xb);
-      uVar10 = DAT_00086824;
-      DAT_00086824 = uVar8;
-      if (bVar16) {
-        puVar14 = (undefined *)0x81;
-        software_interrupt(0);
-LAB_0005bbf8:
-        return ZEXT48(puVar14) << 0x20;
-      }
-      goto LAB_0005bdf4;
-    }
-    iVar6 = *(int *)(&DAT_00086608 + uVar8 * 4);
-  }
-  else {
-    puVar14 = param_1 + 0x14;
-    software_interrupt(0);
-    if (DAT_0008695b != '\0') {
-      FUN_0006243c(&DAT_00086824,puVar14,3,0x22);
-    }
-    if (DAT_000867c8 == -1) {
-      DAT_00086788 = 0;
-      DAT_00086790 = 0;
-      DAT_00086798 = 0;
-      DAT_000867a0 = 0;
-      DAT_000867c8 = '\x01';
-      iVar6 = FUN_0005b58c();
-    }
-    else {
-      DAT_000867c8 = DAT_000867c8 + '\x01';
-      iVar6 = FUN_0005b58c();
-    }
-    if (iVar6 == 0) {
-      if (DAT_00086824 == 0xffffffff || (int)(DAT_00086824 + 1) < 0 != SCARRY4(DAT_00086824,1)) {
-        DataMemoryBarrier(0xb);
-        do {
-          uVar8 = DAT_00086824 + 0x7fffffff;
-          bVar16 = (bool)hasExclusiveAccess(0x86824);
-        } while (!bVar16);
-        bVar16 = DAT_00086824 != 0x80000001;
-        DataMemoryBarrier(0xb);
-        DAT_00086824 = uVar8;
-        if (bVar16) {
-          software_interrupt(0);
-        }
-      }
-      software_interrupt(0);
-      goto LAB_0005bbf8;
-    }
-    iVar15 = 0;
-    *(undefined4 *)(iVar6 + 8) = 0;
-    *(undefined4 *)(iVar6 + 0x10) = 0;
-    iRam00000000 = iVar6;
-    *(undefined4 *)(iVar6 + 0xc) = 0;
-    *(uint *)(iVar6 + 0x14) = (uint)(param_1 + 0x1013) & 0xfffff000 | 0xfe0;
-    DAT_000865e4 = DAT_000865e4 + 1;
-  }
-LAB_0005bc6c:
-  uVar8 = DAT_000865e4 & 0xff;
-  if (DAT_00086824 == 0xffffffff || (int)(DAT_00086824 + 1) < 0 != SCARRY4(DAT_00086824,1)) {
-    DataMemoryBarrier(0xb);
-    do {
-      uVar10 = DAT_00086824 + 0x7fffffff;
-      bVar16 = (bool)hasExclusiveAccess(0x86824);
-    } while (!bVar16);
-    bVar16 = DAT_00086824 != 0x80000001;
-    DataMemoryBarrier(0xb);
-    DAT_00086824 = uVar10;
-    if (bVar16) {
-      software_interrupt(0);
-    }
-  }
-  uVar10 = *(uint *)(iVar6 + 0x14);
-  if ((uVar10 < 0x1000) || ((uVar10 & 0x1f) != 0)) {
-    iVar11 = (uint)*(ushort *)(&DAT_000260c0 + ((uVar10 << 0x14) >> 0x1a) * 2) << 4;
-  }
-  else {
-    iVar11 = (uVar10 & 0xfffff000) - 0x10;
-  }
-  iVar13 = iVar11 * iVar15 + *(int *)(iVar6 + 8);
-  uVar10 = (iVar11 - (int)param_1) - 4;
-  iVar12 = iVar13 + 0x10;
-  if (*(char *)(iVar13 + 0xd) != '\0') {
-    uVar8 = *(ushort *)(iVar13 + 0xe) + 1;
-  }
-  uVar9 = uVar10 >> 4;
-  uVar8 = uVar8 & 0xff;
-  if (*(char *)(iVar13 + 0xc) != '\0') {
-                    /* WARNING: Does not return */
-    pcVar1 = (code *)software_udf(0,0x5bd44);
-    (*pcVar1)();
-  }
-  if (uVar9 < uVar8) {
-    uVar10 = uVar9 | uVar10 >> 5;
-    uVar10 = uVar10 | uVar10 >> 2;
-    uVar8 = uVar8 & (uVar10 | uVar10 >> 4);
-    if (uVar9 < uVar8) {
-      uVar8 = uVar8 + ~uVar9;
-    }
-    if (uVar9 < uVar8) {
-                    /* WARNING: Does not return */
-      pcVar1 = (code *)software_udf(0,0x5bd74);
-      (*pcVar1)();
-    }
-  }
-  iVar7 = iVar12;
-  if (uVar8 != 0) {
-    *(undefined1 *)(iVar13 + 0xd) = 0xe0;
-    iVar7 = iVar12 + uVar8 * 0x10;
-    *(short *)(iVar13 + 0xe) = (short)uVar8;
-  }
-  iVar12 = iVar12 + iVar11;
-  if (uVar8 != 0) {
-    *(undefined1 *)(iVar7 + -4) = 0;
-  }
-  iVar6 = *(int *)(iVar6 + 8);
-  *(char *)(iVar7 + -3) = (char)iVar15;
-  *(short *)(iVar7 + -2) = (short)((iVar7 - iVar6) - 0x10U >> 4);
-  iVar6 = (iVar12 + -4) - (int)(param_1 + iVar7);
-  if (iVar6 == 0) {
-    iVar6 = 0;
-  }
-  else {
-    *(undefined1 *)((iVar12 + -4) - iVar6) = 0;
-    if (4 < iVar6) {
-      *(int *)(iVar12 + -8) = iVar6;
-      iVar6 = 5;
-      *(undefined1 *)(iVar12 + -9) = 0;
-    }
-  }
-  uVar10 = *(byte *)(iVar7 + -3) & 0x1f | iVar6 << 5;
-  *(char *)(iVar7 + -3) = (char)uVar10;
-LAB_0005bdf4:
-  return CONCAT44(uVar10,iVar7);
-}
-
-
-// ---------------------------------------------------------
 // Function: FUN_0005ae1c @ 0005ae1c
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005aff8) */
 
 undefined4 * FUN_0005ae1c(undefined4 *param_1)
 
@@ -19569,34 +18546,28 @@ undefined4 * FUN_0005ae1c(undefined4 *param_1)
     pcVar6 = (char *)(iVar5 + 0xc);
     if (0x9f < bVar2) {
       if (uVar4 != 5) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5b03c);
         (*pcVar1)();
       }
       uVar4 = *(uint *)(iVar5 + 8);
       if (uVar4 < 5) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5b04c);
         (*pcVar1)();
       }
       if (*(char *)(iVar5 + 7) != '\0') {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5aeb4);
         (*pcVar1)();
       }
     }
     if ((uint)((int)pcVar6 - (int)param_1) < uVar4) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5aec4);
       (*pcVar1)();
     }
     if (pcVar6[-uVar4] != '\0') {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5aed4);
       (*pcVar1)();
     }
     if (*pcVar6 != '\0') {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5aee4);
       (*pcVar1)();
     }
@@ -19608,7 +18579,6 @@ undefined4 * FUN_0005ae1c(undefined4 *param_1)
       uVar9 = puVar3[4];
       uVar10 = puVar3[3] | uVar9;
       if ((uVar10 & uVar4) != 0) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5af68);
         (*pcVar1)();
       }
@@ -19661,10 +18631,7 @@ undefined4 * FUN_0005ae1c(undefined4 *param_1)
   return param_1;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005b06c @ 0005b06c
-// ---------------------------------------------------------
 
 void FUN_0005b06c(uint param_1)
 
@@ -19677,20 +18644,17 @@ void FUN_0005b06c(uint param_1)
   uint uVar6;
   
   if ((param_1 & 0xf) != 0) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5b074);
     (*pcVar1)();
   }
   uVar6 = (uint)*(ushort *)(param_1 - 2);
   if (*(char *)(param_1 - 4) != '\0') {
     if (uVar6 != 0) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5b098);
       (*pcVar1)();
     }
     uVar6 = *(uint *)(param_1 - 8);
     if ((int)uVar6 < 0x10000) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5b0a8);
       (*pcVar1)();
     }
@@ -19699,46 +18663,38 @@ void FUN_0005b06c(uint param_1)
   puVar3 = (uint *)(param_1 + uVar6 * -0x10 + -0x10);
   uVar2 = *puVar3;
   if (*(uint **)(uVar2 + 8) != puVar3) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5b0c4);
     (*pcVar1)();
   }
   if ((*(uint *)(uVar2 + 0x14) & 0x1f) < uVar5) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5b0d8);
     (*pcVar1)();
   }
   if ((*(uint *)(uVar2 + 0xc) & 1 << uVar5) != 0) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5b0f0);
     (*pcVar1)();
   }
   if ((*(uint *)(uVar2 + 0x10) & 1 << uVar5) != 0) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5b100);
     (*pcVar1)();
   }
   if (*(int *)(uVar2 & 0xfffff000) != DAT_000865d8 ||
       ((int *)(uVar2 & 0xfffff000))[1] != DAT_000865dc) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5b12c);
     (*pcVar1)();
   }
   uVar4 = (uint)(*(int *)(uVar2 + 0x14) << 0x14) >> 0x1a;
   if (uVar4 < 0x30) {
     if ((int)uVar6 < (int)(*(ushort *)(&DAT_000260c0 + uVar4 * 2) * uVar5)) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5b15c);
       (*pcVar1)();
     }
     if ((int)((uVar5 + 1) * (uint)*(ushort *)(&DAT_000260c0 + uVar4 * 2)) <= (int)uVar6) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5b180);
       (*pcVar1)();
     }
   }
   else if (uVar4 != 0x3f) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5b190);
     (*pcVar1)();
   }
@@ -19752,10 +18708,7 @@ void FUN_0005b06c(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005b1bc @ 0005b1bc
-// ---------------------------------------------------------
 
 void FUN_0005b1bc(int *param_1,int *param_2,uint param_3)
 
@@ -19811,7 +18764,6 @@ void FUN_0005b1bc(int *param_1,int *param_2,uint param_3)
     piVar12 = (int *)param_2[1];
     if (piVar12 != (int *)0x0) {
       if (0x2f < uVar7) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5b274);
         (*pcVar1)();
       }
@@ -19833,7 +18785,6 @@ void FUN_0005b1bc(int *param_1,int *param_2,uint param_3)
       param_2[1] = 0;
       if ((piVar6 == param_2) && (iVar10 = *piVar3, iVar10 != 0)) {
         if (*(int *)(iVar10 + 0xc) != 0) {
-                    /* WARNING: Does not return */
           pcVar1 = (code *)software_udf(0,0x5b2e0);
           (*pcVar1)();
         }
@@ -19900,12 +18851,10 @@ LAB_0005b3ec:
     param_2[4] = 0;
     param_2[5] = 0;
     if (param_2[1] != 0) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5b4e8);
       (*pcVar1)();
     }
     if (*param_2 != 0) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5b4f8);
       (*pcVar1)();
     }
@@ -19925,19 +18874,16 @@ LAB_0005b3ec:
 LAB_0005b344:
   if ((param_2[3] | param_2[4]) == 0) {
     if (0x2f < uVar7) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5b354);
       (*pcVar1)();
     }
     puVar13 = (undefined4 *)(&DAT_00086608 + uVar7 * 4);
     if ((int *)*puVar13 != param_2) {
       if (param_2[1] != 0) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5b37c);
         (*pcVar1)();
       }
       if (*param_2 != 0) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5b38c);
         (*pcVar1)();
       }
@@ -19968,15 +18914,7 @@ LAB_0005b344:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005b58c @ 0005b58c
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005b6b8) */
-/* WARNING: Removing unreachable block (ram,0x0005b72c) */
-/* WARNING: Removing unreachable block (ram,0x0005b7e8) */
-/* WARNING: Removing unreachable block (ram,0x0005b7f4) */
 
 int * FUN_0005b58c(void)
 
@@ -20108,17 +19046,7 @@ code_r0x0005b608:
   goto LAB_0005b618;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005b8cc @ 0005b8cc
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005bcc8) */
-/* WARNING: Removing unreachable block (ram,0x0005b93c) */
-/* WARNING: Removing unreachable block (ram,0x0005bb58) */
-/* WARNING: Removing unreachable block (ram,0x0005bbec) */
-/* WARNING: Removing unreachable block (ram,0x0005bb7c) */
-/* WARNING: Removing unreachable block (ram,0x0005b948) */
 
 longlong FUN_0005b8cc(undefined *param_1)
 
@@ -20318,7 +19246,6 @@ LAB_0005bc6c:
   uVar9 = uVar10 >> 4;
   uVar8 = uVar8 & 0xff;
   if (*(char *)(iVar13 + 0xc) != '\0') {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5bd44);
     (*pcVar1)();
   }
@@ -20330,7 +19257,6 @@ LAB_0005bc6c:
       uVar8 = uVar8 + ~uVar9;
     }
     if (uVar9 < uVar8) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5bd74);
       (*pcVar1)();
     }
@@ -20366,13 +19292,7 @@ LAB_0005bdf4:
   return CONCAT44(uVar10,iVar7);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005bdf8 @ 0005bdf8
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005c5b8) */
-/* WARNING: Removing unreachable block (ram,0x0005c5c8) */
 
 int FUN_0005bdf8(uint param_1,int param_2)
 
@@ -20473,7 +19393,6 @@ int FUN_0005bdf8(uint param_1,int param_2)
       piVar8 = piVar12;
 joined_r0x0005c23c:
       if (iVar13 != 0) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5beec);
         (*pcVar1)();
       }
@@ -20489,7 +19408,6 @@ joined_r0x0005c23c:
             uVar11 = uVar11 & (2 << bVar10) - 1U;
             piVar8[3] = uVar11;
             if (uVar11 == 0) {
-                    /* WARNING: Does not return */
               pcVar1 = (code *)software_udf(0,0x5bf50);
               (*pcVar1)();
             }
@@ -20584,12 +19502,10 @@ LAB_0005c130:
         piVar8[4] = 0;
         piVar8[5] = 0;
         if (piVar8[1] != 0) {
-                    /* WARNING: Does not return */
           pcVar1 = (code *)software_udf(0,0x5c164);
           (*pcVar1)();
         }
         if (*piVar8 != 0) {
-                    /* WARNING: Does not return */
           pcVar1 = (code *)software_udf(0,0x5c178);
           (*pcVar1)();
         }
@@ -20631,7 +19547,6 @@ LAB_0005c130:
     uVar22 = uVar11 >> 4;
     uVar26 = uVar26 & 0xff;
     if (*(char *)(iVar16 + 0xc) != '\0') {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5c28c);
       (*pcVar1)();
     }
@@ -20643,7 +19558,6 @@ LAB_0005c130:
         uVar26 = uVar26 + ~uVar22;
       }
       if (uVar22 < uVar26) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5c2bc);
         (*pcVar1)();
       }
@@ -20756,12 +19670,10 @@ joined_r0x0005c568:
     piVar8[4] = 0;
     piVar8[5] = 0;
     if (piVar8[1] != 0) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5c60c);
       (*pcVar1)();
     }
     if (*piVar8 != 0) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5c61c);
       (*pcVar1)();
     }
@@ -20802,7 +19714,6 @@ LAB_0005c38c:
   piVar8[3] = piVar8[3] + -1;
   piVar8[5] = uVar14 - 1 & 0x1f | (param_1 & 0x3f) << 6 | piVar8[5] & 0xfffff000U | 0x20;
   if (piVar8[1] != 0) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c414);
     (*pcVar1)();
   }
@@ -20822,15 +19733,11 @@ LAB_0005c38c:
     *puVar23 = piVar8;
     return 0;
   }
-                    /* WARNING: Does not return */
   pcVar1 = (code *)software_udf(0,0x5c428);
   (*pcVar1)();
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005c750 @ 0005c750
-// ---------------------------------------------------------
 
 uint FUN_0005c750(uint param_1,char *param_2)
 
@@ -20860,20 +19767,17 @@ uint FUN_0005c750(uint param_1,char *param_2)
     return 0;
   }
   if ((param_1 & 0xf) != 0) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c790);
     (*pcVar1)();
   }
   uVar5 = (uint)*(ushort *)(param_1 - 2);
   if (*(char *)(param_1 - 4) != '\0') {
     if (uVar5 != 0) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5c7b0);
       (*pcVar1)();
     }
     uVar5 = *(uint *)(param_1 - 8);
     if ((int)uVar5 < 0x10000) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5c7c0);
       (*pcVar1)();
     }
@@ -20882,52 +19786,43 @@ uint FUN_0005c750(uint param_1,char *param_2)
   puVar11 = (uint *)(param_1 + uVar5 * -0x10 + -0x10);
   uVar12 = *puVar11;
   if (*(uint **)(uVar12 + 8) != puVar11) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c7dc);
     (*pcVar1)();
   }
   if ((*(uint *)(uVar12 + 0x14) & 0x1f) < uVar7) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c7f0);
     (*pcVar1)();
   }
   if ((*(uint *)(uVar12 + 0xc) & 1 << uVar7) != 0) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c808);
     (*pcVar1)();
   }
   if ((*(uint *)(uVar12 + 0x10) & 1 << uVar7) != 0) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c818);
     (*pcVar1)();
   }
   if (*(int *)(uVar12 & 0xfffff000) != DAT_000865d8 ||
       ((int *)(uVar12 & 0xfffff000))[1] != DAT_000865dc) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c844);
     (*pcVar1)();
   }
   uVar9 = (uint)(*(int *)(uVar12 + 0x14) << 0x14) >> 0x1a;
   if (uVar9 < 0x30) {
     if ((int)uVar5 < (int)(*(ushort *)(&DAT_000260c0 + uVar9 * 2) * uVar7)) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5c874);
       (*pcVar1)();
     }
     if ((int)((uVar7 + 1) * (uint)*(ushort *)(&DAT_000260c0 + uVar9 * 2)) <= (int)uVar5) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5c898);
       (*pcVar1)();
     }
   }
   else if (uVar9 != 0x3f) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c8a8);
     (*pcVar1)();
   }
   uVar7 = *(uint *)(uVar12 + 0x14);
   if ((0xfff < uVar7) && ((uVar7 >> 4 & 0xffffff00) - 1 < uVar5)) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c8cc);
     (*pcVar1)();
   }
@@ -20944,35 +19839,29 @@ uint FUN_0005c750(uint param_1,char *param_2)
   pcVar8 = pcVar6 + -4;
   if (0x9f < bVar2) {
     if (pcVar10 != (char *)0x5) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5ca20);
       (*pcVar1)();
     }
     pcVar10 = *(char **)(pcVar6 + -8);
     if (pcVar10 < (char *)0x5) {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5ca30);
       (*pcVar1)();
     }
     if (pcVar6[-9] != '\0') {
-                    /* WARNING: Does not return */
       pcVar1 = (code *)software_udf(0,0x5c950);
       (*pcVar1)();
     }
   }
   if (pcVar8 + -param_1 < pcVar10) {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c960);
     (*pcVar1)();
   }
   pcVar10 = pcVar8 + -(int)pcVar10;
   if (*pcVar10 != '\0') {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c974);
     (*pcVar1)();
   }
   if (*pcVar8 != '\0') {
-                    /* WARNING: Does not return */
     pcVar1 = (code *)software_udf(0,0x5c984);
     (*pcVar1)();
   }
@@ -20981,7 +19870,6 @@ uint FUN_0005c750(uint param_1,char *param_2)
     pcVar6 = (char *)((uint)((int)pcVar8 << 0x14) >> 0x1a);
     if (("" < param_2) && ((char *)0x2f < pcVar6)) {
       if (pcVar6 != (char *)0x3f) {
-                    /* WARNING: Does not return */
         pcVar1 = (code *)software_udf(0,0x5c9dc);
         (*pcVar1)();
       }
@@ -21070,12 +19958,7 @@ LAB_0005cb78:
   return 0;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005cbdc @ 0005cbdc
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005cc94) */
 
 uint FUN_0005cbdc(uint param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
@@ -21116,10 +19999,7 @@ LAB_0005cca8:
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005ccd4 @ 0005ccd4
-// ---------------------------------------------------------
 
 void FUN_0005ccd4(int param_1,int param_2,int param_3,uint param_4)
 
@@ -21198,15 +20078,7 @@ void FUN_0005ccd4(int param_1,int param_2,int param_3,uint param_4)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005ce5c @ 0005ce5c
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005cea8) */
-/* WARNING: Removing unreachable block (ram,0x0005cf70) */
-/* WARNING: Removing unreachable block (ram,0x0005cfc4) */
-/* WARNING: Removing unreachable block (ram,0x0005cfcc) */
 
 ulonglong FUN_0005ce5c(undefined4 *param_1,uint *param_2)
 
@@ -21248,10 +20120,7 @@ LAB_0005cfd0:
   return (ulonglong)CONCAT14(bVar1,uVar3);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005cfe4 @ 0005cfe4
-// ---------------------------------------------------------
 
 uint FUN_0005cfe4(uint param_1)
 
@@ -21267,10 +20136,7 @@ uint FUN_0005cfe4(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d00c @ 0005d00c
-// ---------------------------------------------------------
 
 uint FUN_0005d00c(uint param_1,uint param_2)
 
@@ -21301,10 +20167,7 @@ uint FUN_0005d00c(uint param_1,uint param_2)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d0b8 @ 0005d0b8
-// ---------------------------------------------------------
 
 uint FUN_0005d0b8(uint param_1)
 
@@ -21320,10 +20183,7 @@ uint FUN_0005d0b8(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d0ec @ 0005d0ec
-// ---------------------------------------------------------
 
 uint FUN_0005d0ec(uint param_1)
 
@@ -21339,10 +20199,7 @@ uint FUN_0005d0ec(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d124 @ 0005d124
-// ---------------------------------------------------------
 
 void FUN_0005d124(uint param_1)
 
@@ -21358,10 +20215,7 @@ void FUN_0005d124(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d154 @ 0005d154
-// ---------------------------------------------------------
 
 uint FUN_0005d154(uint param_1)
 
@@ -21379,10 +20233,7 @@ uint FUN_0005d154(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d1a0 @ 0005d1a0
-// ---------------------------------------------------------
 
 uint FUN_0005d1a0(uint param_1)
 
@@ -21391,10 +20242,7 @@ uint FUN_0005d1a0(uint param_1)
          param_1 >> 0x18;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d1a8 @ 0005d1a8
-// ---------------------------------------------------------
 
 uint FUN_0005d1a8(uint param_1)
 
@@ -21403,10 +20251,7 @@ uint FUN_0005d1a8(uint param_1)
          param_1 >> 8 & 0xff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d1b0 @ 0005d1b0
-// ---------------------------------------------------------
 
 undefined4 FUN_0005d1b0(char *param_1,int param_2)
 
@@ -21464,10 +20309,7 @@ LAB_0005d22c:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d278 @ 0005d278
-// ---------------------------------------------------------
 
 uint FUN_0005d278(uint param_1)
 
@@ -21476,10 +20318,7 @@ uint FUN_0005d278(uint param_1)
          param_1 >> 0x18;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d280 @ 0005d280
-// ---------------------------------------------------------
 
 uint FUN_0005d280(uint param_1)
 
@@ -21488,10 +20327,7 @@ uint FUN_0005d280(uint param_1)
          param_1 >> 8 & 0xff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d288 @ 0005d288
-// ---------------------------------------------------------
 
 uint FUN_0005d288(uint param_1)
 
@@ -21507,10 +20343,7 @@ uint FUN_0005d288(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d2b8 @ 0005d2b8
-// ---------------------------------------------------------
 
 uint FUN_0005d2b8(uint param_1)
 
@@ -21526,10 +20359,7 @@ uint FUN_0005d2b8(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d2e8 @ 0005d2e8
-// ---------------------------------------------------------
 
 uint FUN_0005d2e8(uint param_1)
 
@@ -21545,10 +20375,7 @@ uint FUN_0005d2e8(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d31c @ 0005d31c
-// ---------------------------------------------------------
 
 uint FUN_0005d31c(uint param_1)
 
@@ -21564,10 +20391,7 @@ uint FUN_0005d31c(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d34c @ 0005d34c
-// ---------------------------------------------------------
 
 undefined8 FUN_0005d34c(uint param_1,int param_2,int param_3,uint *param_4,uint param_5)
 
@@ -21612,10 +20436,7 @@ LAB_0005d38c:
   return CONCAT44(param_2,param_1);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d44c @ 0005d44c
-// ---------------------------------------------------------
 
 uint FUN_0005d44c(uint param_1)
 
@@ -21631,10 +20452,7 @@ uint FUN_0005d44c(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d480 @ 0005d480
-// ---------------------------------------------------------
 
 uint FUN_0005d480(void)
 
@@ -21648,10 +20466,7 @@ uint FUN_0005d480(void)
   return DAT_000867d4 >> 1;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d4c0 @ 0005d4c0
-// ---------------------------------------------------------
 
 void FUN_0005d4c0(uint param_1,undefined4 param_2)
 
@@ -21696,10 +20511,7 @@ void FUN_0005d4c0(uint param_1,undefined4 param_2)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d5a4 @ 0005d5a4
-// ---------------------------------------------------------
 
 void FUN_0005d5a4(uint param_1)
 
@@ -21715,19 +20527,7 @@ void FUN_0005d5a4(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005d5d4 @ 0005d5d4
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005d738) */
-/* WARNING: Removing unreachable block (ram,0x0005d96c) */
-/* WARNING: Removing unreachable block (ram,0x0005d760) */
-/* WARNING: Removing unreachable block (ram,0x0005d768) */
-/* WARNING: Removing unreachable block (ram,0x0005d774) */
-/* WARNING: Removing unreachable block (ram,0x0005d77c) */
-/* WARNING: Removing unreachable block (ram,0x0005d780) */
-/* WARNING: Removing unreachable block (ram,0x0005d7bc) */
 
 undefined8 FUN_0005d5d4(void)
 
@@ -21928,10 +20728,7 @@ LAB_0005da2c:
   goto LAB_0005da60;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005da6c @ 0005da6c
-// ---------------------------------------------------------
 
 uint FUN_0005da6c(uint param_1)
 
@@ -21947,10 +20744,7 @@ uint FUN_0005da6c(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005daa4 @ 0005daa4
-// ---------------------------------------------------------
 
 uint FUN_0005daa4(uint param_1)
 
@@ -21966,10 +20760,7 @@ uint FUN_0005daa4(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005dad8 @ 0005dad8
-// ---------------------------------------------------------
 
 undefined8 FUN_0005dad8(uint param_1,int param_2,undefined4 param_3,uint *param_4)
 
@@ -22024,10 +20815,7 @@ LAB_0005dc6c:
   return CONCAT44(param_2,param_1);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005dc74 @ 0005dc74
-// ---------------------------------------------------------
 
 void FUN_0005dc74(uint param_1)
 
@@ -22043,13 +20831,7 @@ void FUN_0005dc74(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005dc9c @ 0005dc9c
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005dd20) */
-/* WARNING: Removing unreachable block (ram,0x0005dd30) */
 
 void FUN_0005dc9c(void)
 
@@ -22071,10 +20853,7 @@ void FUN_0005dc9c(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005dd5c @ 0005dd5c
-// ---------------------------------------------------------
 
 void FUN_0005dd5c(uint param_1)
 
@@ -22090,14 +20869,7 @@ void FUN_0005dd5c(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005dd84 @ 0005dd84
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x0005ddd4) */
-/* WARNING: Removing unreachable block (ram,0x0005ddec) */
-/* WARNING: Removing unreachable block (ram,0x0005dee8) */
 
 undefined8 FUN_0005dd84(void)
 
@@ -22110,10 +20882,7 @@ undefined8 FUN_0005dd84(void)
   return CONCAT44(iVar1,0xffffffff);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005e074 @ 0005e074
-// ---------------------------------------------------------
 
 void FUN_0005e074(uint param_1)
 
@@ -22129,10 +20898,7 @@ void FUN_0005e074(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005e098 @ 0005e098
-// ---------------------------------------------------------
 
 undefined4 FUN_0005e098(undefined1 *param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
@@ -22252,10 +21018,7 @@ LAB_0005e238:
   return uVar3;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005e2f8 @ 0005e2f8
-// ---------------------------------------------------------
 
 uint FUN_0005e2f8(int param_1,undefined4 param_2,uint param_3)
 
@@ -22294,13 +21057,7 @@ uint FUN_0005e2f8(int param_1,undefined4 param_2,uint param_3)
   return param_3;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0005e390 @ 0005e390
-// ---------------------------------------------------------
-
-/* WARNING: Type propagation algorithm not settling */
-/* WARNING: Restarted to delay deadcode elimination for space: register */
 
 byte ******
 FUN_0005e390(uint *param_1,byte *******param_2,undefined4 *param_3,int param_4,int param_5)
@@ -23636,10 +22393,7 @@ LAB_00060164:
   return (byte ******)0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00060218 @ 00060218
-// ---------------------------------------------------------
 
 void FUN_00060218(uint *param_1,undefined4 param_2,int *param_3)
 
@@ -23722,10 +22476,7 @@ LAB_00060300:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00060354 @ 00060354
-// ---------------------------------------------------------
 
 void FUN_00060354(byte *param_1,undefined4 param_2,int param_3,int param_4,uint param_5)
 
@@ -23756,10 +22507,7 @@ void FUN_00060354(byte *param_1,undefined4 param_2,int param_3,int param_4,uint 
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000603e8 @ 000603e8
-// ---------------------------------------------------------
 
 longlong FUN_000603e8(int param_1)
 
@@ -23823,10 +22571,7 @@ LAB_00060438:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000604cc @ 000604cc
-// ---------------------------------------------------------
 
 undefined4 FUN_000604cc(uint *param_1)
 
@@ -23851,10 +22596,7 @@ undefined4 FUN_000604cc(uint *param_1)
   return uVar1;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00060528 @ 00060528
-// ---------------------------------------------------------
 
 void FUN_00060528(void)
 
@@ -23866,10 +22608,7 @@ void FUN_00060528(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00060558 @ 00060558
-// ---------------------------------------------------------
 
 void FUN_00060558(int param_1)
 
@@ -23893,10 +22632,7 @@ void FUN_00060558(int param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000605d0 @ 000605d0
-// ---------------------------------------------------------
 
 undefined4 FUN_000605d0(byte *param_1,uint param_2)
 
@@ -23943,10 +22679,7 @@ LAB_00060624:
   return uVar2;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000606e0 @ 000606e0
-// ---------------------------------------------------------
 
 void FUN_000606e0(int param_1,uint param_2,int param_3)
 
@@ -23966,8 +22699,6 @@ void FUN_000606e0(int param_1,uint param_2,int param_3)
   }
   iVar1 = *(int *)(param_3 + 0x14);
   if ((uint)(iVar3 - iVar1) < param_2) {
-                    /* WARNING: Could not recover jumptable at 0x00060720. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
     (**(code **)(param_3 + 0x24))(param_3,param_1,param_2);
     return;
   }
@@ -23991,10 +22722,7 @@ void FUN_000606e0(int param_1,uint param_2,int param_3)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000607b8 @ 000607b8
-// ---------------------------------------------------------
 
 undefined4 FUN_000607b8(int *param_1)
 
@@ -24023,10 +22751,7 @@ undefined4 FUN_000607b8(int *param_1)
   return SUB84(in_d0,0);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00060830 @ 00060830
-// ---------------------------------------------------------
 
 int FUN_00060830(byte *param_1)
 
@@ -24063,10 +22788,7 @@ LAB_00060870:
   return iVar4;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000608ac @ 000608ac
-// ---------------------------------------------------------
 
 int FUN_000608ac(byte *param_1)
 
@@ -24192,10 +22914,7 @@ LAB_00060aec:
   return iVar5;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00060b18 @ 00060b18
-// ---------------------------------------------------------
 
 void FUN_00060b18(uint *param_1)
 
@@ -24278,10 +22997,7 @@ void FUN_00060b18(uint *param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00060c84 @ 00060c84
-// ---------------------------------------------------------
 
 uint * FUN_00060c84(uint *param_1,uint param_2)
 
@@ -24357,10 +23073,7 @@ LAB_00060d3c:
   return (uint *)0x0;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00060ddc @ 00060ddc
-// ---------------------------------------------------------
 
 void FUN_00060ddc(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
@@ -24610,10 +23323,7 @@ LAB_00060e1c:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00061140 @ 00061140
-// ---------------------------------------------------------
 
 void FUN_00061140(byte *param_1,byte param_2,uint param_3)
 
@@ -24681,10 +23391,7 @@ void FUN_00061140(byte *param_1,byte param_2,uint param_3)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00061248 @ 00061248
-// ---------------------------------------------------------
 
 void FUN_00061248(uint *param_1,uint *param_2)
 
@@ -24797,10 +23504,7 @@ joined_r0x000612f8:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00061414 @ 00061414
-// ---------------------------------------------------------
 
 uint * FUN_00061414(uint *param_1,uint param_2)
 
@@ -24902,10 +23606,7 @@ uint * FUN_00061414(uint *param_1,uint param_2)
   return puVar2;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000615bc @ 000615bc
-// ---------------------------------------------------------
 
 int FUN_000615bc(byte *param_1,byte *param_2)
 
@@ -24931,10 +23632,7 @@ int FUN_000615bc(byte *param_1,byte *param_2)
   return uVar3 - uVar4;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000615fc @ 000615fc
-// ---------------------------------------------------------
 
 void FUN_000615fc(uint *param_1,uint *param_2)
 
@@ -25018,10 +23716,7 @@ void FUN_000615fc(uint *param_1,uint *param_2)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0006171c @ 0006171c
-// ---------------------------------------------------------
 
 undefined4 FUN_0006171c(char *param_1)
 
@@ -25057,10 +23752,7 @@ undefined4 FUN_0006171c(char *param_1)
   return uVar4;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000617fc @ 000617fc
-// ---------------------------------------------------------
 
 int FUN_000617fc(char *param_1)
 
@@ -25094,10 +23786,7 @@ LAB_000618ac:
   return (int)pcVar2 - (int)param_1;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000618b4 @ 000618b4
-// ---------------------------------------------------------
 
 int FUN_000618b4(byte *param_1,byte *param_2,int param_3)
 
@@ -25125,10 +23814,7 @@ LAB_00061910:
   return uVar1 - *param_2;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0006191c @ 0006191c
-// ---------------------------------------------------------
 
 void FUN_0006191c(uint *param_1,uint *param_2,uint param_3)
 
@@ -25367,10 +24053,7 @@ LAB_00061ab4:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00061b70 @ 00061b70
-// ---------------------------------------------------------
 
 void FUN_00061b70(char *param_1)
 
@@ -25408,10 +24091,7 @@ void FUN_00061b70(char *param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00061c50 @ 00061c50
-// ---------------------------------------------------------
 
 int FUN_00061c50(byte *param_1,byte *param_2)
 
@@ -25457,10 +24137,7 @@ int FUN_00061c50(byte *param_1,byte *param_2)
   return 0;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00061d14 @ 00061d14
-// ---------------------------------------------------------
 
 byte * FUN_00061d14(byte *param_1,uint *param_2)
 
@@ -25758,10 +24435,7 @@ LAB_000620f4:
   } while( true );
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062260 @ 00062260
-// ---------------------------------------------------------
 
 byte * FUN_00062260(byte *param_1,byte *param_2,undefined4 param_3,uint param_4)
 
@@ -25861,10 +24535,7 @@ joined_r0x0006241c:
   return param_1;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0006243c @ 0006243c
-// ---------------------------------------------------------
 
 void FUN_0006243c(uint *param_1)
 
@@ -25942,10 +24613,7 @@ LAB_0006247c:
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0006256c @ 0006256c
-// ---------------------------------------------------------
 
 undefined8 FUN_0006256c(int *param_1,int param_2)
 
@@ -25975,13 +24643,7 @@ undefined8 FUN_0006256c(int *param_1,int param_2)
   return CONCAT44(param_2,iVar2);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000625d4 @ 000625d4
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x00062670) */
-/* WARNING: Removing unreachable block (ram,0x00062624) */
 
 undefined8 FUN_000625d4(void)
 
@@ -26018,10 +24680,7 @@ undefined8 FUN_000625d4(void)
   return uVar2;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062684 @ 00062684
-// ---------------------------------------------------------
 
 int FUN_00062684(void)
 
@@ -26056,14 +24715,7 @@ int FUN_00062684(void)
   return iVar4;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062704 @ 00062704
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x00062784) */
-/* WARNING: Removing unreachable block (ram,0x0006277c) */
-/* WARNING: Removing unreachable block (ram,0x000627e0) */
 
 uint FUN_00062704(uint param_1,undefined4 param_2)
 
@@ -26100,10 +24752,7 @@ LAB_000627d0:
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000627f8 @ 000627f8
-// ---------------------------------------------------------
 
 undefined4 FUN_000627f8(undefined4 param_1,undefined4 param_2)
 
@@ -26150,16 +24799,11 @@ undefined4 FUN_000627f8(undefined4 param_1,undefined4 param_2)
   if (UNRECOVERED_JUMPTABLE == (code *)0x0) {
     return 0xffffffda;
   }
-                    /* WARNING: Could not recover jumptable at 0x000628c8. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
   uVar5 = (*UNRECOVERED_JUMPTABLE)(param_1,param_2);
   return uVar5;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0006295c @ 0006295c
-// ---------------------------------------------------------
 
 int FUN_0006295c(char *param_1)
 
@@ -26337,12 +24981,7 @@ LAB_00062b1c:
   goto LAB_00062b2c;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062c54 @ 00062c54
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x00062cc4) */
 
 undefined8 FUN_00062c54(uint param_1,undefined1 *param_2,uint param_3,uint *param_4)
 
@@ -26377,10 +25016,7 @@ undefined8 FUN_00062c54(uint param_1,undefined1 *param_2,uint param_3,uint *para
   return CONCAT44(puVar2,puVar1);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062d38 @ 00062d38
-// ---------------------------------------------------------
 
 undefined8 FUN_00062d38(void)
 
@@ -26391,10 +25027,7 @@ undefined8 FUN_00062d38(void)
   return local_18[0];
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062d74 @ 00062d74
-// ---------------------------------------------------------
 
 uint FUN_00062d74(uint param_1)
 
@@ -26410,10 +25043,7 @@ uint FUN_00062d74(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062d9c @ 00062d9c
-// ---------------------------------------------------------
 
 void FUN_00062d9c(uint param_1)
 
@@ -26434,10 +25064,7 @@ void FUN_00062d9c(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062de0 @ 00062de0
-// ---------------------------------------------------------
 
 void FUN_00062de0(uint param_1)
 
@@ -26455,10 +25082,7 @@ void FUN_00062de0(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062e14 @ 00062e14
-// ---------------------------------------------------------
 
 void FUN_00062e14(char *param_1)
 
@@ -26502,10 +25126,7 @@ void FUN_00062e14(char *param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062ea4 @ 00062ea4
-// ---------------------------------------------------------
 
 void FUN_00062ea4(void)
 
@@ -26514,10 +25135,7 @@ void FUN_00062ea4(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062eb4 @ 00062eb4
-// ---------------------------------------------------------
 
 void FUN_00062eb4(int param_1)
 
@@ -26552,10 +25170,7 @@ void FUN_00062eb4(int param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062f30 @ 00062f30
-// ---------------------------------------------------------
 
 void FUN_00062f30(void)
 
@@ -26564,10 +25179,7 @@ void FUN_00062f30(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062f40 @ 00062f40
-// ---------------------------------------------------------
 
 void FUN_00062f40(void)
 
@@ -26576,10 +25188,7 @@ void FUN_00062f40(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062f50 @ 00062f50
-// ---------------------------------------------------------
 
 undefined8 FUN_00062f50(uint param_1)
 
@@ -26604,12 +25213,7 @@ undefined8 FUN_00062f50(uint param_1)
   return CONCAT44(local_14,local_18);
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062fac @ 00062fac
-// ---------------------------------------------------------
-
-/* WARNING: Removing unreachable block (ram,0x00062fcc) */
 
 void FUN_00062fac(void)
 
@@ -26618,10 +25222,7 @@ void FUN_00062fac(void)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00062fdc @ 00062fdc
-// ---------------------------------------------------------
 
 uint FUN_00062fdc(uint param_1)
 
@@ -26637,10 +25238,7 @@ uint FUN_00062fdc(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00063010 @ 00063010
-// ---------------------------------------------------------
 
 uint FUN_00063010(uint param_1)
 
@@ -26656,10 +25254,7 @@ uint FUN_00063010(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00063040 @ 00063040
-// ---------------------------------------------------------
 
 void FUN_00063040(uint param_1)
 
@@ -26675,10 +25270,7 @@ void FUN_00063040(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00063064 @ 00063064
-// ---------------------------------------------------------
 
 void FUN_00063064(undefined4 param_1)
 
@@ -26694,10 +25286,7 @@ void FUN_00063064(undefined4 param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_0006308c @ 0006308c
-// ---------------------------------------------------------
 
 void FUN_0006308c(uint param_1)
 
@@ -26713,10 +25302,7 @@ void FUN_0006308c(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_000630b0 @ 000630b0
-// ---------------------------------------------------------
 
 void FUN_000630b0(uint param_1)
 
@@ -26730,10 +25316,7 @@ void FUN_000630b0(uint param_1)
   return;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00063100 @ 00063100
-// ---------------------------------------------------------
 
 uint FUN_00063100(uint param_1)
 
@@ -26749,15 +25332,11 @@ uint FUN_00063100(uint param_1)
   return 0xffffffff;
 }
 
-
-// ---------------------------------------------------------
 // Function: FUN_00063134 @ 00063134
-// ---------------------------------------------------------
 
 undefined4 FUN_00063134(undefined4 param_1)
 
 {
   return param_1;
 }
-
 

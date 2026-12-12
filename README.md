@@ -71,7 +71,7 @@ flowchart LR
 ## 🔍 IOC Feeds & Detection
 
 - [`yara/`](yara) — YARA rules for captured malware families (`Mirai ChaCha20`, `Mirai-MRX3`, `Beekeeper ADB`, `Hagaseca`, `UFO Miner`, `kla.sh`)
-- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`85` IPs; see `ioc_classified.csv` for role separation)
+- [`ioc_feeds/ioc_ips.txt`](ioc_feeds/ioc_ips.txt) — Cumulative IPv4 blocklist (`87` IPs; see `ioc_classified.csv` for role separation)
 - [`ioc_feeds/ioc_classified.csv`](ioc_feeds/ioc_classified.csv) — Role-tagged IOCs (`c2`, `staging`, `scan_source`, `mining_pool`) with first-seen UTC timestamps
 - [`ioc_feeds/2026-12-08_postgresql_xmrig.txt`](ioc_feeds/2026-12-08_postgresql_xmrig.txt) — Timestamped snapshot for the `2026-12-08` PostgreSQL miner (diff-friendly)
 - [`ioc_feeds/2026-12-08_std000_pkgd.txt`](ioc_feeds/2026-12-08_std000_pkgd.txt) — Timestamped snapshot for the `2026-12-08` STD000 `pkgd` build (diff-friendly)

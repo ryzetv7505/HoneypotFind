@@ -13,7 +13,10 @@ Catturato il 2026-12-11 dall'origine `118.25.20[.]114`. I binari non sono nel re
 Parla il protocollo Redis (RESP) e invia lo stesso `EVAL`; scrive in `/var/spool/cron/crontabs` e usa `hxxp://45.146.91[.]110/s03/sh`. È il propagatore. Estratto decompilato con Ghidra.
 
 ## `miad64` (ELF x86-64, UPX NRV2E)
-Decompresso con un decompressore scritto per l'occasione (i blocchi, senza inversione del filtro sulle chiamate: adatto alle stringhe, non eseguibile). Le stringhe (`donate-level`, `stratum+tcp://`) indicano XMRig; pool e wallet non sono in chiaro.
+Decompresso con un decompressore scritto per l'occasione (i blocchi, senza inversione del filtro sulle chiamate: adatto alle stringhe, non eseguibile). Le stringhe (`donate-level`, `stratum+tcp://`) indicano XMRig; vedi la sezione sulla configurazione.
+
+## Configurazione di `miad64`
+XMRig compilato con configurazione predefinita `{"pools":[]}`, file `config.json` o `.config/svchost.json` (si presenta come "Windows Service Host") e l'indirizzo `45.146.91[.]110` incorporato accanto alle opzioni `daemon`. Pool e wallet non compaiono in chiaro né con XOR a un byte.
 
 ## Campioni
 | File | Byte | SHA-256 |

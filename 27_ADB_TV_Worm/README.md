@@ -7,5 +7,7 @@
 | **1** | [INFO.md](INFO.md) | 🟢 Facile | Catena di attacco, campioni con hash, analisi e limiti |
 | **2** | [script/run_coinhive_difangato.html](script/run_coinhive_difangato.html) | 🟢 Facile | La pagina del miner caricata dall'app |
 | **3** | [decompiled/apk/](decompiled/apk/MainActivity.java) | 🟡 Medio | Java ricostruito con jadx e `AndroidManifest.xml` |
+| **4** | [script/rtsh.sh](script/rtsh.sh) | 🟡 Medio | Script di persistenza estratto da `bdat` |
+| **5** | [script/emula_arm.py](script/emula_arm.py) | 🔴 Avanzato | Emulatore usato per decifrare `bdat` |
 
 I binari **non sono pubblicati**: gli hash in [INFO.md](INFO.md) permettono la correlazione.
