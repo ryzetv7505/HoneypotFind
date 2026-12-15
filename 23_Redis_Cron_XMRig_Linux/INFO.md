@@ -70,3 +70,32 @@ Regole YARA in `../yara/redis_cron_rust_worm.yar`; IOC in `ioc_feeds/`.
 
 ## Aggiornamento 2026-12-10
 Altra config `kworker` da `79.112.109[.]134` (SHA-256 `3e93db894279b171742edcf5b3f0580be77209ca925b365eb908ecabbf543661`): stesso pool e `rig-id` `n87`, wallet in chiaro `43Hwpn4QfEa82caFUWcTNSGD5XNNR58m4XJ5M2BE4oVvFJFEXwWsfv8Ky76EcRxLEGc99CA254Hjy8kVvPBnHhb7JHbzqdD`.
+
+## Aggiornamento 2026-12-15: nuova build `redis_linux` (8,6 MB) e variante «solo miner»
+
+### Cron `x` con download `/dev/tcp` (2026-12-13 19:18 UTC, `43.167.209[.]26`)
+Il comando Redis `SET x` scrive nel cron una riga che, se il processo `prdcgspZYf` non esiste, apre `/dev/tcp/43.167.209[.]26/9091`, invia `GET /linux` e salva la risposta in `/tmp/prdcgspZYf`; poi la rende eseguibile e la avvia con un argomento lungo (base64 di dati binari non decifrati). Il binario scaricato è `redis_linux`; il sensore lo ha ricevuto due volte (19:18:21 e 19:18:37).
+
+| File | SHA-256 | Dimensione |
+|---|---|---|
+| `8f88c7bbcd2a3041_redis_x.sh` | `8f88c7bbcd2a30414b4ce0ca84e1c1eb0fcf0ff514087662034df825572bc795` | 999 B |
+| `a505de0af54408dc_redis_linux` | `a505de0af54408dcde2f869608398a409908543a43fad15397a342b2200f8a52` | 3716336 B |
+
+### `redis_linux` `a505de0a…`
+- ELF x86-64 statico, impacchettato con **UPX con metodo NRV2E** e la firma `UPX!` sostituita da `0000` (per questo `upx -d` e i rilevatori standard non lo vedono). Spacchettato con `upx_nrv2e.py` (lo script è in questa cartella): **8587460 byte**, SHA-256 `e68e698d0dbe2482a8cd7664694cf80fd79c49f84f2d347640c65df82e17e0a3`. Il vecchio `976e3772…` pesava 1,4 MB: questa build è molto più grande.
+- Scritto in Rust. Dalle stringhe: client SSH (legge `~/.ssh/config`, `known_hosts`, `.bash_history`, usa `scp`), OpenSSL incorporato, SQLite, firma Ed25519, query netlink `sock_diag`, controllo `TracerPid`/`ptrace` e disattivazione dei core dump, comando `nohup bash -c "/tmp/chmod 777 …"`, uso di `/tmp/lua` e il messaggio `start/finish fast: redis:env(`.
+- Stesso schema di infezione e stesso nome file della build già descritta sopra: la famiglia è la stessa. **Non decompilato**: l'analisi si basa sulle stringhe, e l'argomento passato dal cron non è decifrato.
+
+### `x.sh` solo miner (2026-12-15 12:29 UTC, `93.152.220[.]44:8123`)
+Script `sh` di 781 byte, scaricato da Redis con `hxxp://93.152.220[.]44:8123/x.sh`:
+1. scarica `xmrig` da `hxxp://93.152.220[.]44:8123/xmrig` in `/tmp` (se manca);
+2. lo avvia con `nohup` verso il pool `103.7.55[.]233:443` (TLS), `--randomx-mode=light`, un solo thread, `--donate-level=0`, nome del worker `xc_<hostname>`;
+3. invia richieste `GET` di telemetria allo stesso server con il nome host e lo stato (`r1-<host>`, `r2-<host>-<byte del binario>`, `r3-<host>-<processi>-<inizio del log>`).
+
+Portafoglio Monero: `44mM7DHmom1GZNPgg2dXyzB73G48CndigKP8wN4RwGGE2fWorCuHdjUYbvQptAMPqgXsvsQ5fcf1fgcNEAaXJpzJUB2eez8`.
+
+| File | SHA-256 | Dimensione |
+|---|---|---|
+| `40ced4e48305b798_redis_x.sh` | `40ced4e48305b798a55a5eb440f2308713f665828032dfd33ac7b7e1cbd4164f` | 781 B |
+
+Nello stesso momento il sensore ha ricevuto `redis_payload.bin`: 3 byte, testo `ok`, una sonda senza payload (non archiviata).

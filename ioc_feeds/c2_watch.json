@@ -548,5 +548,38 @@
     "family": "spider",
     "delivery": "ADB shell -> /spider.<arch>",
     "status": "not_probed"
+  },
+  {
+    "ip": "31.76.240.150",
+    "port": 747,
+    "first_seen": "2026-12-14T13:38:13Z",
+    "source_ip": "31.76.240.150",
+    "context": "angel_agent_c2",
+    "binary_sha256": "8cdb5acacbe61c11c9c5f21f7d4aa49cc29bc82d01bfdf21e98394fb5e2b0247",
+    "family": "angel",
+    "delivery": "Telnet -> HTTP :443 /dl/<id>/agent-full-armv7 + agent.conf (c2_url=:747)",
+    "status": "not_probed"
+  },
+  {
+    "ip": "94.183.208.26",
+    "port": 9000,
+    "first_seen": "2026-12-13T17:00:14Z",
+    "source_ip": "94.183.208.26",
+    "context": "docker_agent_sh_c2",
+    "binary_sha256": "84386bd86eff2f456a6fb82fe8194d27ab82c8327d4314ed634d23d97137f4b1",
+    "family": "dbus-kworker agent",
+    "delivery": "Docker API container -> agent.sh :9000 -> /a/<arch> :443",
+    "status": "not_probed"
+  },
+  {
+    "ip": "31.56.52.66",
+    "port": 80,
+    "first_seen": "2026-12-14T19:21:16Z",
+    "source_ip": "31.56.52.66",
+    "context": "hiroshima_payload_server",
+    "binary_sha256": "7e20938d263354d4d638d3be795edecd292abd9e38637e7d3a468bc0c20ac4ab",
+    "family": "hiroshima mirai",
+    "delivery": "Telnet -> HTTP /596a96cc.../db0fa4b8....<arch>",
+    "status": "not_probed"
   }
 ]

@@ -27,3 +27,5 @@ heybich.duckdns.org
 pub-9156483da38d45109355f96a7ae12cc1.r2.dev
 td-pool-01.f1push-eino.workers.dev
 888317.xyz
+sock-server.132546.xyz
+a.hbweb.icu

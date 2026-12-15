@@ -52,3 +52,15 @@ Altre 4 catture della stessa pagina `paste.sh` (contenuto cifrato, non decifrato
 - `390695693a586e3dabf62fe5d9aa3846ff09343ee6fd4180d09b534aa526b389`
 - `51a7670906764b982f0ecfae94c23143207b001b40f12199f3f3394a75beec53`
 - `ab955589ebc78c261f45099b5f9320d883f3781e6f814508a0967eb99fd77491`
+
+## Aggiornamento 2026-12-15: tre nuove copie della pagina `tinu[.]be/psg2`
+
+Altri tre download dello stesso link, tutti da utenti PostgreSQL con il messaggio di riscatto già descritto sopra:
+
+| File | SHA-256 | Dimensione | Data (UTC) | Sorgente |
+|---|---|---|---|---|
+| `f0c58247d7ab1b3a_postgresql_psg2` | `f0c58247d7ab1b3a61723151fdd8cf4a85a635c16df92428500977a03fdcc2c5` | 34068 B | 2026-12-14 18:48 | `64.89.163[.]134` |
+| `8b17cb261e5822a9_postgresql_psg2` | `8b17cb261e5822a946e4e90c5db0623e5af8eccd91daa834452a18816e267366` | 34073 B | 2026-12-15 01:15 | `45.156.87[.]119` |
+| `aea2958f93c78e0d_postgresql_psg2` | `aea2958f93c78e0de9b51b78e0c70580294ad898fe5243ff6971e80ca454f931` | 34068 B | 2026-12-15 14:04 | `64.89.163[.]137` |
+
+Le tre pagine differiscono dalle precedenti solo per la serializzazione dell'HTML (virgolette dell'attributo `name` del campo `content`, in un caso scritto con l'entità `&#x63;`). Il testo cifrato nel campo nascosto `content` e il resto della pagina sono gli stessi, quindi cambia l'hash ma non il contenuto. La pagina non è decifrabile senza il frammento di chiave dell'URL, assente nei messaggi.

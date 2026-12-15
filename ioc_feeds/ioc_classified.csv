@@ -125,3 +125,16 @@ td-pool-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-11T11:03
 139.99.9.133,ipv4,mining_pool,27_ADB_TV_Worm,2026-12-12T04:26Z,XMRig rig pool 5555/tcp (from decrypted bdat)
 78.46.89.102,ipv4,mining_pool,27_ADB_TV_Worm,2026-12-12T04:26Z,XMRig rig pool 7777/tcp (from decrypted bdat)
 44XT4KvmobTQfeWa6PCQF5RDosr2MLWm43AsaE3o5iNRXXTfDbYk2VPHTVedTQHZyfXNzMn8YYF2466d3FSDT7gJS8gdHAr,monero_address,mining_wallet,27_ADB_TV_Worm,2026-12-12T04:26Z,XMRig rig configured wallet
+31.76.240.150,ipv4,c2|staging,30_Angel_C2_Agent,2026-12-15T00:00Z,C2 :747 /api/beacon; staging :443 /dl/<id>/ (agent + agent.conf)
+31.56.52.66,ipv4,staging,31_Hiroshima_Mirai_UPX,2026-12-15T00:00Z,payload :80 /596a96cc.../db0fa4b8....<arch>; also in exploit strings (jaws, selfrep)
+180.93.63.2,ipv4,staging|scan_source,32_Mirai_ARM7_Unstripped,2026-12-15T00:00Z,HTTP :80 /arm7, Telnet login admin/root
+43.167.209.26,ipv4,staging|scan_source,23_Redis_Cron_XMRig_Linux,2026-12-15T00:00Z,/dev/tcp :9091 GET /linux (redis_linux build 8.6 MB)
+93.152.220.44,ipv4,staging|c2,23_Redis_Cron_XMRig_Linux,2026-12-15T00:00Z,x.sh, xmrig and r1/r2/r3 telemetry on :8123
+103.7.55.233,ipv4,mining_pool,23_Redis_Cron_XMRig_Linux,2026-12-15T00:00Z,Monero pool 443/tcp TLS used by x.sh
+94.183.208.26,ipv4,c2|staging,25_Docker_R2_Agent,2026-12-15T00:00Z,agent.sh :9000, agent binary :443 /a/<arch>, --server :9000
+104.244.79.113,ipv4,scan_source,11_SSH_Nezha_Agent_C2,2026-12-15T00:00Z,SSH root, fetched sock-server.132546.xyz/nezha/v2.1.0
+119.45.248.246,ipv4,scan_source,33_Redis_RedisRaider,2026-12-15T00:00Z,Redis cron injection (apache -> /tmp/mysql)
+45.156.87.119,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-15T00:00Z,PostgreSQL, fetched tinu.be/psg2
+64.89.163.137,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-15T00:00Z,PostgreSQL, fetched tinu.be/psg2
+a.hbweb.icu,domain,staging,33_Redis_RedisRaider,2026-12-15T00:00Z,port 8080 /uploads/2024-7/99636-5b0c-4999-b.png (ELF served as PNG)
+44mM7DHmom1GZNPgg2dXyzB73G48CndigKP8wN4RwGGE2fWorCuHdjUYbvQptAMPqgXsvsQ5fcf1fgcNEAaXJpzJUB2eez8,monero_address,mining_wallet,23_Redis_Cron_XMRig_Linux,2026-12-15T12:29Z,x.sh worker xc_<host>

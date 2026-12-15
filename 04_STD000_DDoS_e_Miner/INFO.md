@@ -46,3 +46,16 @@ Stesso server payload, nuovo nome e **nuovo C2**. Dettagli in [ANALISI_V5_PKGD.m
 - `pkgd_armv4l_v5_1d8d80ac.elf` (`234,988 B`, `chmod 400`) — SHA-256: `1d8d80accf29bcdeebfa93cb0aece6a4f6196c22dcbad473c292d9b3d9245d5e`
 - **C2 v5**: `ordercatgo.duckdns[.]org:443`
 - **C2 v1–v4** (decifrato il `2026-12-08`): `swissnet711911[.]top`
+
+## Aggiornamento 2026-12-15: build `pkgd` ricompilata (v6)
+
+Il server payload `77.239.124[.]124:8085` ha servito di nuovo `pkgd.armv7l` e `pkgd.armv4l` via Telnet (login `root`) il 2026-12-13 16:11 e 16:12 UTC, e ancora il 2026-12-14 17:03 e 17:04 UTC. Gli hash sono diversi dalla v5 (`425eadfe…`, `1d8d80ac…`) e i file sono più piccoli.
+
+| File | SHA-256 | Dimensione (v5) |
+|---|---|---|
+| `8f92320aba2f5db0_telnet_pkgd.armv7l` | `8f92320aba2f5db0c0950aa227504a1718b0d6d61337d6df43ddd99512713c3c` | 304632 B (321024 B) |
+| `67f2bf232631af27_telnet_pkgd.armv4l` | `67f2bf232631af2752c54c3c5e5de3b0e0cf013689d5381878978dce46f6110b` | 214508 B (234988 B) |
+
+- Il blob C2 si decifra con `decifra_pkgd c2` (stessa chiave della v5) e dà ancora `ordercatgo[.]duckdns[.]org`: offset `0x45498` nella armv7l, `0x30504` nella armv4l.
+- Le regole YARA `STD000_family_string_cipher` e `STD000_pkgd_v5` riconoscono entrambi i file.
+- **Limite:** il codice della nuova build non è stato riesaminato; si sa solo che è una ricompilazione con stesso cifrario, stessa chiave e stesso C2. Le differenze di dimensione non sono spiegate.

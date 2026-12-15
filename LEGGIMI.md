@@ -38,6 +38,10 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `27_ADB_TV_Worm/` | App `tv.apk` con **CoinHive** e **worm ADB** `log` con dati cifrati | `66.183.103[.]46` |
 | `28_Redis_Lua_Miner/` | **Redis `EVAL`** (CVE-2022-0543): propagatore `e1` e miner `miad64` | `45.146.91[.]110` |
 | `29_SSH_ProxyBase/` | **Proxyjacking** via SSH con il client `proxybase-cli` | `104.28.205[.]117` |
+| `30_Angel_C2_Agent/` | Agente C2 **`angel`** in Rust (3 build `small`/`medium`/`full` + `agent.conf`) | `31.76.240[.]150:747` |
+| `31_Hiroshima_Mirai_UPX/` | Mirai/Satori **`.hiroshima`**, UPX LZMA, exploit Huawei/GPON/jaws | `31.56.52[.]66` |
+| `32_Mirai_ARM7_Unstripped/` | **Mirai ARM7** con simboli (`stdhex`, `mixamp`, Minecraft) | `180.93.63[.]2` |
+| `33_Redis_RedisRaider/` | **Redis** cron `apache` → `/tmp/mysql` (compatibile con RedisRaider) | `a[.]hbweb[.]icu:8080` |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

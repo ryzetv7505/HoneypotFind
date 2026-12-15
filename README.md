@@ -64,6 +64,10 @@ flowchart LR
 | [`27_ADB_TV_Worm/`](27_ADB_TV_Worm) | **`tv.apk` (CoinHive) + ADB worm** | ADB `adb push` | Docs, code, YARA, IOCs |
 | [`28_Redis_Lua_Miner/`](28_Redis_Lua_Miner) | **Lua sandbox escape → spreader + miner** | Redis `:6379` | Docs, code, YARA, IOCs |
 | [`29_SSH_ProxyBase/`](29_SSH_ProxyBase) | **ProxyBase proxyjacking** | SSH | Docs, code, YARA, IOCs |
+| [`30_Angel_C2_Agent/`](30_Angel_C2_Agent) | **`angel` C2 agent** (Rust ARMv7, 3 builds + `agent.conf`) | Telnet → HTTP | Docs, YARA, IOCs |
+| [`31_Hiroshima_Mirai_UPX/`](31_Hiroshima_Mirai_UPX) | **Mirai/Satori `.hiroshima`** (UPX LZMA, HG532/GPON/jaws exploits) | Telnet → HTTP | Docs, UPX unpack script, YARA, IOCs |
+| [`32_Mirai_ARM7_Unstripped/`](32_Mirai_ARM7_Unstripped) | **Mirai ARM7 with symbols** (`stdhex`, `mixamp`, Minecraft) | Telnet → HTTP | Docs, YARA, IOCs |
+| [`33_Redis_RedisRaider/`](33_Redis_RedisRaider) | **Redis cron `apache` → `/tmp/mysql`** (RedisRaider-like) | Redis `:6379` | Docs, YARA, IOCs |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
@@ -98,6 +102,14 @@ flowchart LR
 
 | Capture Date (UTC) | Campaign / Family | Service / Vector | Source / Infrastructure (Role) | Original Sample SHA-256 |
 |---|---|---|---|---|
+| `2026-12-15 12:29` | **Redis `x.sh` XMRig** (`xc_<host>`, telemetria `r1/r2/r3`) | Redis (`6379/tcp`) | `93.152.220[.]44:8123` (`staging`) / pool `103.7.55[.]233:443` | `40ced4e48305b798a55a5eb440f2308713f665828032dfd33ac7b7e1cbd4164f` |
+| `2026-12-14 22:52` | **Mirai ARM7 non stripped** (`stdhex`, `mixamp`) | Telnet (`23/tcp`) | `180.93.63[.]2:80` (`staging`) | `cef2362df38c68f27aaff24271ed5fcc444795971d1b06fbfbc183a61cf6e1a1` |
+| `2026-12-14 19:21` | **Mirai/Satori `.hiroshima`** (UPX, `.arm7`) | Telnet (`23/tcp`) | `31.56.52[.]66:80` (`staging`) | `7e20938d263354d4d638d3be795edecd292abd9e38637e7d3a468bc0c20ac4ab` |
+| `2026-12-14 13:38` | **`angel` C2 agent** (`full`, ARMv7) | Telnet (`23/tcp`) | `31.76.240[.]150:747` (`c2`), `:443` (`staging`) | `8cdb5acacbe61c11c9c5f21f7d4aa49cc29bc82d01bfdf21e98394fb5e2b0247` |
+| `2026-12-13 19:18` | **Redis cron `GET /linux`** + `redis_linux` (Rust, UPX NRV2E, 8,6 MB) | Redis (`6379/tcp`) | `43.167.209[.]26:9091` (`staging`) | `a505de0af54408dcde2f869608398a409908543a43fad15397a342b2200f8a52` |
+| `2026-12-13 17:00` | **Docker `agent.sh`** (`dbus-kworker`) | Docker API (`2375/tcp`) | `94.183.208[.]26:9000` (`c2`), `:443` (`staging`) | `84386bd86eff2f456a6fb82fe8194d27ab82c8327d4314ed634d23d97137f4b1` |
+| `2026-12-13 16:11` | **STD000 `pkgd` v6** (`armv7l`) | Telnet / HTTP (`8085/tcp`) | `77.239.124[.]124` (`staging`) | `8f92320aba2f5db0c0950aa227504a1718b0d6d61337d6df43ddd99512713c3c` |
+| `2026-12-12 11:34` | **Redis cron `apache` → `/tmp/mysql`** (RedisRaider-like) | Redis (`6379/tcp`) | `119.45.248[.]246` (`scan_source`) / `a[.]hbweb[.]icu:8080` (`staging`) | `beaed1fe5a4c3a6089cc4a4a02e87ebcfd7b0ffe4338cbf1302e9184ba82f1c5` |
 | `2026-12-09 09:19` | **`spider` agent** (14 builds) | ADB (`5555/tcp`) | `45.198.224[.]34:48180` (`staging`) / `104.43.15[.]41` (`scan_source`) | `dffaa3b6fc301eee556a645fedc16e37be496abaaae197ebfd0558956c9b12a6` |
 | `2026-12-09 09:14` | **`rupy` bot** | ADB (`5555/tcp`) | `77.239.124[.]172:8732` (`c2`, `staging`) / `77.239.124[.]18` (`scan_source`) | `a49e3a7b94323e418260fb6f93fa0cffc4689ab7c928fc9d8f70f42a20f9d8a0` |
 | `2026-12-09 04:31` | **Poseidon DDoS bot** (7 builds, Hikvision CVE-2021-36260) | HTTP | `2.26.252[.]209` (`c2` `5558/6969/7898`, `staging` `8000`, `scan_source`) | `7c1e5f20180a736bcf269bb32e39f5a6c6dee8b870e440de3bb8be019eafe413` |

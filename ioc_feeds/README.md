@@ -3,6 +3,7 @@
 | File | Formato | Uso consigliato |
 |---|---|---|
 | [ioc_classified.csv](ioc_classified.csv) | CSV | **Consigliato per SIEM/SOAR:** separa `c2`, `staging`, `scan_source`, `mining_pool`, `egress_check` |
+| [2026-12-15_angel_hiroshima_redis.txt](2026-12-15_angel_hiroshima_redis.txt) | TXT (datato) | Snapshot agente `angel`, Mirai Hiroshima, Mirai ARM7, RedisRaider-like, aggiornamenti 04/11/22/23/25 (`2026-12-15`) |
 | [2026-12-09_poseidon_spider_rupy_ldcfg.txt](2026-12-09_poseidon_spider_rupy_ldcfg.txt) | TXT (datato) | Snapshot Poseidon, client Telnet XMRig, spider, rupy, riscatto PostgreSQL (`2026-12-09`) |
 | [2026-12-08_adb_qkuys_bot.txt](2026-12-08_adb_qkuys_bot.txt) | TXT (datato) | Snapshot bot ADB `7.5Pro` (`2026-12-08`) |
 | [2026-12-08_perfctl_postgresql.txt](2026-12-08_perfctl_postgresql.txt) | TXT (datato) | Snapshot dropper perfctl via PostgreSQL (`2026-12-08`) |

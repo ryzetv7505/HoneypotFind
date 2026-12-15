@@ -1,0 +1,52 @@
+# AEGIS // SENTINEL — Daily IOC Snapshot (2026-12-15)
+# Campaigns: 30 angel C2 agent, 31 Hiroshima Mirai (UPX), 32 Mirai ARM7 unstripped, 33 RedisRaider-like, plus 04, 11, 22, 23, 25 updates
+# Roles: [c2] [staging] [scan_source] [mining_pool] [payload_sha256]
+
+31.76.240.150  # c2|staging | 30_Angel_C2_Agent | C2 :747 /api/beacon; staging :443 /dl/<id>/ (agent + agent.conf)
+31.56.52.66  # staging | 31_Hiroshima_Mirai_UPX | payload :80 /596a96cc.../db0fa4b8....<arch>; also in exploit strings (jaws, selfrep)
+180.93.63.2  # staging|scan_source | 32_Mirai_ARM7_Unstripped | HTTP :80 /arm7, Telnet login admin/root
+43.167.209.26  # staging|scan_source | 23_Redis_Cron_XMRig_Linux | /dev/tcp :9091 GET /linux (redis_linux build 8.6 MB)
+93.152.220.44  # staging|c2 | 23_Redis_Cron_XMRig_Linux | x.sh, xmrig and r1/r2/r3 telemetry on :8123
+103.7.55.233  # mining_pool | 23_Redis_Cron_XMRig_Linux | Monero pool 443/tcp TLS used by x.sh
+94.183.208.26  # c2|staging | 25_Docker_R2_Agent | agent.sh :9000, agent binary :443 /a/<arch>, --server :9000
+104.244.79.113  # scan_source | 11_SSH_Nezha_Agent_C2 | SSH root, fetched sock-server.132546.xyz/nezha/v2.1.0
+119.45.248.246  # scan_source | 33_Redis_RedisRaider | Redis cron injection (apache -> /tmp/mysql)
+45.156.87.119  # scan_source | 22_PostgreSQL_Ransom_Note | PostgreSQL, fetched tinu.be/psg2
+64.89.163.134  # scan_source | 22_PostgreSQL_Ransom_Note | PostgreSQL, fetched tinu.be/psg2
+64.89.163.137  # scan_source | 22_PostgreSQL_Ransom_Note | PostgreSQL, fetched tinu.be/psg2
+
+sock-server.132546.xyz  # staging | 11_SSH_Nezha_Agent_C2 | nezha/v2.1.0 directory index; sibling of dash-server.132546.xyz
+a.hbweb.icu  # staging | 33_Redis_RedisRaider | port 8080 /uploads/2024-7/99636-5b0c-4999-b.png (ELF served as PNG)
+
+44mM7DHmom1GZNPgg2dXyzB73G48CndigKP8wN4RwGGE2fWorCuHdjUYbvQptAMPqgXsvsQ5fcf1fgcNEAaXJpzJUB2eez8  # mining_wallet | 23_Redis_Cron_XMRig_Linux | x.sh worker xc_<host>
+7b9ccbdd31baff22e6a990c5dad1892825578bfe2ce3246216f66f07f1fcc79d  # ed25519_pubkey | 30_Angel_C2_Agent | server key in agent.conf
+
+# Process / path artifacts
+/tmp/prdcgspZYf  # redis cron payload name | 23
+/tmp/.hiroshima  # Mirai copy name, arg huawei.selfrep | 31
+dbus-kworker  # comm name of 25 agent.sh agent | 25
+/tmp/mysql  # RedisRaider-like stage | 33
+
+# payload_sha256
+8f92320aba2f5db0c0950aa227504a1718b0d6d61337d6df43ddd99512713c3c  # 04 pkgd.armv7l v6
+67f2bf232631af2752c54c3c5e5de3b0e0cf013689d5381878978dce46f6110b  # 04 pkgd.armv4l v6
+0f79b5aa001642f46e224704c891205be8d9efb690e0462d5b6e982afcd2f91a  # 11 nezha index
+f0c58247d7ab1b3a61723151fdd8cf4a85a635c16df92428500977a03fdcc2c5  # 22 psg2
+8b17cb261e5822a946e4e90c5db0623e5af8eccd91daa834452a18816e267366  # 22 psg2
+aea2958f93c78e0de9b51b78e0c70580294ad898fe5243ff6971e80ca454f931  # 22 psg2
+a505de0af54408dcde2f869608398a409908543a43fad15397a342b2200f8a52  # 23 redis_linux UPX
+8f88c7bbcd2a30414b4ce0ca84e1c1eb0fcf0ff514087662034df825572bc795  # 23 cron redis_x.sh
+40ced4e48305b798a55a5eb440f2308713f665828032dfd33ac7b7e1cbd4164f  # 23 x.sh miner
+84386bd86eff2f456a6fb82fe8194d27ab82c8327d4314ed634d23d97137f4b1  # 25 agent.sh
+8cdb5acacbe61c11c9c5f21f7d4aa49cc29bc82d01bfdf21e98394fb5e2b0247  # 30 agent-full
+cc0fce48ce04605fb93315464b02a65b716ac1ce2dda3d4da005aa37aaedd755  # 30 agent-medium
+d6c7f92c894cb08d3df66d5c935f2d04c035424766f3091fdf89e19f6ac7bd9a  # 30 agent-small
+375eac7589ff50d01586db17e998006308a5f500601b064f966f87d93b7c2535  # 30 agent.conf
+e935c28429b9c7741afe64c5b669f62f4f9cf76dd5e1d1415777fab5fc4f7a86  # 30 agent.conf
+5f5e892d8f8da61fd0c0b519275e63e65a2fa304c1d730b0988dfcd1cb9d560d  # 31 .arm UPX
+7e20938d263354d4d638d3be795edecd292abd9e38637e7d3a468bc0c20ac4ab  # 31 .arm7 UPX
+cef2362df38c68f27aaff24271ed5fcc444795971d1b06fbfbc183a61cf6e1a1  # 32 arm7
+beaed1fe5a4c3a6089cc4a4a02e87ebcfd7b0ffe4338cbf1302e9184ba82f1c5  # 33 redis cron
+c02f2c9383d9e15b99fed1195bd0d78314c9796fe148e8ea011d56f2025c4d89  # unpacked derivative (unp_5f5e.elf)
+ffe82b26fa3c7e0ed280b0bcf68c5d7fb138658a630d59c7a4340d428a71248c  # unpacked derivative (unp_7e20.elf)
+e68e698d0dbe2482a8cd7664694cf80fd79c49f84f2d347640c65df82e17e0a3  # unpacked derivative (unp_a505.elf)

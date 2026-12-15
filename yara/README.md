@@ -7,6 +7,7 @@
 | [android_adb_malware.yar](android_adb_malware.yar) | `Hagaseca`, `UFO Miner`, `Qkuys`, `And_Most` |
 | [shell_droppers.yar](shell_droppers.yar) | `Shell_Dropper_Kla_15Arch`, dropper multi-architettura |
 | [ssh_miner_prep_chain.yar](ssh_miner_prep_chain.yar) | Canary `Hello, world!`, killer ELF e script, probe del pool XMR |
+| [angel_hiroshima_redis.yar](angel_hiroshima_redis.yar) | Agente `angel` (30), Mirai `.hiroshima` impacchettato e spacchettato (31), Mirai ARM7 non stripped (32), cron Redis `apache` (33), `redis_linux` UPX NRV2E e spacchettato, `x.sh` miner, `agent.sh` (`dbus-kworker`) |
 | [tests/run.sh](tests/run.sh) | Compila tutte le regole e prova quelle STD000 su file sintetici |
 | [perfctl_dropper.yar](perfctl_dropper.yar) | perfctl: dropper shell (`/tmp/.xdiag`, `curl/7.74.9`), binario con UPX alterato (`3D F2 B7 9B`), binario decompresso (Go + Tor) |
 | [perlbot_irc_wei.yar](perlbot_irc_wei.yar) | Bot IRC in Perl, variante `wei` |

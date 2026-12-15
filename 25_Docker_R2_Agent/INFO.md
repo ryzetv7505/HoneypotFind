@@ -28,3 +28,19 @@ Dalle stringhe sembra un nodo di tunnel/proxy che prende l'elenco dei server da 
 
 ## Rilevamento
 Regole YARA in `yara/docker_td_agent.yar`; IOC in `ioc_feeds/`.
+
+## Aggiornamento 2026-12-15: secondo operatore con script `agent.sh`
+
+Il 2026-12-13 17:00 UTC un client Docker API da `94.183.208[.]26` ha fatto scaricare dal container `hxxp://94.183.208[.]26:9000/agent.sh` (con un token nell'URL, non riportato). Lo script è diverso da `sh-v1.txt`: stesso schema (Docker API → script → agente), ma altro server e altro agente.
+
+| File | SHA-256 | Dimensione |
+|---|---|---|
+| `84386bd86eff2f45_docker_agent.sh` | `84386bd86eff2f456a6fb82fe8194d27ab82c8327d4314ed634d23d97137f4b1` | 3158 B |
+
+Cosa fa lo script (305 righe, `sh` POSIX):
+- **controllo di duplicazione:** scorre `/proc/*/comm`; se trova `dbus-kworker` con `94.183.208[.]26:9000` nella riga di comando, esce. L'agente si rinomina `dbus-kworker`;
+- sceglie l'architettura da `uname -m` (x86_64, aarch64, armv7/6/5, i686, mips, mipsel; su Windows con MSYS/Cygwin scarica `.exe`) e prova anche architetture alternative;
+- scarica `hxxp://94.183.208[.]26:443/a/<arch>` (URL firmato con scadenza `exp` e firma `sig`, non riportati) con `wget`, `curl` o `busybox wget`, in `/tmp`, `/dev/shm`, `/var/tmp`, `$HOME` o la cartella corrente; scarta file sotto 40000 byte;
+- avvia l'agente con `--server 94.183.208[.]26:9000,94.183.208[.]26:443 --key <chiave> --ssh-pub "" --install --self-delete` (con `setsid`, `nohup` o direttamente). La chiave di 64 caratteri esadecimali non è riportata.
+
+L'agente non è stato catturato: il sensore ha ricevuto solo lo script. Non è stato contattato il server.
