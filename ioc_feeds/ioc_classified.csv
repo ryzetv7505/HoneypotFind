@@ -138,3 +138,10 @@ td-pool-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-11T11:03
 64.89.163.137,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-15T00:00Z,PostgreSQL, fetched tinu.be/psg2
 a.hbweb.icu,domain,staging,33_Redis_RedisRaider,2026-12-15T00:00Z,port 8080 /uploads/2024-7/99636-5b0c-4999-b.png (ELF served as PNG)
 44mM7DHmom1GZNPgg2dXyzB73G48CndigKP8wN4RwGGE2fWorCuHdjUYbvQptAMPqgXsvsQ5fcf1fgcNEAaXJpzJUB2eez8,monero_address,mining_wallet,23_Redis_Cron_XMRig_Linux,2026-12-15T12:29Z,x.sh worker xc_<host>
+196.251.102.78,ipv4,c2|staging,38_Go_BOTD_Bot_e_Dropper_Kaf,2026-12-18T00:00Z,Staging bot_<arch>.u su molte porte e C2 https :443/api
+2.26.252.218,ipv4,c2,37_IoTBot_Panel_C2,2026-12-18T00:00Z,Pannello IoTBot /bot/poll
+8.134.178.145,ipv4,c2|staging,42_Redis_Cron_Loader_Varianti,2026-12-18T00:00Z,GET /linux porta 7968 via /dev/tcp
+162.35.39.68,ipv4,c2,39_ARMv7_Flooder_UDPKill,2026-12-18T00:00Z,Indirizzo incorporato nel flooder ARMv7
+102.135.110.39,ipv4,c2|staging,40_MIPS_Bot_Persistente_e_Mozi_UPX,2026-12-18T00:00Z,Indirizzo incorporato nel bot MIPS
+130.12.183.210,ipv4,loader,35_Mirai_Rhex_e_Gpon_Jaws,2026-12-18T00:00Z,Loader Mirai con scanner GPON/Huawei/JAWS
+bins.deutschland-zahlung.eu,domain,c2,43_SSH_Pi_Bash_IRC_Bot,2026-12-18T00:00Z,Reindirizzato a 127.0.0.1 dal malware stesso

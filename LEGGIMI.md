@@ -42,6 +42,16 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `31_Hiroshima_Mirai_UPX/` | Mirai/Satori **`.hiroshima`**, UPX LZMA, exploit Huawei/GPON/jaws | `31.56.52[.]66` |
 | `32_Mirai_ARM7_Unstripped/` | **Mirai ARM7** con simboli (`stdhex`, `mixamp`, Minecraft) | `180.93.63[.]2` |
 | `33_Redis_RedisRaider/` | **Redis** cron `apache` → `/tmp/mysql` (compatibile con RedisRaider) | `a[.]hbweb[.]icu:8080` |
+| `35_Mirai_Rhex_e_Gpon_Jaws/` | **Mirai ARM: `rhex` e scanner GPON/Huawei/JAWS** | `130.12.183[.]210` |
+| `36_ADB_Trinity_Spreader_e_APK/` | **ADB `trinity` (diffusore), blob cifrati, APK** | — |
+| `37_IoTBot_Panel_C2/` | **IoTBot: client ARM e pannello C2** | `2.26.252[.]218` |
+| `38_Go_BOTD_Bot_e_Dropper_Kaf/` | **Bot Go `BOTD` + dropper `kaf.sh`** | `196.251.102[.]78` |
+| `39_ARMv7_Flooder_UDPKill/` | **Flooder ARMv7 (FiveM, MCPE, RakNet, bypass HTTP)** | `162.35.39[.]68` |
+| `40_MIPS_Bot_Persistente_e_Mozi_UPX/` | **Bot MIPS persistente + due ELF UPX tipo Mozi** | `102.135.110[.]39` |
+| `41_Docker_XMRig_Worm_e_RZR_Agent/` | **Docker: installatori XMRig/worm 2375 e agente `rzr` (ntfy.sh)** | wallet XMR, `paste[.]rs`, `ntfy[.]sh` |
+| `42_Redis_Cron_Loader_Varianti/` | **Redis: cron `/dev/tcp` `GET /linux` (varianti), probe Lua** | `8.134.178[.]145:7968` |
+| `43_SSH_Pi_Bash_IRC_Bot/` | **SSH: worm bash per Raspberry Pi con bot IRC firmato** | `#biret` (Undernet) |
+| `44_PasteSh_Pagine_Cifrate/` | **PostgreSQL: pagine paste.sh con blob CryptoJS** | `paste[.]sh` |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

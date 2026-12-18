@@ -68,6 +68,16 @@ flowchart LR
 | [`31_Hiroshima_Mirai_UPX/`](31_Hiroshima_Mirai_UPX) | **Mirai/Satori `.hiroshima`** (UPX LZMA, HG532/GPON/jaws exploits) | Telnet → HTTP | Docs, UPX unpack script, YARA, IOCs |
 | [`32_Mirai_ARM7_Unstripped/`](32_Mirai_ARM7_Unstripped) | **Mirai ARM7 with symbols** (`stdhex`, `mixamp`, Minecraft) | Telnet → HTTP | Docs, YARA, IOCs |
 | [`33_Redis_RedisRaider/`](33_Redis_RedisRaider) | **Redis cron `apache` → `/tmp/mysql`** (RedisRaider-like) | Redis `:6379` | Docs, YARA, IOCs |
+| [`35_Mirai_Rhex_e_Gpon_Jaws/`](35_Mirai_Rhex_e_Gpon_Jaws) | **Mirai `rhex` + scanner GPON/Huawei/JAWS (ARM)** | ADB | Docs, YARA, IOCs |
+| [`36_ADB_Trinity_Spreader_e_APK/`](36_ADB_Trinity_Spreader_e_APK) | **ADB `trinity` spreader + encrypted blobs + 2 APKs** | ADB `:5555` | Docs, YARA, IOCs |
+| [`37_IoTBot_Panel_C2/`](37_IoTBot_Panel_C2) | **IoTBot (ARM C client + POSIX script, web panel)** | Telnet | Docs, YARA, IOCs |
+| [`38_Go_BOTD_Bot_e_Dropper_Kaf/`](38_Go_BOTD_Bot_e_Dropper_Kaf) | **Go `BOTD` DDoS bot + `kaf.sh` dropper** | HTTP / Telnet | Docs, YARA, IOCs |
+| [`39_ARMv7_Flooder_UDPKill/`](39_ARMv7_Flooder_UDPKill) | **ARMv7 flooder (game methods, HTTP bypass)** | ADB | Docs, YARA, IOCs |
+| [`40_MIPS_Bot_Persistente_e_Mozi_UPX/`](40_MIPS_Bot_Persistente_e_Mozi_UPX) | **Persistent MIPS bot + two Mozi-like UPX ELFs** | Telnet | Docs, YARA, IOCs |
+| [`41_Docker_XMRig_Worm_e_RZR_Agent/`](41_Docker_XMRig_Worm_e_RZR_Agent) | **Docker XMRig installers/worm (2375) + `rzr` agent (ntfy.sh)** | Docker API `:2375` | Docs, YARA, IOCs |
+| [`42_Redis_Cron_Loader_Varianti/`](42_Redis_Cron_Loader_Varianti) | **Redis cron `/dev/tcp` `GET /linux` variants + Lua probe** | Redis `:6379` | Docs, YARA, IOCs |
+| [`43_SSH_Pi_Bash_IRC_Bot/`](43_SSH_Pi_Bash_IRC_Bot) | **SSH bash worm for Raspberry Pi + signed IRC bot** | SSH | Docs, YARA, IOCs |
+| [`44_PasteSh_Pagine_Cifrate/`](44_PasteSh_Pagine_Cifrate) | **PostgreSQL: paste.sh pages with CryptoJS blob** | PostgreSQL `:5432` | Docs, YARA, IOCs |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
@@ -102,6 +112,12 @@ flowchart LR
 
 | Capture Date (UTC) | Campaign / Family | Service / Vector | Source / Infrastructure (Role) | Original Sample SHA-256 |
 |---|---|---|---|---|
+| `2026-12-18 19:45` | **Mirai `.x`** (GPON/Huawei/JAWS, ARM) | ADB (`5555/tcp`) | `130.12.183[.]210` (`loader`) | `b17f3e2d85ea2fbc8d50f20d5e2f381e22ed54937baae4f2aac18149fc30c7ef` |
+| `2026-12-18 17:41` | **ARMv7 flooder** (`method_fivem/mcpe/raknet`) | ADB (`5555/tcp`) | `162.35.39[.]68` (`c2`) | `ea00cf205b768de1f683118e7025a3bb531e2e1655d356272de7684ee43723c0` |
+| `2026-12-18 15:25` | **ADB `trinity`** (diffusore) | ADB (`5555/tcp`) | — | `63946c28efa919809c03be75a3937c4be80589a9df79cd1be72037d493b70857` |
+| `2026-12-18 14:19` | **Docker XMRig + worm 2375** (`V6tm4`) | Docker API (`2375/tcp`) | `paste[.]rs/pkoKL` (`staging`) | `bb0cc24fabb73d393c4364a88fc10639406ab4feb2f5e7ee8691e12508465a0c` |
+| `2026-12-18 11:37` | **IoTBot** (`arm_legacy`) | Telnet (`23/tcp`) | `2.26.252[.]218` (`c2`) | `960e540f711718bceb69691015a6effc93f3b5859f925fc9ffb431b9a87876b3` |
+| `2026-12-17 18:57` | **Go `BOTD` bot** (ARM) | Telnet (`23/tcp`) | `196.251.102[.]78` (`c2`, `staging`) | `4af392d44c165624bdae50226f8b597a13991f008c5ce300438fe73f89933f10` |
 | `2026-12-15 12:29` | **Redis `x.sh` XMRig** (`xc_<host>`, telemetria `r1/r2/r3`) | Redis (`6379/tcp`) | `93.152.220[.]44:8123` (`staging`) / pool `103.7.55[.]233:443` | `40ced4e48305b798a55a5eb440f2308713f665828032dfd33ac7b7e1cbd4164f` |
 | `2026-12-14 22:52` | **Mirai ARM7 non stripped** (`stdhex`, `mixamp`) | Telnet (`23/tcp`) | `180.93.63[.]2:80` (`staging`) | `cef2362df38c68f27aaff24271ed5fcc444795971d1b06fbfbc183a61cf6e1a1` |
 | `2026-12-14 19:21` | **Mirai/Satori `.hiroshima`** (UPX, `.arm7`) | Telnet (`23/tcp`) | `31.56.52[.]66:80` (`staging`) | `7e20938d263354d4d638d3be795edecd292abd9e38637e7d3a468bc0c20ac4ab` |

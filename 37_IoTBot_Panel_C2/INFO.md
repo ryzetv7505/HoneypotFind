@@ -1,0 +1,42 @@
+# 37 — IoTBot: botnet con pannello web (client ARM in C + script POSIX)
+
+Analisi solo statica (2026-12-18): nessun campione eseguito, nessun server contattato.
+
+## Campioni
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `2a226c21f5a42dbe_telnet_arm_legacy` | 58.564 B | `2a226c21f5a42dbe05c61b9f10fb403e584aab07d4b7bae36d61d54c9b7361d6` |
+| `960e540f711718bc_telnet_arm_legacy` | 79.064 B | `960e540f711718bceb69691015a6effc93f3b5859f925fc9ffb431b9a87876b3` |
+| `ccabc76cf59e6732_telnet_script.sh` | 2.472 B | `ccabc76cf59e6732478f7e3059ab288904c3738fa20e7b1f9c92e0c42006ef4e` |
+| `de2f256064a0af79_telnet_speedtest.bin` | 65.536 B | `de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31` |
+| `8a39d2abd3999ab7_telnet_speedtest.bin` | 262.144 B | `8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90` |
+| `bb9f8df61474d25e_telnet_speedtest.bin` | 4.194.304 B | `bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8` |
+
+## Client ARM `arm_legacy` (due varianti)
+
+ELF ARM EABI5 statici strippati (GCC 11.2.1). Pannello/C2: `2[.]26[.]252[.]218`. Messaggi JSON: `hello` (id, token, `"version":"legacy-v2"`), `pong` (uptime), `result` (esito attacco, byte e secondi), `attack` in ingresso. Metodi visti: `http` (richieste `GET /?r=<n>` con User-Agent da browser) e `speedtest` (User-Agent `iotbot-speedtest`, scarica `/bins/speedtest.bin`).
+
+Persistenza (messaggio di log "persisted to /etc/.nbd + init.d + crontab"): copia in `/etc/.nbd`, script `/etc/init.d/S99nbd`, riga crontab `@reboot /etc/.nbd`. Blocco di istanza in `/tmp/.nbd.lock`, identificativo salvato in `/etc/.nbd.id` (32 caratteri esadecimali).
+
+Differenza tra le due: `960e…` (79.064 B) contiene in più il messaggio `device` (`ip`, `port`, `proto`, `"source":"scanner"`, `login_ok`): **include un modulo scanner che riporta i dispositivi trovati**; `2a22…` (58.564 B) no.
+
+## Script POSIX `script.sh`
+
+Impianto per shell ristrette: interroga `GET <pannello>/bot/poll?id=<id>&token=<token>` ogni 15 s; se la risposta è `attack <id> <metodo> <bersaglio> <porta> <durata>` esegue `wget` in ciclo (http/https) oppure `nc -u` / `ping -i 0.001` (udp, a2s, discord, raknet) fino alla scadenza, poi `GET /bot/report?...&status=done`. Il token è nel campione (64 caratteri esadecimali) e **non è riportato qui**. Rifiuta di partire senza identificativo di 32 caratteri esadecimali (file `/etc/.nbd.id`).
+
+Metodi nominati (udp, a2s, discord, raknet): attacchi a server di gioco.
+
+## `speedtest.bin` ×3
+
+File di 64 KiB, 256 KiB e 4 MiB **interamente a zero**: carico per la prova di banda (`/bins/speedtest.bin`), non codice.
+
+## IOC
+
+- Pannello/C2: `2[.]26[.]252[.]218` (HTTP).
+- File: `/etc/.nbd`, `/etc/.nbd.id`, `/etc/init.d/S99nbd`, `/tmp/.nbd.lock`.
+- User-Agent: `iotbot-speedtest`.
+
+## Limiti
+
+Porta e formato del canale C2 binario ("c2 inbound disconnect stage=header") non ricostruiti; nessuna esecuzione.

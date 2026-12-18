@@ -1,0 +1,37 @@
+# 42 — Redis: cron che scarica un binario con '/dev/tcp' (varianti) e probe Lua
+
+Analisi solo statica (2026-12-18): nessun campione eseguito, nessun server contattato.
+
+## Campioni
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `30639a7f11723252_redis_x.sh` | 999 B | `30639a7f1172325215bc4c47b9f65a6f1af22038be3d960904b51a428f5b55be` |
+| `418e67dabce8a7d7_redis_x.sh` | 640 B | `418e67dabce8a7d7f0d3a0dc02476086f02bc9739954bfcc88ba5dcf73721fe7` |
+| `ab314e835d4a3327_redis_eval.lua` | 57 B | `ab314e835d4a33272351bab25793ea3983437dab42348823da7568db7c3ce3ec` |
+| `b2c88b19699e3d22_redis_xmrig-6.22.2-linux-static-x64.tar.gz` | 3.509.741 B | `b2c88b19699e3d22c4db0d589f155bb89efbd646ecf9ad182ad126763723f4b7` |
+
+## `redis_x.sh` (due varianti)
+
+Una riga di cron "ogni minuto": se il processo con nome casuale non è in esecuzione, apre `/dev/tcp/<IP>/<porta>`, invia `GET /linux`, salva la risposta in `/tmp/<nome>`, la rende eseguibile e la avvia con **un lungo argomento Base64** (592 e 322 byte: configurazione cifrata, non decifrata). Appartiene alla famiglia già archiviata in `23_Redis_Cron_XMRig_Linux` (la regola YARA `Redis_Cron_DevTcp_GetLinux` trova 22 file lì). È lo stesso schema già descritto in `ioc_feeds/2026-12-09_redis_cron_rust_worm.txt`.
+
+| Variante | C2 | Nome del file |
+|---|---|---|
+| `30639a7f…` | `8[.]134[.]178[.]145:7968` (nuovo) | `YTOIvpORj4` |
+| `418e67da…` | `8[.]218[.]26[.]127:60127` (già noto) | `6lHj0p8bIw` |
+
+## `redis_eval.lua` (57 B)
+
+`return tostring(rawget and 0 or (os and os.execute~=nil))`: controlla se `os.execute` è raggiungibile dal sandbox Lua di Redis. **Probe di fingerprint**, nessun payload.
+
+## XMRig 6.22.2
+
+Tarball statico x64 firmato dal buildbot ufficiale (data 2024-11-03). Il binario ha SHA-256 `b0e1ae6d…848d`, identico a quello dichiarato nel `SHA256SUMS` interno, con `config.json` di default (`donate-level` 1, wallet segnaposto): **nessuna modifica rilevata**. È software legittimo usato dall'attaccante, non malware in sé.
+
+## IOC
+
+- `8[.]134[.]178[.]145:7968` (nuovo), `8[.]218[.]26[.]127:60127`; richiesta `GET /linux`; riga cron con `/dev/tcp/`.
+
+## Limiti
+
+L'argomento Base64 è cifrato; il binario scaricato non è stato catturato.

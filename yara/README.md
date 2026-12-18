@@ -20,6 +20,7 @@
 | [juan_qv3_bot.yar](juan_qv3_bot.yar) | Bot ARM `qv3` |
 | [adb_tv_worm.yar](adb_tv_worm.yar) | Propagatore ADB `log` |
 | [redis_lua_miner.yar](redis_lua_miner.yar) | Script e propagatore Redis (CVE-2022-0543) |
+| [new_families_2026-12-18.yar](new_families_2026-12-18.yar) | 13 regole per le cartelle 35–43: Mirai GPON/rhex, `trinity`, IoTBot, Go `BOTD` + `kaf.sh`, flooder ARMv7, bot MIPS, installatori Docker/XMRig, agente `rzr`, cron Redis, worm SSH Raspberry |
 
 ```bash
 yara -r yara/ /path/to/samples/
