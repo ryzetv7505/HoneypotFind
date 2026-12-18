@@ -35,3 +35,18 @@ Entrambi sono ELF ARM a 32 bit, statici, **non strippati** e con info di debug: 
 ## Limiti
 
 C2 di entrambi non decodificato; nessuna esecuzione, nessun emulatore usato.
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `mirai_gpon_jaws_x.c` | 297 KB | esportazione completa Ghidra |
+| `mirai_gpon_jaws_x.indice_funzioni.tsv` | 2 KB | indirizzo, righe, nome |
+| `mirai_gpon_jaws_x.principali.c` | 216 KB | selezione funzioni principali |
+| `mirai_rhex_sdxkzX_arm7.c` | 146 KB | esportazione completa Ghidra |
+| `mirai_rhex_sdxkzX_arm7.indice_funzioni.tsv` | 2 KB | indirizzo, righe, nome |
+| `mirai_rhex_sdxkzX_arm7.principali.c` | 110 KB | selezione funzioni principali |
+
+Mirai ARM con simboli (non strippati); le funzioni di libc sono state scartate. `*.principali.c` contiene le funzioni di attacco, scanner, killer e tabella.

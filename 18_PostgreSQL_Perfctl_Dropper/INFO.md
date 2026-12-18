@@ -104,3 +104,14 @@ Coincidono con i report pubblici su perfctl: la cartella `/tmp/.xdiag`, la carte
 
 - Aqua Nautilus, *perfctl: A Stealthy Malware Targeting Millions of Linux Servers* (ottobre 2024).
 - SANS ISC, *From Perfctl to InfoStealer* (9 ottobre 2024).
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `promocioni4_unpacked.c.xz` | 3,041 KB | esportazione completa Ghidra |
+| `promocioni4_unpacked.indice_funzioni.tsv` | 389 KB | indirizzo, righe, nome |
+
+Binario Go **offuscato con garble** (anche i nomi della libreria standard sono casuali): non è possibile separare il codice dell'autore. Esportazione completa compressa (`.c.xz`) più indice funzioni.

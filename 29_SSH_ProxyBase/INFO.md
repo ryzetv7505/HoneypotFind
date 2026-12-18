@@ -17,3 +17,15 @@ ELF Rust x86-64 e ARM64; endpoint `api.proxybase[.]xyz`. Il software è un prodo
 
 ## Rilevamento
 IOC in `ioc_feeds/`. Cercare `/tmp/.pbd` e il processo `.pb`.
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `proxybase_x64.c.xz` | 2,734 KB | esportazione completa Ghidra |
+| `proxybase_x64.indice_funzioni.tsv` | 179 KB | indirizzo, righe, nome |
+| `proxybase_x64.principali.c` | 2,216 KB | selezione funzioni principali |
+
+Client Rust dinamico (`proxybase-cli`) di cui esiste l'esportazione completa (compressa) e l'indice; la selezione automatica (240 funzioni) è per stringhe di rete/processi e può essere incompleta.

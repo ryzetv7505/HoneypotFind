@@ -60,3 +60,18 @@ Elenco tratto dalle stringhe e dai nomi dei moduli; **funzioni non decompilate**
 ## 6. Limiti
 
 Nessuna decompilazione: le funzioni sono dedotte dalle stringhe e dai nomi dei comandi, quindi la tabella indica cosa il binario *contiene*, non che il comportamento sia stato verificato. La funzione del miner `DGB-SHA256` e il pool non sono stati determinati. Le chiavi del server non sono state usate.
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `angel_full_armv7.c` | 1,518 KB | esportazione completa Ghidra |
+| `angel_full_armv7.indice_funzioni.tsv` | 22 KB | indirizzo, righe, nome |
+| `angel_medium_armv7.c` | 1,272 KB | esportazione completa Ghidra |
+| `angel_medium_armv7.indice_funzioni.tsv` | 18 KB | indirizzo, righe, nome |
+| `angel_small_armv7.c` | 1,078 KB | esportazione completa Ghidra |
+| `angel_small_armv7.indice_funzioni.tsv` | 16 KB | indirizzo, righe, nome |
+
+Agenti Rust statici strippati (tre build: small, medium, full): i nomi non sono recuperati e il codice dell'autore è mescolato a quello della libreria standard.

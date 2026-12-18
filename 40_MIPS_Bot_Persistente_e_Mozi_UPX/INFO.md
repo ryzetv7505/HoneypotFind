@@ -16,12 +16,30 @@ ELF MIPS BE statico strippato. Indirizzo incorporato `102[.]135[.]110[.]39`. Si 
 
 ## `telnet_bin.sh` e `telnet_i` (132.876 e 132.860 B)
 
-ELF MIPS BE statici **impacchettati con UPX 3.95**, senza sezioni. Tracce visibili: `/proc/self/exe`, `>/tmp/gm`, `User-Agent:`. La stringa `>/tmp/gm` compare anche nel campione Mozi della cartella `06_KITFFB_Mozi_P2P`: **probabile Mozi**, non confermato perché il contenuto non è stato spacchettato (strumento `upx` non disponibile).
+ELF MIPS BE statici **impacchettati con UPX 3.95**, con l'intestazione `p_info` azzerata (come in Mozi): `upx -d` fallisce con "p_info corrupted". Li ho spacchettati con `script/upx_nrv2b_mips.py` (metodo NRV2B, 3 blocchi): ne escono due ELF MIPS di ~351 KB (non pubblicati: binari).
+
+**Sono Mozi (botnet P2P su DHT)**, confermato dal contenuto spacchettato: bootstrap `dht.transmissionbt.com:6881`, messaggi DHT `ping`/`find_node`/`announce_peer`, richieste `GET /Mozi.a|m|…`, exploit con `wget …/Mozi.a` verso router (Netgear `setup.cgi`, JAWS `/shell?cd+/tmp…`, `board.cgi`, `/language/Swedish…`), comando Huawei `cfgtool … acsMozi`, persistenza `/etc/init.d/S95baby.sh`. I due file differiscono per 36.368 byte (due build).
 
 ## IOC
 
 - `102[.]135[.]110[.]39`; file `/tmp/.e`, `/var/tmp/<nome>`, `/etc/cron.d/<nome>`.
+- Mozi: `dht[.]transmissionbt[.]com:6881`, `/etc/init.d/S95baby.sh`, stringa `acsMozi`.
 
 ## Limiti
 
-Nome dei file di persistenza deciso a runtime; UPX non rimosso; nessun C2 decodificato per i due Mozi.
+Nome dei file di persistenza di `telnet_mips` deciso a runtime; per i due Mozi la rete è P2P (nessun C2 fisso).
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `mips_bot_persistente.c` | 443 KB | esportazione completa Ghidra |
+| `mips_bot_persistente.indice_funzioni.tsv` | 13 KB | indirizzo, righe, nome |
+| `mozi_mips_bin_unpacked.c` | 681 KB | esportazione completa Ghidra |
+| `mozi_mips_bin_unpacked.indice_funzioni.tsv` | 12 KB | indirizzo, righe, nome |
+| `mozi_mips_i_unpacked.c` | 681 KB | esportazione completa Ghidra |
+| `mozi_mips_i_unpacked.indice_funzioni.tsv` | 12 KB | indirizzo, righe, nome |
+
+`telnet_mips` è strippato; i due Mozi sono stati spacchettati con `upx_nrv2b_mips.py` e poi decompilati (le stringhe MIPS non sono risolte da Ghidra).

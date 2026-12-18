@@ -40,3 +40,16 @@ File di 64 KiB, 256 KiB e 4 MiB **interamente a zero**: carico per la prova di b
 ## Limiti
 
 Porta e formato del canale C2 binario ("c2 inbound disconnect stage=header") non ricostruiti; nessuna esecuzione.
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `iotbot_arm_legacy_2a22.c` | 310 KB | esportazione completa Ghidra |
+| `iotbot_arm_legacy_2a22.indice_funzioni.tsv` | 6 KB | indirizzo, righe, nome |
+| `iotbot_arm_legacy_960e.c` | 413 KB | esportazione completa Ghidra |
+| `iotbot_arm_legacy_960e.indice_funzioni.tsv` | 7 KB | indirizzo, righe, nome |
+
+Client ARM strippati con codice PIC: Ghidra non risolve le stringhe (si vedono come `DAT_… + offset`), quindi c'è l'esportazione completa e l'indice funzioni. Il significato delle funzioni va ricavato incrociando con le stringhe in i derivati locali (non pubblicati).

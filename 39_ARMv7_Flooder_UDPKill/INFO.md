@@ -21,3 +21,15 @@ Metodi (`method_*`): `tcp`, `udp`, `syn`, `flood`, `hex`, `stdhex`, `mix`, `pps`
 ## Limiti
 
 Protocollo C2 non ricostruito; solo analisi di stringhe/simboli.
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `flooder_armv7.c` | 116 KB | esportazione completa Ghidra |
+| `flooder_armv7.indice_funzioni.tsv` | 5 KB | indirizzo, righe, nome |
+| `flooder_armv7.principali.c` | 30 KB | selezione funzioni principali |
+
+ELF dinamico (PIE) con simboli di `flood.c`/`udpkill.c`; selezione dei metodi di attacco in `*.principali.c`.

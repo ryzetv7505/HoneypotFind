@@ -143,3 +143,15 @@ Il binario non è strippato: tutte le 22 funzioni/simboli applicativi occupano s
 - Non eseguire Redis come `root`, mantenere `protected-mode yes`, vincolare a `127.0.0.1`, impostare `requirepass` / ACL e disabilitare `CONFIG` (`rename-command CONFIG ""`).
 - **YARA**: [`../yara/redis_a4hunt_microsocks.yar`](../yara/redis_a4hunt_microsocks.yar).
 - **Network Detection**: monitorare `CONFIG SET dir /etc/cron.d` su `6379/tcp`, connessioni in uscita da host Redis verso `8899/tcp` e handshake SOCKS5 in ingresso (`05 01 00`) su `23448/tcp`.
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `microsocks_x64.c` | 483 KB | esportazione completa Ghidra |
+| `microsocks_x64.indice_funzioni.tsv` | 7 KB | indirizzo, righe, nome |
+| `microsocks_x64.principali.c` | 27 KB | selezione funzioni principali |
+
+Programma open source (microsocks) compilato staticamente; con simboli. Le funzioni di libc sono state scartate.

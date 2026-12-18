@@ -52,3 +52,17 @@ Il nome `db0fa4b8db0333367e9bda3ab68b8042` è nel percorso del server e identifi
 ## 6. Limiti
 
 Nessun C2 o dominio è stato estratto: la configurazione è cifrata come in Mirai e **non è stata decifrata**. Non è stata fatta decompilazione. L'elenco dei dispositivi bersaglio è dedotto dalle richieste, non verificato su hardware reale.
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `hiroshima_arm7_unpacked.c` | 671 KB | esportazione completa Ghidra |
+| `hiroshima_arm7_unpacked.indice_funzioni.tsv` | 9 KB | indirizzo, righe, nome |
+| `hiroshima_arm7_unpacked.principali.c` | 248 KB | selezione funzioni principali |
+| `hiroshima_arm_unpacked.c` | 536 KB | esportazione completa Ghidra |
+| `hiroshima_arm_unpacked.indice_funzioni.tsv` | 7 KB | indirizzo, righe, nome |
+
+I due Mirai erano impacchettati con UPX: sono stati spacchettati (i file derivati (non pubblicati: binari)) e poi decompilati.

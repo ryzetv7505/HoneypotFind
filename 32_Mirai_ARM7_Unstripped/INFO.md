@@ -33,3 +33,15 @@ Sono funzioni di Mirai standard più attacchi aggiunti dall'operatore; il nome `
 
 - La tabella delle stringhe cifrate (dominio del C2, credenziali dello scanner) **non è stata decifrata**: la chiave Mirai standard `0xdeadbeef` (XOR `0x22`) non produce testo leggibile.
 - Non è stata fatta decompilazione. Il binario conserva i simboli, quindi è un buon candidato per uno studio successivo.
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `mirai_arm7_unstripped.c` | 141 KB | esportazione completa Ghidra |
+| `mirai_arm7_unstripped.indice_funzioni.tsv` | 2 KB | indirizzo, righe, nome |
+| `mirai_arm7_unstripped.principali.c` | 101 KB | selezione funzioni principali |
+
+Mirai ARM7 con simboli; le funzioni di libc sono state scartate.

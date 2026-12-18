@@ -19,7 +19,7 @@ La versione da 907 B **verifica la dimensione attesa** per architettura (es. arm
 
 ## Bot Go (`4af392d4…`, 5.046.424 B)
 
-Go 1.22.5, `-ldflags="-s -w"`, modulo `command-line-arguments`. Funzioni `main.*`: `register`, `poll`, `submit`, `getBotID`, `acquireLock`, `killOldInstances`, `persist`, `stateDir`, `launchAttack` e quattro flood: `tcpFlood`, `udpFlood`, `httpFlood`, `dnsFlood`. Campi JSON `target`, `method`, `duration`. C2 incorporato: `hxxps://196[.]251[.]102[.]78:443/api` (percorsi `/task/` e `/submit/`). Il percorso di stato contiene `_BOTD`. Il file `.gz` contiene lo stesso binario (nome interno `nb_arm7`); `.u` è la forma impacchettata con UPX 3.96 (non spacchettata: strumento non disponibile).
+Go 1.22.5, `-ldflags="-s -w"`, modulo `command-line-arguments`. Funzioni `main.*` (nomi recuperati dalla tabella `gopclntab`, vedi `script/gopclntab_names.py`; decompilazione in `decompiled/go_bot_arm7_unpacked.principali.c`): `register`, `poll`, `submit`, `getBotID`, `acquireLock`, `killOldInstances`, `persist`, `stateDir`, `launchAttack` e quattro flood: `tcpFlood`, `udpFlood`, `httpFlood`, `dnsFlood`. Campi JSON `target`, `method`, `duration`. C2 incorporato: `hxxps://196[.]251[.]102[.]78:443/api` (percorsi `/task/` e `/submit/`). Il percorso di stato contiene `_BOTD`. Il file `.gz` contiene lo stesso binario (nome interno `nb_arm7`); `.u` è la forma impacchettata con UPX 3.96: **spacchettata con `upx -d` dà un file di 5.046.424 B con lo stesso SHA-256 di `4af392d4…`**, quindi i tre file sono lo stesso programma in tre forme (nativa, `.gz` con nome interno `nb_arm7`, UPX).
 
 ## IOC
 
@@ -28,4 +28,16 @@ Go 1.22.5, `-ldflags="-s -w"`, modulo `command-line-arguments`. Funzioni `main.*
 
 ## Limiti
 
-Meccanismo esatto di `persist` e formato dei task non ricostruiti (nessun disassemblaggio completo); `.u` non spacchettato.
+`main.persist` esegue in un ciclo quattro comandi di shell composti a runtime (`os.Executable` + `os/exec.Command().Run()`): le stringhe di Go non sono risolte da Ghidra, quindi i comandi esatti non sono ricostruiti. Il formato dei task di `/task/` e `/submit/` non è stato ricostruito.
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `go_bot_arm7_unpacked.c` | 47 KB | esportazione completa Ghidra |
+| `go_bot_arm7_unpacked.indice_funzioni.tsv` | 1 KB | indirizzo, righe, nome |
+| `go_bot_arm7_unpacked.principali.c` | 46 KB | selezione funzioni principali |
+
+Il bot Go (spacchettato dal `.u`: identico al file nativo) è decompilato solo nel pacchetto `main`; i nomi sono ricavati dalla tabella `gopclntab` con `gopclntab_names.py`. Le stringhe di Go (puntatore + lunghezza) non sono risolte da Ghidra.

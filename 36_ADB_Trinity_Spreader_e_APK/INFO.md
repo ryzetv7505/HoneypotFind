@@ -39,3 +39,16 @@ SHA-256 dei cinque file nella tabella sopra. Percorsi sul dispositivo: `/data/lo
 ## Limiti
 
 `endat`/`probe.bin` non decifrati; APK non confrontati con gli originali; `m7m`, `xig`, `rtsh.sh`, `ufo.apk` citati da `trinity` ma **non catturati**.
+
+## Decompilazione
+
+Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.py`: tolti i commenti WARNING di Ghidra e, dove indicato, le funzioni di libreria.
+
+| File in `decompiled/` | Dimensione | Cosa contiene |
+|---|---:|---|
+| `adb_trinity.c` | 1,315 KB | esportazione completa Ghidra |
+| `adb_trinity.indice_funzioni.tsv` | 16 KB | indirizzo, righe, nome |
+| `gms_tv/` | cartella | classi selezionate e `AndroidManifest.xml` |
+| `youtube_tv/` | cartella | classi selezionate e `AndroidManifest.xml` |
+
+`trinity` è strippato (codice PIC): Ghidra non risolve le stringhe, quindi c'è l'esportazione completa e l'indice funzioni ma non una selezione automatica. Per gli APK sono incluse solo le classi che usano `exec`, `ProcessBuilder`, `DexClassLoader`, `su` o `/data/local/tmp` (5 per YouTube TV, 10 per GMS) e il manifest: tutte le altre sono codice Google (8.384 e 62.911 file decompilati con jadx, non conservati). Le classi segnalate sono usi legittimi (tracciamento perfetto, ricerca di librerie, DroidGuard).
