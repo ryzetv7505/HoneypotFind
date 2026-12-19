@@ -30,3 +30,4 @@ td-pool-01.f1push-eino.workers.dev
 sock-server.132546.xyz
 a.hbweb.icu
 bins.deutschland-zahlung.eu
+torrents.st.narxz.dpdns.org

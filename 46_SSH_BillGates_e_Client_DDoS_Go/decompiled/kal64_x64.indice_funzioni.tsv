@@ -1,0 +1,16 @@
+indirizzo	righe	nome
+00402f20	360	cmpbody
+004031a0	353	countbody
+00403400	184	memeqbody
+004035a0	317	indexbody
+00403940	281	indexbytebody
+004802e0	17	gogo
+00480320	8	callRet
+00480360	16	gosave_systemstack_switch
+004803c0	177	aeshashbody
+00480940	19	gcWriteBarrier
+00483ee0	74	entry
+004c4940	61	main.cleanFileAndProcess
+004c4aa0	18	main.killProcessByName
+004c4b20	19	main.deleteFile
+004c4ba0	28	main.releaseAndRunWeb3Server

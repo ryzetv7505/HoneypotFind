@@ -63,3 +63,7 @@ Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.p
 | `r2_agent_x86.indice_funzioni.tsv` | 86 KB | indirizzo, righe, nome |
 
 Agente Rust statico strippato: Ghidra non recupera i nomi, quindi l'esportazione completa (compressa `.c.xz`) include anche la libreria standard di Rust. L'indice elenca indirizzo, righe e nome di ogni funzione.
+
+## Variante via Redis (2026-12-19)
+
+`90b7eb0757307aca_redis_fzrd` (638 B, SHA-256 `90b7eb0757307aca812d1991ff1229672d968d214fe796c687d5672913728047`): due righe di cron inserite tramite Redis. La prima notifica il successo a `94[.]183[.]208[.]26:80/hit` (con IP e porta della vittima, scadenza e firma); la seconda scarica ogni minuto `/agent.sh` (con scadenza e firma) dalle porte 443 e 80 dello stesso server, con `wget`, `curl` o `python3`, e lo esegue. È lo stesso C2 di `agent.sh` già documentato qui: **il gruppo usa ora anche Redis come vettore**.

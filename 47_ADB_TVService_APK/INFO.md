@@ -1,0 +1,28 @@
+# 47 — ADB: app Android "tvservice" con payload nativi
+
+Analisi solo statica (2026-12-19): nessun campione eseguito, nessun server contattato.
+
+## Campioni
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `7e94f25b336c8fef_adb_android-prod-3.0.0-979.apk` | 1914027 B | `7e94f25b336c8fef9504cb3318529fc770cbbfd2f199379c3179306894786659` |
+
+## Funzionamento (`com.tvservice.app`)
+
+Permessi: avvio al boot, servizio in primo piano, Internet; dichiara un *device admin* (`Gt`), che rende più difficile disinstallarla.
+
+1. `Aq` (activity) avvia il servizio `Dw` e si chiude; `Fr` lo riavvia a `BOOT_COMPLETED`.
+2. `Dw` mostra una notifica vuota (canale "background sync") e carica la libreria nativa: `files/current.so` se esiste (**aggiornamento scaricato a runtime**), altrimenti `libsysbinder.so`.
+3. Chiama `init(filesDir)` e `run()`; il codice di ritorno "UPDATE_AVAILABLE" chiude il processo per ripartire con la nuova libreria.
+4. Dopo 5 s copia `assets/a3` (ARM) o `assets/a6` (ARM64) in `files/.s` e lo lancia con `setsid nohup .s -w <pid>` provando `su`, `/system/xbin/su`, `/system/bin/su`, `/sbin/su` e infine `/system/bin/sh` (probabile guardiano che tiene vivo il servizio).
+
+I nomi (`su`, percorsi, `tvsvc`, `sysbinder`) sono offuscati con XOR a chiave fissa per array: decodificati.
+
+## IOC
+
+Package `com.tvservice.app`, `libsysbinder.so`, `files/current.so`, `files/.s`, canale di notifica `tv-svc`.
+
+## Limiti
+
+`a3` e `a6` sono impacchettati con un UPX modificato (magic azzerato): ripristinandolo `upx` rifiuta i dati ("compressed data violation"), quindi **il loro contenuto è ignoto**. In `libsysbinder.so` (strippata) stringhe e C2 non sono leggibili; la decompilazione è completa ma senza nomi.

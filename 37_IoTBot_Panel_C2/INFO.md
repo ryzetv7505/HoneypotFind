@@ -53,3 +53,7 @@ Ghidra 11.4.3 (headless, script `script/DecompileFiltered.java`), poi `clean_c.p
 | `iotbot_arm_legacy_960e.indice_funzioni.tsv` | 7 KB | indirizzo, righe, nome |
 
 Client ARM strippati con codice PIC: Ghidra non risolve le stringhe (si vedono come `DAT_… + offset`), quindi c'è l'esportazione completa e l'indice funzioni. Il significato delle funzioni va ricavato incrociando con le stringhe in i derivati locali (non pubblicati).
+
+## Variante del 2026-12-19
+
+`f60d29aadd0e69d1_telnet_arm_legacy` (79.064 B, SHA-256 `f60d29aadd0e69d1182b6fd959d3f721a356c15fce421bcd75c385774b7a78f9`): stessa dimensione, stesso pannello `2[.]26[.]252[.]218` e stessi percorsi `/etc/.nbd` della build `960e…`, ma hash diverso (build ricompilata o con parametri diversi). Decompilata in `decompiled/iotbot_arm_legacy_f60d.c`.

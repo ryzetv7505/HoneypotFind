@@ -171,3 +171,7 @@ Regola in [`../yara/postgresql_xmrig_xor.yar`](../yara/postgresql_xmrig_xor.yar)
 - Non esporre PostgreSQL su Internet; niente autenticazione `trust` e password robuste.
 - Nessun ruolo applicativo con `SUPERUSER` o `pg_execute_server_program`.
 - Monitorare `COPY ... PROGRAM` e il crontab dell'utente `postgres`.
+
+## Decompilazione
+
+Esportazione Ghidra di XMRig decodificato in `decompiled/` (completa compressa `.c.xz` e indice delle funzioni).

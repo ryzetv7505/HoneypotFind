@@ -1,0 +1,25 @@
+# Nuovi sample 2026-12-19 (cartelle 45-49, varianti 25 e 37). Indirizzi difangati.
+
+## SHA-256
+4c84dc529d9462ae25be0140346a777725aa0b1d0f29c4cb4903878048ac8ef5  45_Mirai_SORA_Phantom_ThinkPHP  4c84dc529d9462ae_telnet_phantom.arm7
+855ff47e9c1256e252d2d6a313cd4d4ee2a6ce3339309f8e14986c92ae169cd3  45_Mirai_SORA_Phantom_ThinkPHP  855ff47e9c1256e2_telnet_phantom.arm
+b02337d82c44ed46e5b186bd54cde717be39da81a29fb332090d10a5c444ccb6  46_SSH_BillGates_e_Client_DDoS_Go  b02337d82c44ed46_ssh_kal64
+6fddaa099096c0caee183e4bb95e9fe79003e6ae6dc41d6b1aa3b4aec221bd38  46_SSH_BillGates_e_Client_DDoS_Go  6fddaa099096c0ca_ssh_kswpad
+1e3eb765015fd335cfdcb0ddd020565690b5a2f15a2a62406d750bcb21b6d77b  46_SSH_BillGates_e_Client_DDoS_Go  1e3eb765015fd335_ssh_amd64
+7e94f25b336c8fef9504cb3318529fc770cbbfd2f199379c3179306894786659  47_ADB_TVService_APK  7e94f25b336c8fef_adb_android-prod-3.0.0-979.apk
+8abb2383d8799f9a90f17f457d974689211f6dcf4dacfdd61eba38b327891721  48_HTTP_Kworkerd_Loader  8abb2383d8799f9a_http_kworkerd-rcu
+573ef7cb6fe197058c3c838f2c332c6e3fb51ef3ceebfc476f0d7d0682e3dff3  48_HTTP_Kworkerd_Loader  573ef7cb6fe19705_http_xoew.sh
+66857e715df0cec60beab4d1d08105b3d83d3fb7d9ca2a6117e76571bf7cde2f  49_Redis_XMRig_Relay  66857e715df0cec6_redis_s_802259487.sh
+951918811ba3b77adf2053499b7cc443725bbef88452cd40457e0476513cd41d  49_Redis_XMRig_Relay  951918811ba3b77a_redis_xm64
+f60d29aadd0e69d1182b6fd959d3f721a356c15fce421bcd75c385774b7a78f9  37_IoTBot_Panel_C2  f60d29aadd0e69d1_telnet_arm_legacy
+90b7eb0757307aca812d1991ff1229672d968d214fe796c687d5672913728047  25_Docker_R2_Agent  90b7eb0757307aca_redis_fzrd
+
+## Reti
+64[.]118[.]145[.]54  loader  45_Mirai_SORA_Phantom_ThinkPHP
+198[.]44[.]5[.]198  staging|mining_pool  49_Redis_XMRig_Relay
+torrents[.]st[.]narxz[.]dpdns[.]org  staging  48_HTTP_Kworkerd_Loader
+94[.]183[.]208[.]26  c2  25 (gia noto)
+2[.]26[.]252[.]218  c2  37 (gia noto)
+
+## Wallet XMR
+82qGcHrT9J4SPRwYpyzfmNRwp1XRzQMXPctm9Bd8m1eSV25D1KUYmuc7evuFCSL8ZUN95w4mdkYbbBh6A652pdNu6joarpC  49

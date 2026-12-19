@@ -52,6 +52,11 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `42_Redis_Cron_Loader_Varianti/` | **Redis: cron `/dev/tcp` `GET /linux` (varianti), probe Lua** | `8.134.178[.]145:7968` |
 | `43_SSH_Pi_Bash_IRC_Bot/` | **SSH: worm bash per Raspberry Pi con bot IRC firmato** | `#biret` (Undernet) |
 | `44_PasteSh_Pagine_Cifrate/` | **PostgreSQL: pagine paste.sh con blob CryptoJS** | `paste[.]sh` |
+| `45_Mirai_SORA_Phantom_ThinkPHP/` | **Mirai "SORA" (phantom) con scanner ThinkPHP** | `64.118.145[.]54` |
+| `46_SSH_BillGates_e_Client_DDoS_Go/` | **BillGates, installatore Go e client DDoS "GGGG"** | — |
+| `47_ADB_TVService_APK/` | **App Android `com.tvservice.app` con payload nativi** | — |
+| `48_HTTP_Kworkerd_Loader/` | **Loader `kworkerd` multi-architettura** | `torrents.st.narxz.dpdns[.]org:43963` |
+| `49_Redis_XMRig_Relay/` | **Redis: XMRig con relay sulla 443** | `198.44.5[.]198` |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

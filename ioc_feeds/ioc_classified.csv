@@ -145,3 +145,6 @@ a.hbweb.icu,domain,staging,33_Redis_RedisRaider,2026-12-15T00:00Z,port 8080 /upl
 102.135.110.39,ipv4,c2|staging,40_MIPS_Bot_Persistente_e_Mozi_UPX,2026-12-18T00:00Z,Indirizzo incorporato nel bot MIPS
 130.12.183.210,ipv4,loader,35_Mirai_Rhex_e_Gpon_Jaws,2026-12-18T00:00Z,Loader Mirai con scanner GPON/Huawei/JAWS
 bins.deutschland-zahlung.eu,domain,c2,43_SSH_Pi_Bash_IRC_Bot,2026-12-18T00:00Z,Reindirizzato a 127.0.0.1 dal malware stesso
+64.118.145.54,ipv4,loader,45_Mirai_SORA_Phantom_ThinkPHP,2026-12-19T00:00Z,Scanner ThinkPHP scarica /wget
+198.44.5.198,ipv4,staging|mining_pool,49_Redis_XMRig_Relay,2026-12-19T00:00Z,Download xm64 e relay XMR su 443
+torrents.st.narxz.dpdns.org,domain,staging,48_HTTP_Kworkerd_Loader,2026-12-19T00:00Z,Porta 43963 /assets/kworkerd-*

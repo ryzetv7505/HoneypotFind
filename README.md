@@ -78,6 +78,11 @@ flowchart LR
 | [`42_Redis_Cron_Loader_Varianti/`](42_Redis_Cron_Loader_Varianti) | **Redis cron `/dev/tcp` `GET /linux` variants + Lua probe** | Redis `:6379` | Docs, YARA, IOCs |
 | [`43_SSH_Pi_Bash_IRC_Bot/`](43_SSH_Pi_Bash_IRC_Bot) | **SSH bash worm for Raspberry Pi + signed IRC bot** | SSH | Docs, YARA, IOCs |
 | [`44_PasteSh_Pagine_Cifrate/`](44_PasteSh_Pagine_Cifrate) | **PostgreSQL: paste.sh pages with CryptoJS blob** | PostgreSQL `:5432` | Docs, YARA, IOCs |
+| [`45_Mirai_SORA_Phantom_ThinkPHP/`](45_Mirai_SORA_Phantom_ThinkPHP) | **Mirai `SORA` (phantom) + ThinkPHP RCE scanner** | Telnet | Docs, YARA, IOCs |
+| [`46_SSH_BillGates_e_Client_DDoS_Go/`](46_SSH_BillGates_e_Client_DDoS_Go) | **BillGates + Go installer + Go DDoS client (SOCKS5)** | SSH | Docs, YARA, IOCs |
+| [`47_ADB_TVService_APK/`](47_ADB_TVService_APK) | **Android `com.tvservice.app` TV-box implant** | ADB | Docs, YARA, IOCs |
+| [`48_HTTP_Kworkerd_Loader/`](48_HTTP_Kworkerd_Loader) | **Multi-arch `kworkerd` loader** | HTTP | Docs, YARA, IOCs |
+| [`49_Redis_XMRig_Relay/`](49_Redis_XMRig_Relay) | **Redis XMRig launcher + relay on 443** | Redis | Docs, YARA, IOCs |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
