@@ -25,3 +25,13 @@ Hash nella tabella sopra; host `paste[.]sh`.
 ## Limiti
 
 Payload cifrato non recuperabile; la pagina non contiene altro codice malevolo (solo script CryptoJS con hash di integrità).
+
+## Variante 2026-12-21
+
+Quarta copia di una pagina **paste.sh** (`<title>paste.sh · encrypted pastebin</title>`) catturata dal servizio PostgreSQL:
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `8e91aa90f764a637_postgresql_psg2` | 34066 B | `8e91aa90f764a6371f2a3d0b77de572339b444124cdcde14215232d0466144d6` |
+
+Stesso schema delle altre: la pagina non contiene codice malevolo e il testo incollato è cifrato (non recuperabile). Segnala che l'attaccante continua a pubblicare lo script su paste.sh.

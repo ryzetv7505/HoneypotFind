@@ -3,6 +3,7 @@
 | File | Formato | Uso consigliato |
 |---|---|---|
 | [ioc_classified.csv](ioc_classified.csv) | CSV | **Consigliato per SIEM/SOAR:** separa `c2`, `staging`, `scan_source`, `mining_pool`, `egress_check` |
+| [2026-12-21_nuovi_sample_50-55.txt](2026-12-21_nuovi_sample_50-55.txt) | TXT (datato) | Snapshot cartelle 50–55 e varianti 44/47/48 (`2026-12-21`) |
 | [2026-12-19_nuovi_sample_45-49.txt](2026-12-19_nuovi_sample_45-49.txt) | TXT (datato) | Snapshot cartelle 45–49 e varianti 25/37 (`2026-12-19`) |
 | [2026-12-18_nuovi_sample_35-44.txt](2026-12-18_nuovi_sample_35-44.txt) | TXT (datato) | Snapshot cartelle 35–44 (`2026-12-17/18`): hash, IP, wallet; servizi legittimi usati come canale indicati come tali |
 | [2026-12-15_angel_hiroshima_redis.txt](2026-12-15_angel_hiroshima_redis.txt) | TXT (datato) | Snapshot agente `angel`, Mirai Hiroshima, Mirai ARM7, RedisRaider-like, aggiornamenti 04/11/22/23/25 (`2026-12-15`) |

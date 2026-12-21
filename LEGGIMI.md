@@ -57,6 +57,12 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `47_ADB_TVService_APK/` | **App Android `com.tvservice.app` con payload nativi** | — |
 | `48_HTTP_Kworkerd_Loader/` | **Loader `kworkerd` multi-architettura** | `torrents.st.narxz.dpdns[.]org:43963` |
 | `49_Redis_XMRig_Relay/` | **Redis: XMRig con relay sulla 443** | `198.44.5[.]198` |
+| `50_Mirai_Operatore_2-26-145-136/` | **Mirai "S" multi-architettura con installatore e watchdog cron** | `2[.]26[.]145[.]136` |
+| `51_ADB_wj0s_Network_Dispatch/` | **Bot "wj0s" con C2 cifrato e persistenza "network-dispatch"** | `217[.]216[.]234[.]216` |
+| `52_Docker_SORA_Loader/` | **Downloader "SORA" (Docker)** | `104[.]105[.]201[.]89` |
+| `53_ADB_Akuma_Loader/` | **Loader "akuma" per Android e Linux** | `176[.]97[.]212[.]100:24381` |
+| `54_SSH_GF_Agent_GoFlood/` | **Agente DDoS Go "GF" (goflood-node) con credenziali mTLS** | — |
+| `55_Redis_Modulo_e_PoC_Zipmap/` | **Redis: modulo scaricatore e zipmap malformata** | `94.183.208[.]26` |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

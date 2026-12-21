@@ -26,3 +26,11 @@ Package `com.tvservice.app`, `libsysbinder.so`, `files/current.so`, `files/.s`, 
 ## Limiti
 
 `a3` e `a6` sono impacchettati con un UPX modificato (magic azzerato): ripristinandolo `upx` rifiuta i dati ("compressed data violation"), quindi **il loro contenuto è ignoto**. In `libsysbinder.so` (strippata) stringhe e C2 non sono leggibili; la decompilazione è completa ma senza nomi.
+
+## Variante `verified.apk` (2026-12-21)
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `9e327adf533746c0_adb_verified.apk` | 1914027 B | `9e327adf533746c0914376f30b665d39365f0d7e576d86679a786022b73b81dc` |
+
+Stesso pacchetto `com.tvservice.app`: `assets/a3`, `assets/a6`, le due `libsysbinder.so` e il `AndroidManifest.xml` sono **identici** alla versione `3.0.0-979`. Cambia solo il codice Java (`Aq`, `Dw`, `Fr`): aggiunge il ripiego `startService`/`Notification.Builder` per Android precedente alla 8 (SDK < 26), cioè estende la compatibilità a TV box più vecchi. File modificati in `decompiled/java_variante_verified/`.

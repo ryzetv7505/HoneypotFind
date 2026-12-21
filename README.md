@@ -83,6 +83,12 @@ flowchart LR
 | [`47_ADB_TVService_APK/`](47_ADB_TVService_APK) | **Android `com.tvservice.app` TV-box implant** | ADB | Docs, YARA, IOCs |
 | [`48_HTTP_Kworkerd_Loader/`](48_HTTP_Kworkerd_Loader) | **Multi-arch `kworkerd` loader** | HTTP | Docs, YARA, IOCs |
 | [`49_Redis_XMRig_Relay/`](49_Redis_XMRig_Relay) | **Redis XMRig launcher + relay on 443** | Redis | Docs, YARA, IOCs |
+| [`50_Mirai_Operatore_2-26-145-136/`](50_Mirai_Operatore_2-26-145-136) | **Mirai `S` multi-arch bot + cron watchdog installer** | HTTP | Docs, YARA, IOCs |
+| [`51_ADB_wj0s_Network_Dispatch/`](51_ADB_wj0s_Network_Dispatch) | **`wj0s` bot: encrypted C2, `network-dispatch` persistence** | ADB | Docs, YARA, IOCs |
+| [`52_Docker_SORA_Loader/`](52_Docker_SORA_Loader) | **Docker `SORA` in-memory downloader** | Docker | Docs, YARA, IOCs |
+| [`53_ADB_Akuma_Loader/`](53_ADB_Akuma_Loader) | **`akuma` Android/Linux loader** | ADB | Docs, YARA, IOCs |
+| [`54_SSH_GF_Agent_GoFlood/`](54_SSH_GF_Agent_GoFlood) | **Go `GF` DDoS agent (goflood-node) with mTLS credentials** | SSH | Docs, YARA, IOCs |
+| [`55_Redis_Modulo_e_PoC_Zipmap/`](55_Redis_Modulo_e_PoC_Zipmap) | **Redis downloader module + malformed zipmap** | Redis | Docs, YARA, IOCs |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
