@@ -51,7 +51,22 @@ Il nome `db0fa4b8db0333367e9bda3ab68b8042` è nel percorso del server e identifi
 
 ## 6. Limiti
 
-Nessun C2 o dominio è stato estratto: la configurazione è cifrata come in Mirai e **non è stata decifrata**. Non è stata fatta decompilazione. L'elenco dei dispositivi bersaglio è dedotto dalle richieste, non verificato su hardware reale.
+Il ruolo di `bot[.]nulling[.]io` (sezione 7) è dedotto dalla posizione nella tabella e **non è verificato**. L'elenco dei dispositivi bersaglio è dedotto dalle richieste, non verificato su hardware reale.
+
+## 7. Configurazione decifrata (aggiornamento 2026-12-21)
+
+La tabella dei due file spacchettati è cifrata con XOR a 1 byte, chiave `0x04`. Il contenuto è lo stesso nelle due build:
+
+| Offset `.arm` | Offset `.arm7` | Stringa decifrata |
+|---|---|---|
+| `0x1a7ac` | `0x1efec` | `bot[.]nulling[.]io` |
+| `0x1a820` | `0x1f060` | `qtxbot` |
+| `0x1a86c` | `0x1f0ac` | `hakai` |
+| `0x1a89c` | `0x1f0dc` | `/bin/busybox UNSTABLE` |
+| `0x1a8b4` | `0x1f0f4` | `UNSTABLE: applet not found` |
+| `0x1a9b4` | `0x1f1f4` | `TSource Engine Query` |
+
+`bot[.]nulling[.]io` è la prima voce, dove Mirai tiene di solito il dominio del C2. Le stringhe `UNSTABLE` e `qtxbot` compaiono anche nella tabella del campione `b17f3e2d85ea2fbc` in [35](../35_Mirai_Rhex_e_Gpon_Jaws/), con la stessa chiave: indizio di codice comune, non prova dello stesso operatore.
 
 ## Decompilazione
 

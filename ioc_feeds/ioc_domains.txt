@@ -31,3 +31,4 @@ sock-server.132546.xyz
 a.hbweb.icu
 bins.deutschland-zahlung.eu
 torrents.st.narxz.dpdns.org
+firmwareota.duckdns.org

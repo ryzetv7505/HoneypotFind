@@ -13,3 +13,21 @@
 
 ## File in quarantena (`chmod 400`, mai eseguire)
 - `web29c_4cad28af.elf` (`341,212 B`, ELF 32-bit ARM EABI4, static, stripped)
+
+## Aggiornamento 2026-12-21: configurazione estratta
+Analisi solo statica: nessun campione eseguito, nessun server contattato.
+
+**Stringhe in chiaro.** A `0x4da2c`, tra i nomi `FW_CNC_HOSTS` e `FW_RESPAWN`, il binario contiene l'elenco `77[.]239[.]124[.]166,firmwareota[.]duckdns[.]org`: il secondo C2 non era documentato.
+
+**Tabella in stile Mirai**, cifrata con XOR a 1 byte, chiave `0x3a` (il NUL finale non è cifrato):
+
+| Offset | Stringa decifrata |
+|---|---|
+| `0x4fa28` | `boats[.]dogmuncher[.]xyz` |
+| `0x4fa64` | `TSource Engine Query` |
+| `0x4fa7c` | `/proc/` |
+| `0x4fa84` | `/exe` |
+| `0x4fa8c` | `/fd` |
+| `0x4fa90` | `45[.]156[.]87[.]102` |
+
+**Limite:** il ruolo di `boats[.]dogmuncher[.]xyz` e `45[.]156[.]87[.]102` non è verificato (C2, loader o residuo di un'altra build).

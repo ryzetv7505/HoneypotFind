@@ -43,9 +43,18 @@ Funzioni (nomi originali): attacchi `attack_tcp_syn`, `attack_tcp_ack`, `attack_
 
 x86-64 statico strippato; stessa tabella (C2 `2[.]26[.]145[.]136`, `TSource Engine Query`, watchdog) e stringhe `/var/Sofia` (percorso dei DVR XiongMai) e `Hello, World!`. Sembra una build più vecchia/ridotta del bot.
 
+## Loader nella build PowerPC (aggiornamento 2026-12-21)
+
+Solo `.Sppc` (`12446f4447a0ed55`) contiene in chiaro due exploit che scaricano da un altro server, `147[.]28[.]134[.]21`:
+
+- **Huawei HG532** (`0x7bef7`, `POST /ctrlt/DeviceUpgrade_1`): scarica `/.Smips` in `/tmp/.slax` e lo avvia con argomento `huawei`;
+- **NVR** (`0x7c236`, `GET /upgrade_handle.php?cmd=…`, porta 5000): scarica `/.Sarm7` e lo avvia con argomento `nvr`.
+
+Le altre build non contengono questo indirizzo. Per questa build non vale quindi la conclusione "solo per attacchi" riportata sopra: include codice di diffusione, ma non è verificato che venga richiamato.
+
 ## IOC
 
-`2[.]26[.]145[.]136` (staging HTTP, C2); file `.m`, `.mp`, `.mid`, `/tmp/.mid`; cron `…/mv`. Lo stesso blocco `2.26.0.0/16` ospita il pannello di IoTBot in cartella 37 (`2[.]26[.]252[.]218`): osservazione, non prova di un legame.
+`2[.]26[.]145[.]136` (staging HTTP, C2); `147[.]28[.]134[.]21` (loader degli exploit, solo `.Sppc`); file `.m`, `.mp`, `.mid`, `/tmp/.mid`; cron `…/mv`. Lo stesso blocco `2.26.0.0/16` ospita il pannello di IoTBot in cartella 37 (`2[.]26[.]252[.]218`): osservazione, non prova di un legame.
 
 ## Limiti
 

@@ -154,3 +154,8 @@ torrents.st.narxz.dpdns.org,domain,staging,48_HTTP_Kworkerd_Loader,2026-12-19T00
 176.97.212.100,ipv4,staging,53_ADB_Akuma_Loader,2026-12-21T00:00Z,Porta 24381 /bins/akuma.* e adb.sh
 104.105.201.89,ipv4,staging,52_Docker_SORA_Loader,2026-12-21T00:00Z,Base predefinita del loader SORA
 94.183.208.26,ipv4,staging|c2,55_Redis_Modulo_e_PoC_Zipmap,2026-12-21T00:00Z,Modulo Redis scarica /pwn_raw_x86_64 (porte 9000,443); gia in 25
+firmwareota.duckdns.org,domain,c2,07_Web29c_Botnet,2026-12-21T00:00Z,In chiaro accanto a FW_CNC_HOSTS; sample 4cad28af catturato 2026-12-04
+147.28.134.21,ipv4,staging,50_Mirai_Operatore_2-26-145-136,2026-12-21T00:00Z,Loader /.Smips e /.Sarm7 negli exploit Huawei e NVR; solo build .Sppc
+boats.dogmuncher.xyz,domain,unverified,07_Web29c_Botnet,2026-12-21T00:00Z,Tabella XOR 0x3a; ruolo non verificato
+45.156.87.102,ipv4,unverified,07_Web29c_Botnet,2026-12-21T00:00Z,Tabella XOR 0x3a; ruolo non verificato
+bot.nulling.io,domain,unverified,31_Hiroshima_Mirai_UPX,2026-12-21T00:00Z,Prima voce della tabella XOR 0x04; probabile C2
