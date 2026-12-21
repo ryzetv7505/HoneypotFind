@@ -84,3 +84,6 @@ SHA-256 Agent    59:F9:2A:71:AE:47:F6:41:82:70:33:77:37:21:49:1C:E8:BA:D0:27:8C:
 
 ## Domini esca nel bot wj0s (NON blocklist)
 cdn-edge-updates[.]hostcloud-eu[.]net, api-relay-3[.]metrics-collector[.]io, sync[.]softwaremirror[.]workers[.]dev
+
+## Certificato di firma APK tvservice (cartella 47)
+SHA-256  3376f872e722c04d3171414ac4eda4fe3ed07b1b6a4cb9eade18b1eac7f3a5c9  (CN=John Doe, seriale EC1940509384B4B2)

@@ -34,3 +34,16 @@ Package `com.tvservice.app`, `libsysbinder.so`, `files/current.so`, `files/.s`, 
 | `9e327adf533746c0_adb_verified.apk` | 1914027 B | `9e327adf533746c0914376f30b665d39365f0d7e576d86679a786022b73b81dc` |
 
 Stesso pacchetto `com.tvservice.app`: `assets/a3`, `assets/a6`, le due `libsysbinder.so` e il `AndroidManifest.xml` sono **identici** alla versione `3.0.0-979`. Cambia solo il codice Java (`Aq`, `Dw`, `Fr`): aggiunge il ripiego `startService`/`Notification.Builder` per Android precedente alla 8 (SDK < 26), cioè estende la compatibilità a TV box più vecchi. File modificati in `decompiled/java_variante_verified/`.
+
+## Firma dell'APK (verificata con REA 7.2.0, 2026-12-21)
+
+Le due APK della famiglia (`7e94f25b…`, versione 3.0.0-979, e `9e327adf…`, `verified.apk`) sono firmate con **lo stesso certificato** (schemi v2 e v3; assente v1; i digest dichiarati corrispondono al file):
+
+| Campo | Valore |
+|---|---|
+| Soggetto = emittente | `C=US, ST=Unknown, L=Unknown, O=Unknown, OU=Unknown, CN=John Doe` (autofirmato, tipico di un keystore generato con valori predefiniti) |
+| Seriale | `EC1940509384B4B2` |
+| Validità | 2026-10-26 → 2054-03-13 |
+| SHA-256 del certificato | `3376f872e722c04d3171414ac4eda4fe3ed07b1b6a4cb9eade18b1eac7f3a5c9` |
+
+Questo lega le due versioni allo stesso keystore (stesso autore o stessa pipeline di build), oltre ai payload identici. L'impronta può servire per cercare altre APK dello stesso gruppo.
