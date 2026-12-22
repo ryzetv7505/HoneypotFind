@@ -57,3 +57,18 @@ Client ARM strippati con codice PIC: Ghidra non risolve le stringhe (si vedono c
 ## Variante del 2026-12-19
 
 `f60d29aadd0e69d1_telnet_arm_legacy` (79.064 B, SHA-256 `f60d29aadd0e69d1182b6fd959d3f721a356c15fce421bcd75c385774b7a78f9`): stessa dimensione, stesso pannello `2[.]26[.]252[.]218` e stessi percorsi `/etc/.nbd` della build `960e…`, ma hash diverso (build ricompilata o con parametri diversi). Decompilata in `decompiled/iotbot_arm_legacy_f60d.c`.
+
+## Aggiornamento 2026-12-22: altre due build del client `arm_legacy`
+Analisi solo statica (2026-12-22): nessun campione eseguito, nessun server contattato.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `e08568c6c15eba0d_telnet_arm_legacy` | 79064 B | `e08568c6c15eba0d64d20ff483f4a1f53b708efb8fea52c75f71d7efe73eaf87` |
+| `f68eaa8d76e3fffd_telnet_arm_legacy` | 83160 B | `f68eaa8d76e3fffd7f0d87fc6dbc46ab89fc4494546a47b9f0b9db0fee7373e6` |
+
+Entrambe sono ARM EABI5 statiche e strippate come le precedenti e contengono ancora il pannello/C2 `2[.]26[.]252[.]218`.
+
+- `e08568c6…` (79.064 B): stessa dimensione di `960e540f…` ma contenuto diverso (ricompilazione).
+- `f68eaa8d…` (83.160 B): rispetto a `f60d29aa…` (79.064 B) **non** contiene più il messaggio `c2 inbound disconnect stage=header reason=heartbeat-limit …` e aggiunge il metodo di attacco `"method":"udpbypass"`. Le altre stringhe coincidono, quindi è l'evoluzione dello stesso client.
+
+Non sono state decompilate: le differenze sono state ricavate dal confronto delle stringhe.

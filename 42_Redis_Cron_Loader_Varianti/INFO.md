@@ -35,3 +35,14 @@ Tarball statico x64 firmato dal buildbot ufficiale (data 2024-11-03). Il binario
 ## Limiti
 
 L'argomento Base64 è cifrato; il binario scaricato non è stato catturato.
+
+## Aggiornamento 2026-12-22: nuova variante con server `124[.]156[.]219[.]53:6550`
+Analisi solo statica (2026-12-22): nessun campione eseguito, nessun server contattato.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `0a71fcb42ddfe44b_redis_x.sh` | 1008 B | `0a71fcb42ddfe44b07c45d95557a98a1ac846fa88a2bcf2d51e72d2b5aadd5dd` |
+
+Stessa riga cron già descritta sopra (`\n` letterali + `* * * * *`): se il processo `6j36TlY32k` non esiste, apre `/dev/tcp/124[.]156[.]219[.]53/6550`, invia `GET /linux`, salva in `/tmp/6j36TlY32k`, `chmod +x` e lo avvia con un argomento codificato di ~800 caratteri (non decodificato e non riportato). Il server `124[.]156[.]219[.]53` è nuovo per l'archivio; il file `/linux` non è stato catturato. Riga normalizzata in `decompiled/redis_x_124-156-219-53_riga_normalizzata.txt`.
+
+IOC: `124[.]156[.]219[.]53:6550`; file `/tmp/6j36TlY32k`.

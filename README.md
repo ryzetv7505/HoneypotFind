@@ -89,6 +89,9 @@ flowchart LR
 | [`53_ADB_Akuma_Loader/`](53_ADB_Akuma_Loader) | **`akuma` Android/Linux loader** | ADB | Docs, YARA, IOCs |
 | [`54_SSH_GF_Agent_GoFlood/`](54_SSH_GF_Agent_GoFlood) | **Go `GF` DDoS agent (goflood-node) with mTLS credentials** | SSH | Docs, YARA, IOCs |
 | [`55_Redis_Modulo_e_PoC_Zipmap/`](55_Redis_Modulo_e_PoC_Zipmap) | **Redis downloader module + malformed zipmap** | Redis | Docs, YARA, IOCs |
+| [`56_YBot_YokaiNet_ARM/`](56_YBot_YokaiNet_ARM) | **YBot / YokaiNet ARM bot: multi-exploit scanner, rival killer** | HTTP / UPnP | Docs, YARA, IOCs |
+| [`57_Redis_Sonde_Hui/`](57_Redis_Sonde_Hui) | **Redis malformed-data probes (`redis_hui_*`, 52 files)** | Redis | Docs, YARA |
+| [`58_Beacon_ok_cb_canary/`](58_Beacon_ok_cb_canary) | **Tiny `ok` / `cb` / `canary` beacons** | HTTP / Docker | Docs |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---

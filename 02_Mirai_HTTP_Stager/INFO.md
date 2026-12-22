@@ -37,3 +37,19 @@ hxxps://youtu[.]be/3gOHvDP_vCs?sexybot
 - Non è un download né fa parte dell'ELF: i blocchi `echo` ricostruiscono da soli gli `856` byte di `stager_arm.elf` (stesso SHA-256, ricostruito il `2026-12-08 21:16 UTC`).
 - È una firma utile per riconoscere il loader nei log Telnet. `youtu.be` è un servizio legittimo: **non** va messo in blocklist.
 - Il `2026-12-08` il sensore ha provato a scaricare `/armv7l` e `/i586` da `82.39.155[.]169`: timeout.
+
+## Aggiornamento 2026-12-22: cinque stager `.d` per altre architetture e una nuova pagina YouTube
+Analisi solo statica (2026-12-22): nessun campione eseguito, nessun server contattato.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `243e2c9fad71045d_.d` | 1584 B | `243e2c9fad71045dd0bcc48493fe019f5ac2d07fdde8b38e6706aaa2a229d4b2` |
+| `4b5c4977328a0702_.d` | 1048 B | `4b5c4977328a070240fb8173604538b4d93ea44d7a9a12fc23b3daba5d2669eb` |
+| `867d2a032befc38e_.d` | 1632 B | `867d2a032befc38edd8f38a67635011c586d4a21eacf29fe0ce9bc17edbee028` |
+| `b28ba2fa2db4bd3d_.d` | 1044 B | `b28ba2fa2db4bd3dd1743568144e92b229b6dde9ab23e82086ac9d79ae2d2235` |
+| `c7ec2097970b5198_.d` | 1144 B | `c7ec2097970b5198fdcfaea3f81e7736e1136d95f0281c36c5055bf560493d25` |
+| `17e488f31a76465d_telnet_3gOHvDP_vCs` | 1357137 B | `17e488f31a76465d2f0d3d181f5f5df7b75187aa93944f03711d09cdf24b926f` |
+
+**Stager `.d`** (circa 1 KB, file chiamato `.d` sul sensore): ELF minimi per MIPS big endian (`243e2c9f…`), PowerPC (`4b5c4977…`), MIPS little endian (`867d2a03…`), SPARC (`b28ba2fa…`) e ARM EABI4 (`c7ec2097…`). Tutti fanno la stessa cosa: aprono una connessione TCP a `82[.]39[.]155[.]169:80` (indirizzo ricavato dalle costanti `82, 39, 155, 169` del codice decompilato), inviano `GET /<architettura> HTTP/1.0` (`/mips`, `/powerpc`, `/mipsel`, `/sparc`, `/armv5l`), saltano le intestazioni fino a `\r\n\r\n` e scrivono il corpo su standard output. Sono la versione per architetture rare dello stager già descritto sopra (`stager_arm.elf`, `stager_x86.elf`), con lo stesso server `82[.]39[.]155[.]169`. Il file scaricato dal server non è stato catturato. Decompilato in `decompiled/stub_d_*.c`.
+
+**`telnet_3gOHvDP_vCs`** (1.357.137 B): ancora la pagina HTML di YouTube (lingua `it-IT`, titolo ` - YouTube`) già vista nelle altre tre copie: non è malware.

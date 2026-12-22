@@ -1,0 +1,12 @@
+# Struttura delle 52 sonde `redis_hui_*` (256 B ciascuna)
+
+Tipo 1 (26 file): `00 10 00 ff ff ff ff 03` + 248 byte uguali alla lettera A–Z
+Tipo 2 (26 file): `00 00 10 00 00 00 10 00 03` + 247 byte uguali alla lettera A–Z
+
+tipo 1: 26 file, tipo 2: 26 file; le lettere coprono A-Z in entrambi: True
+
+Esempio (primi 48 byte):
+  0af4d4e50d0154a7_redis_hui_H.bin
+  00 10 00 ff ff ff ff 03 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48 48
+  0411416ffbdde996_redis_hui_T.bin
+  00 00 10 00 00 00 10 00 03 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54 54

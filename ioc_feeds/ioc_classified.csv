@@ -159,3 +159,5 @@ firmwareota.duckdns.org,domain,c2,07_Web29c_Botnet,2026-12-21T00:00Z,In chiaro a
 boats.dogmuncher.xyz,domain,unverified,07_Web29c_Botnet,2026-12-21T00:00Z,Tabella XOR 0x3a; ruolo non verificato
 45.156.87.102,ipv4,unverified,07_Web29c_Botnet,2026-12-21T00:00Z,Tabella XOR 0x3a; ruolo non verificato
 bot.nulling.io,domain,unverified,31_Hiroshima_Mirai_UPX,2026-12-21T00:00Z,Prima voce della tabella XOR 0x04; probabile C2
+net.zongkun.cc,domain,payload,56_YBot_YokaiNet_ARM,2026-12-22T00:00Z,Host dei payload scaricati dagli exploit di YBot (percorsi casuali YkNet.*)
+124.156.219.53,ipv4,staging,42_Redis_Cron_Loader_Varianti,2026-12-22T00:00Z,Riga cron /dev/tcp porta 6550 GET /linux

@@ -63,6 +63,9 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `53_ADB_Akuma_Loader/` | **Loader "akuma" per Android e Linux** | `176[.]97[.]212[.]100:24381` |
 | `54_SSH_GF_Agent_GoFlood/` | **Agente DDoS Go "GF" (goflood-node) con credenziali mTLS** | — |
 | `55_Redis_Modulo_e_PoC_Zipmap/` | **Redis: modulo scaricatore e zipmap malformata** | `94.183.208[.]26` |
+| `56_YBot_YokaiNet_ARM/` | **Bot ARM "YBot/YokaiNet": scanner multi-exploit e killer** | `net[.]zongkun[.]cc` |
+| `57_Redis_Sonde_Hui/` | **Redis: 52 sonde con dati anomali (`redis_hui_*`)** | — |
+| `58_Beacon_ok_cb_canary/` | **Beacon minimi `ok` / `cb` / `canary`** | — |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

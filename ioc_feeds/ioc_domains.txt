@@ -32,3 +32,4 @@ a.hbweb.icu
 bins.deutschland-zahlung.eu
 torrents.st.narxz.dpdns.org
 firmwareota.duckdns.org
+net.zongkun.cc

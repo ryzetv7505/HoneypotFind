@@ -59,3 +59,32 @@ Le altre build non contengono questo indirizzo. Per questa build non vale quindi
 ## Limiti
 
 Porta e protocollo del C2 non verificati nel binario (la porta 118 viene dal commento dello script). Le 8 build sono decompilate in `decompiled/`.
+
+## Aggiornamento 2026-12-22: build `.S*` ridotte e nuove versioni degli installatori
+Analisi solo statica (2026-12-22): nessun campione eseguito, nessun server contattato.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `02706688aa868fd0_http_.Smipsel` | 88524 B | `02706688aa868fd0507e49b7adca2e6f2516d08c739b2188257062e540565e84` |
+| `06866aa6a423b81f_http_.Sarmhf` | 62608 B | `06866aa6a423b81f8a8d2dad9042d622b91105c1d47c94b00f15291cf40124d7` |
+| `2236c893c7294964_http_.Sarm` | 62604 B | `2236c893c72949649d159775e20c86a541c15a913b348f993aae7d788aa5b2b8` |
+| `3ea1af79d6b7e7bc_http_.Sarm64` | 58616 B | `3ea1af79d6b7e7bc6efc70b09b7770cbd974740627b60e14b21461871a222bd7` |
+| `a70da7ed71a7c583_http_.Sx86_64` | 66864 B | `a70da7ed71a7c58363ccd80a94b8a594aa578780d8874373b942f895fec83dd6` |
+| `f8c982bc9db31be0_http_.Smips` | 88460 B | `f8c982bc9db31be0a597bc9fced68be0a6680498700f8602ff3813ed6b3d736f` |
+| `0b304cc3338bf5fb_http_mv` | 3268 B | `0b304cc3338bf5fbfbb62cad3a31890d8cffa757bc668a13ebf9e6d7fe4e8fa3` |
+| `ad6b9905dee86004_http_mv` | 2557 B | `ad6b9905dee86004babf419c60ad1b3c2826fb23a88b527053af0026c0ea50a2` |
+| `210c31b27795cc33_http_nomp` | 3384 B | `210c31b27795cc33ec6f712808d03bf2d4d1da77b327c4e291aa521338dc11f3` |
+| `dd29e3796cb27f1d_http_nomp` | 3384 B | `dd29e3796cb27f1d795504a179aeb2873c35c9b6b226621b9e4cf8ffd0138f6e` |
+| `597b8083ceaa0c32_http_multi` | 616 B | `597b8083ceaa0c329ce4aa7c00b526e3fe0f4ea46f6ea057eabde604304c39e7` |
+
+**Build `.S*` ridotte (6 file, 58–88 KB).** Le versioni precedenti pesavano 500–800 KB. Queste sono ELF strippati (ARM, ARM64, armhf, MIPS big e little endian, x86-64) molto più piccoli, con la stessa tabella cifrata (XOR `0x04`): decodificata dal file intero risulta `2[.]26[.]145[.]136` e `TSource Engine Query` in tutte e sei. Le stringhe in chiaro mostrano gli stessi vettori della build maggiore: SOAP Huawei (`/ctrlt/DeviceUpgrade_1`, `wget -g 2[.]26[.]145[.]136 -l /tmp/.slax -r /.Shw`) e `upgrade_handle.php` per NVR (`/.Snvr`), con la cartella `/var/Sofia` (DVR XiongMai). Non sono state decompilate.
+
+**Script.**
+
+| Script | Differenza principale |
+|---|---|
+| `http_multi` (616 B) | script minimo: sceglie `.Sx86_64`, `.Sx86`, `.Sarm64`, `.Sarmhf`, `.Sarm`, `.Smipsel`, `.Smips` o `.Sppc` da `uname -m`, scarica `…/m/<file>?h=9701224` in `/tmp/.m` con `wget`, `busybox wget` o `curl` e lo avvia con argomento `m9701224` |
+| `http_mv` (3.268 e 2.557 B) | installatore con watchdog cron: cerca una cartella scrivibile (`/tmp`, `/var/tmp`, `/dev/shm`, `/run`, `/mnt`, `/home`), salva l'ID in `.mid`, esce se un processo `/var/Sofia*` è già attivo (salvo `FORCE`) e si registra in crontab; versione da 3.268 B con rilevamento CPU da `/proc/cpuinfo` e più architetture |
+| `http_nomp` (3.384 B, due copie con ID diverso) | stessa logica con `FORCE=1` impostato nello script: **termina** i processi con nome `/var/Sofia*` e reinstalla invece di uscire; ID `89728880631696` e `89728880623696` (le copie differiscono solo per l'ID) |
+
+Il server di distribuzione è sempre `2[.]26[.]145[.]136`. Nessun IOC nuovo.
