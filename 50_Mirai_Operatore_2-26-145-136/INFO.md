@@ -88,3 +88,13 @@ Analisi solo statica (2026-12-22): nessun campione eseguito, nessun server conta
 | `http_nomp` (3.384 B, due copie con ID diverso) | stessa logica con `FORCE=1` impostato nello script: **termina** i processi con nome `/var/Sofia*` e reinstalla invece di uscire; ID `89728880631696` e `89728880623696` (le copie differiscono solo per l'ID) |
 
 Il server di distribuzione è sempre `2[.]26[.]145[.]136`. Nessun IOC nuovo.
+
+## Aggiornamento 2026-12-23: installatori con auto-aggiornamento (`V=20261222-l7c`)
+Analisi solo statica (2026-12-23): nessun campione eseguito, nessun server contattato.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `40c06fbd303e78b5_http_nomp` | 4140 B | `40c06fbd303e78b5ce9b2e98d5c6328adf3e2ed841e0dbda31f10ac54980ea70` |
+| `c0815eed9515df97_http_mv` | 4024 B | `c0815eed9515df9720375fbf9853ce2c386f458346f4b59c60198f915f69e312` |
+
+`http_mv` (4.024 B) e `http_nomp` (4.140 B, ID `89728880631696`) aggiungono rispetto alle versioni precedenti: numero di versione `V=20261222-l7c` salvato in `.bv`; ID letto da molte cartelle (`/tmp`, `/var/tmp`, `/dev/shm`, `/run`, `/var/run`, `/mnt`, `/home`) e riscritto in `.mid` in cinque; **auto-update**: se `.bv` non coincide con `V` imposta `FORCE=1`, **uccide i processi `/var/Sofia*`** e reinstalla. Il commento ora dice «+ auto-update». Stesso server `2[.]26[.]145[.]136`, nessun IOC nuovo.

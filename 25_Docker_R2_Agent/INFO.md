@@ -67,3 +67,15 @@ Agente Rust statico strippato: Ghidra non recupera i nomi, quindi l'esportazione
 ## Variante via Redis (2026-12-19)
 
 `90b7eb0757307aca_redis_fzrd` (638 B, SHA-256 `90b7eb0757307aca812d1991ff1229672d968d214fe796c687d5672913728047`): due righe di cron inserite tramite Redis. La prima notifica il successo a `94[.]183[.]208[.]26:80/hit` (con IP e porta della vittima, scadenza e firma); la seconda scarica ogni minuto `/agent.sh` (con scadenza e firma) dalle porte 443 e 80 dello stesso server, con `wget`, `curl` o `python3`, e lo esegue. È lo stesso C2 di `agent.sh` già documentato qui: **il gruppo usa ora anche Redis come vettore**.
+
+## Aggiornamento 2026-12-23: due build dell'agente Rust con host del gateway diverso
+Analisi solo statica (2026-12-23): nessun campione eseguito, nessun server contattato.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `53e444557dfc498a_redis_5736baae-78e2-42dd-ae9f-9e2e3aef8a68` | 1678192 B | `53e444557dfc498aff8ed4f7d35e37eb18ca3414884b3518269f6d51941f8eef` |
+| `f1f015e6e681580f_redis_3aa2f3e6-3e13-4438-ba6f-74c604984737` | 1678192 B | `f1f015e6e681580fd9de4ed430b4201100525270a4ce2eba2e8a971d4d5d62a5` |
+
+Due ELF x86-64 `static-pie` strippati di 1.678.192 B, identici tranne 32 byte: il campo `@@TDHOST@@` (segnaposto riempito dall'attaccante) contiene in una build `206[.]187[.]222[.]163` e nell'altra `td-gw-01[.]f1push-eino[.]workers[.]dev`. Stesso codice dell'agente già descritto (variabili `TD_*`, tunnel, `TDEDGE`, `td-gate.local`). Il dominio è un sottodominio dello stesso account Cloudflare Workers `f1push-eino` del pool `td-pool-01` già noto, quindi con ogni probabilità stesso operatore. Arrivati via Redis (nome file con UUID). Non decompilati.
+
+IOC: `206[.]187[.]222[.]163`, `td-gw-01[.]f1push-eino[.]workers[.]dev`.

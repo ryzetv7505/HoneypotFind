@@ -33,3 +33,4 @@ bins.deutschland-zahlung.eu
 torrents.st.narxz.dpdns.org
 firmwareota.duckdns.org
 net.zongkun.cc
+td-gw-01.f1push-eino.workers.dev

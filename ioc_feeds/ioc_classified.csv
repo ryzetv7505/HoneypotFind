@@ -161,3 +161,5 @@ boats.dogmuncher.xyz,domain,unverified,07_Web29c_Botnet,2026-12-21T00:00Z,Tabell
 bot.nulling.io,domain,unverified,31_Hiroshima_Mirai_UPX,2026-12-21T00:00Z,Prima voce della tabella XOR 0x04; probabile C2
 net.zongkun.cc,domain,payload,56_YBot_YokaiNet_ARM,2026-12-22T00:00Z,Host dei payload scaricati dagli exploit di YBot (percorsi casuali YkNet.*)
 124.156.219.53,ipv4,staging,42_Redis_Cron_Loader_Varianti,2026-12-22T00:00Z,Riga cron /dev/tcp porta 6550 GET /linux
+td-gw-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,Campo @@TDHOST@@ dell'agente Rust (stesso account workers.dev del pool noto)
+206.187.222.163,ipv4,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,Campo @@TDHOST@@ dell'agente Rust
