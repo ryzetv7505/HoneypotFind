@@ -163,3 +163,4 @@ net.zongkun.cc,domain,payload,56_YBot_YokaiNet_ARM,2026-12-22T00:00Z,Host dei pa
 124.156.219.53,ipv4,staging,42_Redis_Cron_Loader_Varianti,2026-12-22T00:00Z,Riga cron /dev/tcp porta 6550 GET /linux
 td-gw-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,Campo @@TDHOST@@ dell'agente Rust (stesso account workers.dev del pool noto)
 206.187.222.163,ipv4,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,Campo @@TDHOST@@ dell'agente Rust
+8.218.196.96,ipv4,staging,42_Redis_Cron_Loader_Varianti,2026-12-24T00:00Z,Riga cron /dev/tcp porta 8175 GET /linux

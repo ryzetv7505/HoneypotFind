@@ -72,3 +72,12 @@ Entrambe sono ARM EABI5 statiche e strippate come le precedenti e contengono anc
 - `f68eaa8d…` (83.160 B): rispetto a `f60d29aa…` (79.064 B) **non** contiene più il messaggio `c2 inbound disconnect stage=header reason=heartbeat-limit …` e aggiunge il metodo di attacco `"method":"udpbypass"`. Le altre stringhe coincidono, quindi è l'evoluzione dello stesso client.
 
 Non sono state decompilate: le differenze sono state ricavate dal confronto delle stringhe.
+
+## Aggiornamento 2026-12-24: ricompilazione del client `arm_legacy`
+Analisi solo statica (2026-12-24): nessun campione eseguito, nessun server contattato.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `692856bc78882fad_telnet_arm_legacy` | 83160 B | `692856bc78882fadde9d961e3c8c0e84a290fb62935b9fc8b6b5f2d052792376` |
+
+ARM EABI5 statico strippato, 83.160 B come `f68eaa8d…`, stesso pannello `2[.]26[.]252[.]218`, stessi metodi (`http`, `speedtest`, `udpbypass`) e stesso messaggio `hello` (`"version":"legacy-v2"`). Dal confronto delle stringhe cambia una sola riga: il messaggio sull'identità mancante passa da `canonical identity unavailable; startup aborted` a `canonical identity unavailable; retrying in 5s`. Il client non si ferma più, ma riprova ogni 5 secondi. Non decompilato.

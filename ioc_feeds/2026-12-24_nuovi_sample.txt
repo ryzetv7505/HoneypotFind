@@ -1,0 +1,6 @@
+# Nuovi sample 2026-12-24. Indirizzi difangati.
+
+692856bc78882fadde9d961e3c8c0e84a290fb62935b9fc8b6b5f2d052792376  37  692856bc78882fad_telnet_arm_legacy
+4aafb35f349fc6e3d87a833e668fac4866a0a44080876f8b330e55a8ff6483e6  42  4aafb35f349fc6e3_redis_x.sh
+
+8[.]218[.]196[.]96  (42, porta 8175)

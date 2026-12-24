@@ -46,3 +46,14 @@ Analisi solo statica (2026-12-22): nessun campione eseguito, nessun server conta
 Stessa riga cron già descritta sopra (`\n` letterali + `* * * * *`): se il processo `6j36TlY32k` non esiste, apre `/dev/tcp/124[.]156[.]219[.]53/6550`, invia `GET /linux`, salva in `/tmp/6j36TlY32k`, `chmod +x` e lo avvia con un argomento codificato di ~800 caratteri (non decodificato e non riportato). Il server `124[.]156[.]219[.]53` è nuovo per l'archivio; il file `/linux` non è stato catturato. Riga normalizzata in `decompiled/redis_x_124-156-219-53_riga_normalizzata.txt`.
 
 IOC: `124[.]156[.]219[.]53:6550`; file `/tmp/6j36TlY32k`.
+
+## Aggiornamento 2026-12-24: nuova variante con server `8[.]218[.]196[.]96:8175`
+Analisi solo statica (2026-12-24): nessun campione eseguito, nessun server contattato.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `4aafb35f349fc6e3_redis_x.sh` | 1014 B | `4aafb35f349fc6e3d87a833e668fac4866a0a44080876f8b330e55a8ff6483e6` |
+
+Stessa riga cron già descritta: se il processo `6yU1rpxOEB` non esiste, apre `/dev/tcp/8[.]218[.]196[.]96/8175`, invia `GET /linux`, salva in `/tmp/6yU1rpxOEB`, `chmod +x` e lo avvia con un argomento codificato (non decodificato, non riportato). `8[.]218[.]196[.]96` è nuovo; il blocco `8[.]218[.]x[.]x` ha già altri due server di questa famiglia nell'archivio. Il file `/linux` non è stato catturato.
+
+IOC: `8[.]218[.]196[.]96:8175`; file `/tmp/6yU1rpxOEB`.
