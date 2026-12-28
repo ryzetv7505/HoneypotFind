@@ -138,13 +138,13 @@ td-pool-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-11T11:03
 64.89.163.137,ipv4,scan_source,22_PostgreSQL_Ransom_Note,2026-12-15T00:00Z,PostgreSQL, fetched tinu.be/psg2
 a.hbweb.icu,domain,staging,33_Redis_RedisRaider,2026-12-15T00:00Z,port 8080 /uploads/2024-7/99636-5b0c-4999-b.png (ELF served as PNG)
 44mM7DHmom1GZNPgg2dXyzB73G48CndigKP8wN4RwGGE2fWorCuHdjUYbvQptAMPqgXsvsQ5fcf1fgcNEAaXJpzJUB2eez8,monero_address,mining_wallet,23_Redis_Cron_XMRig_Linux,2026-12-15T12:29Z,x.sh worker xc_<host>
-196.251.102.78,ipv4,c2|staging,38_Go_BOTD_Bot_and_Dropper_Kaf,2026-12-18T00:00Z,Staging bot_<arch>.u su molte porte e C2 https :443/api
-2.26.252.218,ipv4,c2,37_IoTBot_Panel_C2,2026-12-18T00:00Z,Pannello IoTBot /bot/poll
-8.134.178.145,ipv4,c2|staging,42_Redis_Cron_Loader_Variants,2026-12-18T00:00Z,GET /linux porta 7968 via /dev/tcp
-162.35.39.68,ipv4,c2,39_ARMv7_Flooder_UDPKill,2026-12-18T00:00Z,Indirizzo incorporato nel flooder ARMv7
-102.135.110.39,ipv4,c2|staging,40_MIPS_Bot_Persistent_and_Mozi_UPX,2026-12-18T00:00Z,Indirizzo incorporato nel bot MIPS
+196.251.102.78,ipv4,c2|staging,38_Go_BOTD_Bot_and_Dropper_Kaf,2026-12-18T00:00Z,Staging bot_<arch>.u on many ports and HTTPS C2 on :443/api
+2.26.252.218,ipv4,c2,37_IoTBot_Panel_C2,2026-12-18T00:00Z,IoTBot panel /bot/poll
+8.134.178.145,ipv4,c2|staging,42_Redis_Cron_Loader_Variants,2026-12-18T00:00Z,GET /linux on port 7968 via /dev/tcp
+162.35.39.68,ipv4,c2,39_ARMv7_Flooder_UDPKill,2026-12-18T00:00Z,Address embedded in the ARMv7 flooder
+102.135.110.39,ipv4,c2|staging,40_MIPS_Bot_Persistent_and_Mozi_UPX,2026-12-18T00:00Z,Address embedded in the MIPS bot
 130.12.183.210,ipv4,loader,35_Mirai_Rhex_and_Gpon_Jaws,2026-12-18T00:00Z,Loader Mirai con scanner GPON/Huawei/JAWS
-bins.deutschland-zahlung.eu,domain,c2,43_SSH_Pi_Bash_IRC_Bot,2026-12-18T00:00Z,Reindirizzato a 127.0.0.1 dal malware stesso
+bins.deutschland-zahlung.eu,domain,c2,43_SSH_Pi_Bash_IRC_Bot,2026-12-18T00:00Z,Redirected to 127.0.0.1 by the malware itself
 64.118.145.54,ipv4,loader,45_Mirai_SORA_Phantom_ThinkPHP,2026-12-19T00:00Z,Scanner ThinkPHP scarica /wget
 198.44.5.198,ipv4,staging|mining_pool,49_Redis_XMRig_Relay,2026-12-19T00:00Z,Download xm64 e relay XMR su 443
 torrents.st.narxz.dpdns.org,domain,staging,48_HTTP_Kworkerd_Loader,2026-12-19T00:00Z,Porta 43963 /assets/kworkerd-*
@@ -154,21 +154,21 @@ torrents.st.narxz.dpdns.org,domain,staging,48_HTTP_Kworkerd_Loader,2026-12-19T00
 176.97.212.100,ipv4,staging,53_ADB_Akuma_Loader,2026-12-21T00:00Z,Porta 24381 /bins/akuma.* e adb.sh
 104.105.201.89,ipv4,staging,52_Docker_SORA_Loader,2026-12-21T00:00Z,Base predefinita del loader SORA
 94.183.208.26,ipv4,staging|c2,55_Redis_Module_and_PoC_Zipmap,2026-12-21T00:00Z,Modulo Redis scarica /pwn_raw_x86_64 (porte 9000,443); gia in 25
-firmwareota.duckdns.org,domain,c2,07_Web29c_Botnet,2026-12-21T00:00Z,In chiaro accanto a FW_CNC_HOSTS; sample 4cad28af catturato 2026-12-04
+firmwareota.duckdns.org,domain,c2,07_Web29c_Botnet,2026-12-21T00:00Z,In clear next to FW_CNC_HOSTS; sample 4cad28af captured 2026-12-04
 147.28.134.21,ipv4,staging,50_Mirai_Operator_2-26-145-136,2026-12-21T00:00Z,Loader /.Smips e /.Sarm7 negli exploit Huawei e NVR; solo build .Sppc
 boats.dogmuncher.xyz,domain,unverified,07_Web29c_Botnet,2026-12-21T00:00Z,Tabella XOR 0x3a; ruolo non verificato
 45.156.87.102,ipv4,unverified,07_Web29c_Botnet,2026-12-21T00:00Z,Tabella XOR 0x3a; ruolo non verificato
 bot.nulling.io,domain,unverified,31_Hiroshima_Mirai_UPX,2026-12-21T00:00Z,Prima voce della tabella XOR 0x04; probabile C2
 net.zongkun.cc,domain,payload,56_YBot_YokaiNet_ARM,2026-12-22T00:00Z,Host dei payload scaricati dagli exploit di YBot (percorsi casuali YkNet.*)
-124.156.219.53,ipv4,staging,42_Redis_Cron_Loader_Variants,2026-12-22T00:00Z,Riga cron /dev/tcp porta 6550 GET /linux
-td-gw-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,Campo @@TDHOST@@ dell'agente Rust (stesso account workers.dev del pool noto)
-206.187.222.163,ipv4,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,Campo @@TDHOST@@ dell'agente Rust
-8.218.196.96,ipv4,staging,42_Redis_Cron_Loader_Variants,2026-12-24T00:00Z,Riga cron /dev/tcp porta 8175 GET /linux
+124.156.219.53,ipv4,staging,42_Redis_Cron_Loader_Variants,2026-12-22T00:00Z,Cron line /dev/tcp port 6550 GET /linux
+td-gw-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,@@TDHOST@@ field of the Rust agent (same workers.dev account as the known pool)
+206.187.222.163,ipv4,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,@@TDHOST@@ field of the Rust agent
+8.218.196.96,ipv4,staging,42_Redis_Cron_Loader_Variants,2026-12-24T00:00Z,Cron line /dev/tcp port 8175 GET /linux
 199.245.176.224,ipv4,staging,59_Cerberus_Bot_ADB,2026-12-26T00:00Z,Distribuzione build e dropper Cerberus (HTTP 80; /a../j e /s)
 64.89.163.173,ipv4,c2|staging,08_ADB_Android_Malware/02_Qkuys,2026-12-26T00:00Z,Qkuys installer v3 CNC_IP e indirizzo in chiaro nel bot (payload AES-256-ECB)
-130.12.183.210,ipv4,unverified,60_Go_Flood_Bot_ARM,2026-12-26T00:00Z,Indirizzo in chiaro nel bot Go (ruolo non verificato)
-129.80.117.189,ipv4,unverified,62_Mirai_Cult_VCI,2026-12-26T00:00Z,Indirizzo in chiaro in vcimanagement.arm7 (ruolo non verificato)
-78.154.103.9,ipv4,staging,48_HTTP_Kworkerd_Loader,2026-12-26T00:00Z,Server payload kworkerd porta 13751 (/dns/ e /panel.sh)
+130.12.183.210,ipv4,unverified,60_Go_Flood_Bot_ARM,2026-12-26T00:00Z,Address in clear in the Go bot (role not verified)
+129.80.117.189,ipv4,unverified,62_Mirai_Cult_VCI,2026-12-26T00:00Z,Address in clear in vcimanagement.arm7 (role not verified)
+78.154.103.9,ipv4,staging,48_HTTP_Kworkerd_Loader,2026-12-26T00:00Z,kworkerd payload server port 13751 (/dns/ e /panel.sh)
 16.216.65.169,ipv4,c2|staging,08_ADB_Android_Malware/02_Qkuys,2026-12-28T00:00Z,Qkuys installer v3 campagna bot169 (CNC_IP e indirizzo in chiaro nel bot)
-64.89.160.222,ipv4,unverified,63_AK_Respawn_Bot_ARM,2026-12-28T00:00Z,Indirizzo in chiaro nel bot ARM ak-respawn (stesso /24 di 64.89.163.173)
+64.89.160.222,ipv4,unverified,63_AK_Respawn_Bot_ARM,2026-12-28T00:00Z,Address in clear in the ARM ak-respawn bot (same /24 as 64.89.163.173)
 49dEvbue6cybKryTs4NRv3BMdVT9dRP2mb4rxwNGyssYSzbuyx8A4W51Xqkw5oAnoQ4Q39fRrTJAaAsNozA1TykV9JgfYhm,monero_address,mining_wallet,65_RX_Miner_Rust_TVBox,2026-12-28T00:00Z,Portafoglio in rx-miner.toml (pool supportxmr; worker tvbox-x96-01)
