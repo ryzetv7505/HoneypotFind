@@ -17,6 +17,21 @@
 
 ---
 
+## 📊 At a glance
+
+| | |
+|---|---|
+| **Malware families / campaign folders** | 44 families · 72 campaign folders (browse: [`FAMIGLIE/`](FAMIGLIE/README.md)) |
+| **Distinct samples captured** | 415 SHA-256 (honeypot: Telnet, SSH, ADB, Redis, Docker, PostgreSQL, HTTP) |
+| **YARA rules** | 101 rules in [`yara/`](yara) (tested against every sample) |
+| **IOC feeds** | 121 IPs · 36 domains · 415 hashes — [CSV](ioc_feeds/ioc_classified.csv), [TXT](ioc_feeds), [**STIX 2.1**](ioc_feeds/ioc_stix21.json) |
+| **Decompiled sources** | Ghidra / jadx pseudo-C and Java for each family (`decompiled/`), no binaries |
+| **Update cadence** | New captures analysed and published within days; see [`ioc_feeds/`](ioc_feeds) for dated snapshots |
+
+**Use it:** pull [`ioc_feeds/ioc_stix21.json`](ioc_feeds/ioc_stix21.json) into your TIP/SIEM (regenerate with `python3 tools/build_stix.py`), or load [`yara/`](yara) into your scanner. ⭐ Star / watch the repo and use *Releases* to get notified of new batches. Corrections and extra context are welcome via issues.
+
+---
+
 ## 🧭 Analysis Workflow
 
 ```mermaid
