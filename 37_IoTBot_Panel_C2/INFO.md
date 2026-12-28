@@ -81,3 +81,15 @@ Analisi solo statica (2026-12-24): nessun campione eseguito, nessun server conta
 | `692856bc78882fad_telnet_arm_legacy` | 83160 B | `692856bc78882fadde9d961e3c8c0e84a290fb62935b9fc8b6b5f2d052792376` |
 
 ARM EABI5 statico strippato, 83.160 B come `f68eaa8d…`, stesso pannello `2[.]26[.]252[.]218`, stessi metodi (`http`, `speedtest`, `udpbypass`) e stesso messaggio `hello` (`"version":"legacy-v2"`). Dal confronto delle stringhe cambia una sola riga: il messaggio sull'identità mancante passa da `canonical identity unavailable; startup aborted` a `canonical identity unavailable; retrying in 5s`. Il client non si ferma più, ma riprova ogni 5 secondi. Non decompilato.
+
+## Aggiornamento 2026-12-26: sonda `execprobe` (ARM)
+
+Analisi solo statica (2026-12-28): nessun campione eseguito.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `3df9a67227359ed7_telnet_execprobe_arm_legacy` | 22476 B | `3df9a67227359ed79dd84af71e30955a295608f123fc684cf734bc4e0b7d6ba7` |
+
+ELF ARM statico PIE (22.476 B), compilato con GCC 11.2.1 contro musl (`arm-linux-musleabi`), sorgente `execprobe.c`. Il `main` stampa soltanto `IOTBOT_EXEC_OK` e termina: serve a verificare che il bersaglio esegua davvero binari ARM scaricati (scopo dedotto dal nome e dal messaggio; il canale con cui l'attaccante legge la risposta non è visibile). Nessun indirizzo di rete. Decompilato in `decompiled/execprobe_arm_legacy_completo.c` (68 funzioni, quasi tutte avvio/libc musl; applicativa solo `main`).
+
+IOC: stringa `IOTBOT_EXEC_OK`; nome sorgente `execprobe.c`.

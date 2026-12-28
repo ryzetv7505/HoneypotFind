@@ -24,6 +24,7 @@
 | [new_families_2026-12-19.yar](new_families_2026-12-19.yar) | Cartelle 45–49: Mirai SORA/ThinkPHP, BillGates, client DDoS Go, installatore `kill2w5`, APK `tvservice`, loader `kworkerd`, launcher XMRig |
 | [new_families_2026-12-21.yar](new_families_2026-12-21.yar) | Cartelle 50–55: Mirai `S`, bot `wj0s`, loader SORA, loader akuma, agente Go GF, modulo Redis |
 | [new_families_2026-12-22.yar](new_families_2026-12-22.yar) | Cartelle 56–58 e varianti: bot YBot/YokaiNet, stub e payload `kworkerd`, sonde Redis `hui`, riga cron `/dev/tcp`, stager `GET /<arch>` |
+| [new_families_2026-12-26.yar](new_families_2026-12-26.yar) | Cartelle 59–62 e varianti: dropper e bot Cerberus, bot Go `systemd-update`, installatore Qkuys v3 e bot Zig `--guard`, sonde Redis `rstrike`, Mirai `vcimanagement`, `execprobe` IoTBot, installatore `kworkerd` |
 
 ```bash
 yara -r yara/ /path/to/samples/

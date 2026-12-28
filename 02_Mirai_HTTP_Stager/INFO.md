@@ -53,3 +53,14 @@ Analisi solo statica (2026-12-22): nessun campione eseguito, nessun server conta
 **Stager `.d`** (circa 1 KB, file chiamato `.d` sul sensore): ELF minimi per MIPS big endian (`243e2c9f…`), PowerPC (`4b5c4977…`), MIPS little endian (`867d2a03…`), SPARC (`b28ba2fa…`) e ARM EABI4 (`c7ec2097…`). Tutti fanno la stessa cosa: aprono una connessione TCP a `82[.]39[.]155[.]169:80` (indirizzo ricavato dalle costanti `82, 39, 155, 169` del codice decompilato), inviano `GET /<architettura> HTTP/1.0` (`/mips`, `/powerpc`, `/mipsel`, `/sparc`, `/armv5l`), saltano le intestazioni fino a `\r\n\r\n` e scrivono il corpo su standard output. Sono la versione per architetture rare dello stager già descritto sopra (`stager_arm.elf`, `stager_x86.elf`), con lo stesso server `82[.]39[.]155[.]169`. Il file scaricato dal server non è stato catturato. Decompilato in `decompiled/stub_d_*.c`.
 
 **`telnet_3gOHvDP_vCs`** (1.357.137 B): ancora la pagina HTML di YouTube (lingua `it-IT`, titolo ` - YouTube`) già vista nelle altre tre copie: non è malware.
+
+## Aggiornamento 2026-12-26: altre tre pagine YouTube e un file di schema W3C
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `0ba094872473adf8_telnet_3gOHvDP_vCs` | 1350313 B | `0ba094872473adf8366275114d61c933a5f5f103bd05feac6856487c8b641d17` |
+| `69cf8571f8f0be2d_telnet_3gOHvDP_vCs` | 1353758 B | `69cf8571f8f0be2d0be98f706d4c28718a4a100a4216fcbab011d6e8398a6e7b` |
+| `70ac1a591ff5e399_telnet_3gOHvDP_vCs` | 1353550 B | `70ac1a591ff5e39950aa56d07d7f4552c1cd738d9eae68f43204e3a4603d5d9a` |
+| `9c66f88b79ad60d6_http_envelope` | 6249 B | `9c66f88b79ad60d6d5b63839bbb709b0cdfd591898c35ac187c3c272c47b52ae` |
+
+I tre nuovi file `*_telnet_3gOHvDP_vCs` sono pagine HTML di YouTube (1.350.313, 1.353.758 e 1.353.550 B, `lang="it-IT"`), identiche per natura alle precedenti: non sono malware ma la risposta di YouTube al percorso richiesto dal loader (rumore di rete del bot). `http_envelope` (6.249 B) è lo schema XML pubblico **SOAP 1.1 Envelope** del W3C (`http://schemas.xmlsoap.org/soap/envelope/`): file pubblico servito in risposta a una richiesta del bot; nessun contenuto ostile.

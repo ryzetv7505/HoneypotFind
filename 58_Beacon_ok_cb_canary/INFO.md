@@ -31,3 +31,11 @@ Nessuno.
 ## Limiti
 
 Nessun contesto di rete associato all'hash (solo il contenuto).
+
+## Aggiornamento 2026-12-26: `ssh_payload.bin`
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `a3468cca4c13371f_ssh_payload.bin` | 7 B | `a3468cca4c13371fa24c5114736d95374ece872870b80a2ce635283c0859674b` |
+
+File di 7 byte ASCII (`3473444`, senza a capo): un numero scritto sul canale SSH; nessun codice. Trattato come segnale di prova come gli altri beacon della cartella.

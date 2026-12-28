@@ -92,6 +92,10 @@ flowchart LR
 | [`56_YBot_YokaiNet_ARM/`](56_YBot_YokaiNet_ARM) | **YBot / YokaiNet ARM bot: multi-exploit scanner, rival killer** | HTTP / UPnP | Docs, YARA, IOCs |
 | [`57_Redis_Sonde_Hui/`](57_Redis_Sonde_Hui) | **Redis malformed-data probes (`redis_hui_*`, 52 files)** | Redis | Docs, YARA |
 | [`58_Beacon_ok_cb_canary/`](58_Beacon_ok_cb_canary) | **Tiny `ok` / `cb` / `canary` beacons** | HTTP / Docker | Docs |
+| [`59_Cerberus_Bot_ADB/`](59_Cerberus_Bot_ADB) | **Cerberus: multi-arch DDoS bot with Android/Linux dropper (14 attack types, Cloudflare bypass)** | ADB | Docs, YARA, IOCs |
+| [`60_Go_Flood_Bot_ARM/`](60_Go_Flood_Bot_ARM) | **Go ARM bot posing as `systemd-update` (DDoS + miner launcher)** | ADB | Docs, YARA, IOCs |
+| [`61_Redis_Rstrike_SSHKey/`](61_Redis_Rstrike_SSHKey) | **Redis `rstrike` probe: SSH key implant + proof marker (cron and Lua variants)** | Redis | Docs, YARA, IOCs |
+| [`62_Mirai_Cult_VCI/`](62_Mirai_Cult_VCI) | **Mirai `vcimanagement` ARM variant and HTTP-flood fragment** | Telnet | Docs, YARA, IOCs |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---

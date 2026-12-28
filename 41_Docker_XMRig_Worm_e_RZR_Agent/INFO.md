@@ -36,3 +36,11 @@ Tre generazioni dello stesso script. Tutte: pool `pool.supportxmr.com:3333`, wal
 ## Limiti
 
 Gli elenchi di IP su paste.rs e catbox non sono stati scaricati (non contattati); il topic ntfy reale non è nel campione.
+
+## Aggiornamento 2026-12-26: archivio XMRig 6.21.3
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `a0eefd7a5c0efd1c_docker_xmrig-6.21.3-linux-static-x64.tar.gz` | 3505638 B | `a0eefd7a5c0efd1cac153a075b4fdead443a04f11cc587a09bd5ac09e174f10f` |
+
+Archivio `tar.gz` con `xmrig-6.21.3/{xmrig, config.json, SHA256SUMS}`: release statica di XMRig (ELF x86-64 `72ac2877c9e4cd7d…`) con `config.json` **predefinito** (pool `donate.v2.xmrig.com:3333`, utente `YOUR_WALLET_ADDRESS`, `donate-level` 1): il tarball non è personalizzato; la configurazione (portafoglio e pool) viene data a riga di comando dal dropper. Stesso schema del 6.22.2 della cartella 42.

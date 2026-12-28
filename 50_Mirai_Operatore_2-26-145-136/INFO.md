@@ -98,3 +98,17 @@ Analisi solo statica (2026-12-23): nessun campione eseguito, nessun server conta
 | `c0815eed9515df97_http_mv` | 4024 B | `c0815eed9515df9720375fbf9853ce2c386f458346f4b59c60198f915f69e312` |
 
 `http_mv` (4.024 B) e `http_nomp` (4.140 B, ID `89728880631696`) aggiungono rispetto alle versioni precedenti: numero di versione `V=20261222-l7c` salvato in `.bv`; ID letto da molte cartelle (`/tmp`, `/var/tmp`, `/dev/shm`, `/run`, `/var/run`, `/mnt`, `/home`) e riscritto in `.mid` in cinque; **auto-update**: se `.bv` non coincide con `V` imposta `FORCE=1`, **uccide i processi `/var/Sofia*`** e reinstalla. Il commento ora dice «+ auto-update». Stesso server `2[.]26[.]145[.]136`, nessun IOC nuovo.
+
+## Aggiornamento 2026-12-26: installatore `selfweb2` e loader con ID di campagna
+
+Analisi solo statica (2026-12-28): nessun campione eseguito.
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `dac6d8634498b3ba_http_a` | 4959 B | `dac6d8634498b3bacbc87463d7b6b8a72057f7bde782f4bf9d30fad0db93ef4b` |
+| `f5dd4de3278cd928_http_inst` | 1145 B | `f5dd4de3278cd928aa70402250fac7580dc9864aad2cb950b6445d21bea2964a` |
+
+- **`http_a`** (4.959 B): nuova versione dell'installatore Mirai con `V=20261222-selfweb2` (le precedenti `http_mv`/`http_nomp` erano `V=20261222-l7c`): stesso schema (heartbeat `/hb` ogni 60 s, directory scrivibile con prova di esecuzione, scarico di `/m/<arch>?h=<ID>`, cron `* * * * *` che riesegue `/mv`, controllo che non giri già `/var/Sofia*` o `/home/.hkd*`), con ID bot opzionale letto da `.mid`.
+- **`http_inst`** (1.145 B): loader breve per l'ID di campagna `89728880623696`: heartbeat `hb`, chiamata `/mv/89728880623696/a`, poi scarica ed esegue in `/tmp` le nove build `.Smipsel`, `.Smips`, `.Sarm`, `.Sarmhf`, `.Sarm64`, `.Sx86_64`, `.Sx86`, `.Ssh4`, `.Sppc` (`/m/<nome>?h=89728880623696`, argomento `m89728880623696`) e infine `/mv/89728880623696/b2`.
+
+IOC: server `2[.]26[.]145[.]136` (già in elenco); ID `89728880623696`; `V=20261222-selfweb2`.

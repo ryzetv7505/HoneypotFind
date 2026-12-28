@@ -66,6 +66,10 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `56_YBot_YokaiNet_ARM/` | **Bot ARM "YBot/YokaiNet": scanner multi-exploit e killer** | `net[.]zongkun[.]cc` |
 | `57_Redis_Sonde_Hui/` | **Redis: 52 sonde con dati anomali (`redis_hui_*`)** | — |
 | `58_Beacon_ok_cb_canary/` | **Beacon minimi `ok` / `cb` / `canary`** | — |
+| `59_Cerberus_Bot_ADB/` | **Cerberus: bot DDoS multi-architettura con dropper Android/Linux** | `199.245.176[.]224` |
+| `60_Go_Flood_Bot_ARM/` | **Bot Go ARM che finge `systemd-update` (DDoS + miner)** | `130.12.183[.]210` |
+| `61_Redis_Rstrike_SSHKey/` | **Redis "rstrike": chiave SSH dell'attaccante e marcatore di prova** | — |
+| `62_Mirai_Cult_VCI/` | **Mirai "vcimanagement" ARM e frammento di flood HTTP** | `129.80.117[.]189` |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

@@ -164,3 +164,8 @@ net.zongkun.cc,domain,payload,56_YBot_YokaiNet_ARM,2026-12-22T00:00Z,Host dei pa
 td-gw-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,Campo @@TDHOST@@ dell'agente Rust (stesso account workers.dev del pool noto)
 206.187.222.163,ipv4,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,Campo @@TDHOST@@ dell'agente Rust
 8.218.196.96,ipv4,staging,42_Redis_Cron_Loader_Varianti,2026-12-24T00:00Z,Riga cron /dev/tcp porta 8175 GET /linux
+199.245.176.224,ipv4,staging,59_Cerberus_Bot_ADB,2026-12-26T00:00Z,Distribuzione build e dropper Cerberus (HTTP 80; /a../j e /s)
+64.89.163.173,ipv4,c2|staging,08_ADB_Android_Malware/02_Qkuys,2026-12-26T00:00Z,Qkuys installer v3 CNC_IP e indirizzo in chiaro nel bot (payload AES-256-ECB)
+130.12.183.210,ipv4,unverified,60_Go_Flood_Bot_ARM,2026-12-26T00:00Z,Indirizzo in chiaro nel bot Go (ruolo non verificato)
+129.80.117.189,ipv4,unverified,62_Mirai_Cult_VCI,2026-12-26T00:00Z,Indirizzo in chiaro in vcimanagement.arm7 (ruolo non verificato)
+78.154.103.9,ipv4,staging,48_HTTP_Kworkerd_Loader,2026-12-26T00:00Z,Server payload kworkerd porta 13751 (/dns/ e /panel.sh)
