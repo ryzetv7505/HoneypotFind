@@ -70,6 +70,10 @@ Questa cartella raccoglie tutte le botnet e i crypto miner catturati dal sensore
 | `60_Go_Flood_Bot_ARM/` | **Bot Go ARM che finge `systemd-update` (DDoS + miner)** | `130.12.183[.]210` |
 | `61_Redis_Rstrike_SSHKey/` | **Redis "rstrike": chiave SSH dell'attaccante e marcatore di prova** | — |
 | `62_Mirai_Cult_VCI/` | **Mirai "vcimanagement" ARM e frammento di flood HTTP** | `129.80.117[.]189` |
+| `63_AK_Respawn_Bot_ARM/` | **Bot ARM "ak" con respawn multiplo** | `64.89.160[.]222` |
+| `64_Pipsa_Mirai_ARM/` | **Client DDoS Mirai ARM "pipsa"** | — |
+| `65_RX_Miner_Rust_TVBox/` | **`rx-miner`: miner RandomX in Rust per TV box** | — |
+| `66_Go_Proxy_Relay/` | **Relay/proxy Go ARM** | — |
 | `report/` | Report completi delle giornate di cattura | — |
 
 ## Altri file principali

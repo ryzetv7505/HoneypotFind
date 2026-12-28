@@ -39,3 +39,13 @@ Nessun contesto di rete associato all'hash (solo il contenuto).
 | `a3468cca4c13371f_ssh_payload.bin` | 7 B | `a3468cca4c13371fa24c5114736d95374ece872870b80a2ce635283c0859674b` |
 
 File di 7 byte ASCII (`3473444`, senza a capo): un numero scritto sul canale SSH; nessun codice. Trattato come segnale di prova come gli altri beacon della cartella.
+
+## Aggiornamento 2026-12-28: `ssh_payload.bin` e `ssh_config.php`
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `601f1e1fec697c97_ssh_payload.bin` | 7 B | `601f1e1fec697c979f48f5c72bc8d28fa98f0a792b311ebfdc308400cfdac925` |
+| `a3468cca4c13371f_ssh_payload.bin` | 7 B | `a3468cca4c13371fa24c5114736d95374ece872870b80a2ce635283c0859674b` |
+| `27ea5aadd9849837_ssh_config.php` | 19094 B | `27ea5aadd98498377add8509c0fd704cf8a9636ddc471be97c7e8b7b99554123` |
+
+`ssh_payload.bin` (7 B, ASCII `3473350`) è un altro numero scritto sul canale SSH, come quello del 2026-12-26. `ssh_config.php` (19.094 B) è la pagina HTML di login di **IssabelPBX** (centralino VoIP): contenuto legittimo recuperato dall'attaccante (o servito al sensore), senza codice ostile; indica scansione di centralini Issabel/FreePBX.

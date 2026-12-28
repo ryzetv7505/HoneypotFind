@@ -64,3 +64,11 @@ Analisi solo statica (2026-12-22): nessun campione eseguito, nessun server conta
 | `9c66f88b79ad60d6_http_envelope` | 6249 B | `9c66f88b79ad60d6d5b63839bbb709b0cdfd591898c35ac187c3c272c47b52ae` |
 
 I tre nuovi file `*_telnet_3gOHvDP_vCs` sono pagine HTML di YouTube (1.350.313, 1.353.758 e 1.353.550 B, `lang="it-IT"`), identiche per natura alle precedenti: non sono malware ma la risposta di YouTube al percorso richiesto dal loader (rumore di rete del bot). `http_envelope` (6.249 B) è lo schema XML pubblico **SOAP 1.1 Envelope** del W3C (`http://schemas.xmlsoap.org/soap/envelope/`): file pubblico servito in risposta a una richiesta del bot; nessun contenuto ostile.
+
+## Aggiornamento 2026-12-28: un'altra pagina YouTube
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `2011684b0a06c0cb_telnet_3gOHvDP_vCs` | 1354767 B | `2011684b0a06c0cb0ac89da5f967af234d469866c82d54095a139cb332425ba2` |
+
+Nuova copia della pagina HTML di YouTube (1.354.767 B), stessa natura delle precedenti: risposta del sito, non malware.

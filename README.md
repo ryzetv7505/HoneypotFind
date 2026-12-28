@@ -96,6 +96,10 @@ flowchart LR
 | [`60_Go_Flood_Bot_ARM/`](60_Go_Flood_Bot_ARM) | **Go ARM bot posing as `systemd-update` (DDoS + miner launcher)** | ADB | Docs, YARA, IOCs |
 | [`61_Redis_Rstrike_SSHKey/`](61_Redis_Rstrike_SSHKey) | **Redis `rstrike` probe: SSH key implant + proof marker (cron and Lua variants)** | Redis | Docs, YARA, IOCs |
 | [`62_Mirai_Cult_VCI/`](62_Mirai_Cult_VCI) | **Mirai `vcimanagement` ARM variant and HTTP-flood fragment** | Telnet | Docs, YARA, IOCs |
+| [`63_AK_Respawn_Bot_ARM/`](63_AK_Respawn_Bot_ARM) | **ARM `ak` bot with multi-method respawn (cron, user systemd, `.profile`)** | ADB | Docs, YARA, IOCs |
+| [`64_Pipsa_Mirai_ARM/`](64_Pipsa_Mirai_ARM) | **`pipsa` Mirai-derived ARM DDoS client (`cron.d` persistence)** | HTTP | Docs, YARA, IOCs |
+| [`65_RX_Miner_Rust_TVBox/`](65_RX_Miner_Rust_TVBox) | **`rx-miner`: custom Rust RandomX miner for Android TV boxes** | ADB | Docs, YARA, IOCs |
+| [`66_Go_Proxy_Relay/`](66_Go_Proxy_Relay) | **Go ARM relay/proxy with built-in DNS client** | ADB | Docs, YARA |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---

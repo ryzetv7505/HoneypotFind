@@ -40,3 +40,13 @@ Ghidra non riconosce le funzioni Go di questa build (convenzione di chiamata Go 
 ## Limiti
 
 Protocollo di comando, porta e formato dei comandi non verificati; il ruolo dell'IP (C2 o altro) è dedotto dal fatto che è l'unico indirizzo applicativo nel binario.
+
+## Aggiornamento 2026-12-28: riscrittura in Zig con lo stesso server
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `99a994817be0de23_adb_.x` | 111520 B | `99a994817be0de23ad107af885ed53ea1e6ccbe8ef099c52465e545b83040492` |
+
+Secondo campione omonimo (`adb_.x`, 111.520 B): ELF ARM EABI5 statico **compilato con Zig/clang 18.1.6** (stessa toolchain delle build Qkuys), stesso indirizzo in chiaro `130[.]12[.]183[.]210` e stessi nomi di attacco (`udp-pps`, `tcp-stomp`, `tcp-bypass`, `udp-bypass`) e di travestimento (`systemd-update`, `/lib/systemd/systemd-journald`, `systemd-udevd`, `systemd-timesyncd`, `/etc/profile.d/systemd.sh`, `/dev/shm/.systemd`, `/var/tmp/.systemd`, unit `/etc/systemd/system/%s.service`). Usa `curl` (`/data/local/tmp/curl`, `/usr/bin/curl`, `/usr/local/bin/curl`) per scaricare. Quindi lo stesso operatore ha riscritto il bot Go in Zig, molto più piccolo (111 KB contro 5,9 MB).
+
+Decompilato: `decompiled/zig_bot_arm_completo.c.xz` (208 funzioni), `zig_bot_arm_principali.c` (9) e indice.

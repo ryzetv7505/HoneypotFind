@@ -99,3 +99,13 @@ Portafoglio Monero: `44mM7DHmom1GZNPgg2dXyzB73G48CndigKP8wN4RwGGE2fWorCuHdjUYbvQ
 | `40ced4e48305b798_redis_x.sh` | `40ced4e48305b798a55a5eb440f2308713f665828032dfd33ac7b7e1cbd4164f` | 781 B |
 
 Nello stesso momento il sensore ha ricevuto `redis_payload.bin`: 3 byte, testo `ok`, una sonda senza payload (non archiviata).
+
+## Aggiornamento 2026-12-28: seconda build di `exp.so`, non strippata
+
+| File | Dimensione | SHA-256 |
+|---|---:|---|
+| `cf4c6ac09be22511_redis_exp.so` | 44320 B | `cf4c6ac09be225112faaef95316a137eff30e91c0f5f8e7aaf0a4bcc6c76f477` |
+
+Stessa funzione di `f12feb87…` (modulo Redis con `system.exec` e `system.rev`, quest'ultimo con `RevShellCommand` e `execve("/bin/sh")`) ma di 44.320 B, **non strippata** e con il percorso di build di un CTF (`RedisModulesSDK/example`): è l'exploit pubblico "Redis master/slave RCE" compilato dall'attaccante. Nessun indirizzo incorporato. Decompilato in `decompiled/redis_exp_so_cf4c6ac0.c` (35 funzioni).
+
+IOC: comandi Redis `system.exec`, `system.rev`; stringa `RevShellCommand`.

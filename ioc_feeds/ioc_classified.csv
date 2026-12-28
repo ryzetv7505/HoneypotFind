@@ -169,3 +169,6 @@ td-gw-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,
 130.12.183.210,ipv4,unverified,60_Go_Flood_Bot_ARM,2026-12-26T00:00Z,Indirizzo in chiaro nel bot Go (ruolo non verificato)
 129.80.117.189,ipv4,unverified,62_Mirai_Cult_VCI,2026-12-26T00:00Z,Indirizzo in chiaro in vcimanagement.arm7 (ruolo non verificato)
 78.154.103.9,ipv4,staging,48_HTTP_Kworkerd_Loader,2026-12-26T00:00Z,Server payload kworkerd porta 13751 (/dns/ e /panel.sh)
+16.216.65.169,ipv4,c2|staging,08_ADB_Android_Malware/02_Qkuys,2026-12-28T00:00Z,Qkuys installer v3 campagna bot169 (CNC_IP e indirizzo in chiaro nel bot)
+64.89.160.222,ipv4,unverified,63_AK_Respawn_Bot_ARM,2026-12-28T00:00Z,Indirizzo in chiaro nel bot ARM ak-respawn (stesso /24 di 64.89.163.173)
+49dEvbue6cybKryTs4NRv3BMdVT9dRP2mb4rxwNGyssYSzbuyx8A4W51Xqkw5oAnoQ4Q39fRrTJAaAsNozA1TykV9JgfYhm,monero_address,mining_wallet,65_RX_Miner_Rust_TVBox,2026-12-28T00:00Z,Portafoglio in rx-miner.toml (pool supportxmr; worker tvbox-x96-01)

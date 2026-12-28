@@ -1,0 +1,10 @@
+indirizzo	righe	nome
+000448cc	31	drop_glue<std::sync::poison::PoisonError<{backref_14}::mutex::MutexGuard<core::option::Option<alloc::rcs::arc::Arc<rx_miner::JobShared>>>>>
+00044948	399	drop_glue<std::thread::lifecycle::spawn_unchecked<rx_miner::run::{closure#0},()>::{closure#0}>
+00045038	41	drop_glue<std::thread::lifecycle::spawn_unchecked<rx_miner::run::{closure#0},()>::{closure#0}>
+000450b0	65	drop_glue<std::thread::lifecycle::spawn_unchecked<rx_miner::bench_one::{closure#0},()>::{closure#0}>
+000451c8	24	drop_glue<rx_miner::config::PoolConfig>
+00045bb4	18	<std[62def1a476a339ae]::sync::poison::PoisonError<std[62def1a476a339ae]::sync::poison::mutex::MutexGuard<core[86f146e2ad68f8a7]::option::Option<alloc[37ed57566a940a6f]::rcs::arc::Arc<rx_miner[345861c5da7ce96b]::JobShared>>>>>
+00045d78	13	__rust_begin_short_backtrace<std::thread::lifecycle::spawn_unchecked<rx_miner::run::{closure#0},()>::{closure#0}::{closure#0}::{closure#0},()>
+00045d84	1268	__rust_begin_short_backtrace<rx_miner::run::{closure#0},()>
+00047940	1802	__rust_begin_short_backtrace<rx_miner::run::{closure#0},()>
