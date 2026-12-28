@@ -73,3 +73,4 @@ old_path	new_path
 64_Pipsa_Mirai_ARM	FAMILIES/Mirai/Bot_DDoS/64_Pipsa_Mirai_ARM
 65_RX_Miner_Rust_TVBox	FAMILIES/Monero_Miners/Miner/65_RX_Miner_Rust_TVBox
 66_Go_Proxy_Relay	FAMILIES/Proxy_Go_Relay/Proxy/66_Go_Proxy_Relay
+67_Redis_DevTcp_Dropper_DuckDNS	FAMILIES/Redis_Attacks/Loader_Dropper/67_Redis_DevTcp_Dropper_DuckDNS

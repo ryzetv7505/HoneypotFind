@@ -14,6 +14,7 @@ Categories and folders of this family (`FAMILIES/Redis_Attacks/<category>/<folde
 - [23_Redis_Cron_XMRig_Linux](Loader_Dropper/23_Redis_Cron_XMRig_Linux/) — an attacker turns the exposed Redis into a replica of theirs (`SLAVEOF`) and makes it load a module with the `system.exec` command. With that it downloads from a…
 - [33_Redis_RedisRaider](Loader_Dropper/33_Redis_RedisRaider/) — an attacker uses exposed Redis to write a cron file that downloads and runs, every minute, a program disguised as a PNG image. The sequence matches RedisRaider, but…
 - [42_Redis_Cron_Loader_Variants](Loader_Dropper/42_Redis_Cron_Loader_Variants/) — commands sent to an open Redis that insert a cron line to download and run a program from an attacker's server; plus a Lua check and an official XMRig.
+- [67_Redis_DevTcp_Dropper_DuckDNS](Loader_Dropper/67_Redis_DevTcp_Dropper_DuckDNS/) — a cron line that downloads with bash `/dev/tcp` (no curl/wget) a packed ELF, plus a Redis module that calls `system()` to fetch `r.sh` from a DuckDNS host.
 
 ## Miner
 

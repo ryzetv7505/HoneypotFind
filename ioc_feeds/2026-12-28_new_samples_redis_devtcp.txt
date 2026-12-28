@@ -1,0 +1,9 @@
+# 2026-12-28 batch 2 - Redis /dev/tcp dropper (folder 67)
+# sha256
+a900a73a4204b8ca8c02dd98e6ff0aa126a7a1646e4daca31c8f347813412f5b
+b4c14ab8f3d99f1450a9c6bb83becbd567ac6484c68fe363fdd53d52a46e8d60
+cff3a2dc79e9bb161a54ab4180af344be29a1e84500f1024400220d60d8a7161
+# network (defanged)
+220[.]180[.]99[.]71:60105
+elwqelwqele[.]duckdns[.]org
+hxxp://elwqelwqele[.]duckdns[.]org/r[.]sh

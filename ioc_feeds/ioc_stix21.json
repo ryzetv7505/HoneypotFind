@@ -2509,6 +2509,86 @@
   {
    "type": "indicator",
    "spec_version": "2.1",
+   "id": "indicator--93e6eb22-91a7-55f6-8ad0-18f31f2a145e",
+   "created": "2026-12-28T13:23:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "220.180.99.71",
+   "description": "c2 | campaign 67_Redis_DevTcp_Dropper_DuckDNS | Port 60105: cron line fetches 'GET /linux' over bash /dev/tcp",
+   "pattern": "[ipv4-addr:value = '220.180.99.71']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-28T13:23:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--388a1b6e-5a84-5efa-875a-ae8a62fb8c43",
+   "created": "2026-12-28T13:47:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "elwqelwqele.duckdns.org",
+   "description": "staging | campaign 67_Redis_DevTcp_Dropper_DuckDNS | Redis module system() downloads /r.sh",
+   "pattern": "[domain-name:value = 'elwqelwqele.duckdns.org']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-28T13:47:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "staging"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--612e3be7-d215-535e-a300-11e2856dd986",
+   "created": "2026-12-28T13:23:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "a900a73a4204b8ca8c02dd98e6ff0aa126a7a1646e4daca31c8f347813412f5b",
+   "description": "payload | campaign 67_Redis_DevTcp_Dropper_DuckDNS | Packed static x86-64 ELF (entropy 7.95); probable 'GET /linux' payload",
+   "pattern": "[file:hashes.'SHA-256' = 'a900a73a4204b8ca8c02dd98e6ff0aa126a7a1646e4daca31c8f347813412f5b']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-28T13:23:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "payload"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d812283d-d235-59ca-9f86-293d0a34b3e1",
+   "created": "2026-12-28T13:23:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "b4c14ab8f3d99f1450a9c6bb83becbd567ac6484c68fe363fdd53d52a46e8d60",
+   "description": "dropper | campaign 67_Redis_DevTcp_Dropper_DuckDNS | Redis cron line using /dev/tcp",
+   "pattern": "[file:hashes.'SHA-256' = 'b4c14ab8f3d99f1450a9c6bb83becbd567ac6484c68fe363fdd53d52a46e8d60']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-28T13:23:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "dropper"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7117f3e9-b370-5f56-8c47-64b336573bba",
+   "created": "2026-12-28T13:47:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "cff3a2dc79e9bb161a54ab4180af344be29a1e84500f1024400220d60d8a7161",
+   "description": "dropper | campaign 67_Redis_DevTcp_Dropper_DuckDNS | Redis module: OnLoad calls system() with download chain",
+   "pattern": "[file:hashes.'SHA-256' = 'cff3a2dc79e9bb161a54ab4180af344be29a1e84500f1024400220d60d8a7161']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-28T13:47:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "dropper"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
    "id": "indicator--980d6515-e4cf-56f2-926e-f65bea829358",
    "created": "2026-12-28T00:00:00.000Z",
    "modified": "2026-12-28T00:00:00.000Z",

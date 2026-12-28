@@ -63,6 +63,7 @@ Categories: see the sub-folder names of each family (for example `Bot_DDoS`, `Lo
 | **Redis_Attacks** | Loader_Dropper | [23_Redis_Cron_XMRig_Linux](Redis_Attacks/Loader_Dropper/23_Redis_Cron_XMRig_Linux/) | an attacker turns the exposed Redis into a replica of theirs (`SLAVEOF`) and makes it load a module with the `system.exec` command. With that it downloads from a… |
 | **Redis_Attacks** | Loader_Dropper | [33_Redis_RedisRaider](Redis_Attacks/Loader_Dropper/33_Redis_RedisRaider/) | an attacker uses exposed Redis to write a cron file that downloads and runs, every minute, a program disguised as a PNG image. The sequence matches RedisRaider, but… |
 | **Redis_Attacks** | Loader_Dropper | [42_Redis_Cron_Loader_Variants](Redis_Attacks/Loader_Dropper/42_Redis_Cron_Loader_Variants/) | commands sent to an open Redis that insert a cron line to download and run a program from an attacker's server; plus a Lua check and an official XMRig. |
+| **Redis_Attacks** | Loader_Dropper | [67_Redis_DevTcp_Dropper_DuckDNS](Redis_Attacks/Loader_Dropper/67_Redis_DevTcp_Dropper_DuckDNS/) | a cron line that downloads with bash `/dev/tcp` a packed ELF, plus a Redis module that calls `system()` to fetch a script from a DuckDNS host. |
 | **Redis_Attacks** | Miner | [28_Redis_Lua_Miner](Redis_Attacks/Miner/28_Redis_Lua_Miner/) | an attacker escapes the Redis Lua sandbox, downloads a script that installs a miner and a program that looks for other Redis instances to infect. |
 | **Redis_Attacks** | Miner | [49_Redis_XMRig_Relay](Redis_Attacks/Miner/49_Redis_XMRig_Relay/) | a script makes the victim download a cryptocurrency miner that uses the victim's processor. |
 | **Redis_Attacks** | Proxy | [14_Redis_Microsocks_Proxy](Redis_Attacks/Proxy/14_Redis_Microsocks_Proxy/) | An attacker exploits Redis exposed on `:6379` to write persistence cron jobs (`/etc/cron.d/a4hunt`, `/var/spool/cron/root`) and download a **non-stripped** static… |
@@ -79,4 +80,4 @@ Categories: see the sub-folder names of each family (for example `Bot_DDoS`, `Lo
 | **YBot_YokaiNet** | Bot_DDoS | [56_YBot_YokaiNet_ARM](YBot_YokaiNet/Bot_DDoS/56_YBot_YokaiNet_ARM/) | a bot for routers and DVRs that exploits a dozen known flaws, installs itself in many ways and kills competing malware. |
 | **wj0s** | Bot_DDoS | [51_ADB_wj0s_Network_Dispatch](wj0s/Bot_DDoS/51_ADB_wj0s_Network_Dispatch/) | a very aggressive DDoS bot for Android and Linux: it hides, eliminates competitors and reinstalls itself in dozens of ways. |
 
-Total: 72 campaign folders in 44 families.
+Total: 73 campaign folders in 44 families.

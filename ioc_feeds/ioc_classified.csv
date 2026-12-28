@@ -172,3 +172,9 @@ td-gw-01.f1push-eino.workers.dev,domain,c2,25_Docker_R2_Agent,2026-12-23T00:00Z,
 16.216.65.169,ipv4,c2|staging,08_ADB_Android_Malware/02_Qkuys,2026-12-28T00:00Z,Qkuys installer v3 campagna bot169 (CNC_IP e indirizzo in chiaro nel bot)
 64.89.160.222,ipv4,unverified,63_AK_Respawn_Bot_ARM,2026-12-28T00:00Z,Address in clear in the ARM ak-respawn bot (same /24 as 64.89.163.173)
 49dEvbue6cybKryTs4NRv3BMdVT9dRP2mb4rxwNGyssYSzbuyx8A4W51Xqkw5oAnoQ4Q39fRrTJAaAsNozA1TykV9JgfYhm,monero_address,mining_wallet,65_RX_Miner_Rust_TVBox,2026-12-28T00:00Z,Portafoglio in rx-miner.toml (pool supportxmr; worker tvbox-x96-01)
+220.180.99.71,ipv4,c2,67_Redis_DevTcp_Dropper_DuckDNS,2026-12-28T13:23Z,Port 60105: cron line fetches 'GET /linux' over bash /dev/tcp
+elwqelwqele.duckdns.org,domain,staging,67_Redis_DevTcp_Dropper_DuckDNS,2026-12-28T13:47Z,Redis module system() downloads /r.sh
+http://elwqelwqele.duckdns.org/r.sh,url,staging,67_Redis_DevTcp_Dropper_DuckDNS,2026-12-28T13:47Z,Shell stager run with argument 'redis'
+a900a73a4204b8ca8c02dd98e6ff0aa126a7a1646e4daca31c8f347813412f5b,sha256,payload,67_Redis_DevTcp_Dropper_DuckDNS,2026-12-28T13:23Z,Packed static x86-64 ELF (entropy 7.95); probable 'GET /linux' payload
+b4c14ab8f3d99f1450a9c6bb83becbd567ac6484c68fe363fdd53d52a46e8d60,sha256,dropper,67_Redis_DevTcp_Dropper_DuckDNS,2026-12-28T13:23Z,Redis cron line using /dev/tcp
+cff3a2dc79e9bb161a54ab4180af344be29a1e84500f1024400220d60d8a7161,sha256,dropper,67_Redis_DevTcp_Dropper_DuckDNS,2026-12-28T13:47Z,Redis module: OnLoad calls system() with download chain
