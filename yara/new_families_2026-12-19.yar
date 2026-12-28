@@ -1,4 +1,4 @@
-// Famiglie catturate il 2026-12-19 (cartelle 45-49). Regole su stringhe: una ricompilazione le aggira.
+// Famiglie catturate il 2026-12-19 (cartelle 45-49). Regole su strings: una ricompilazione le aggira.
 
 rule Mirai_SORA_Phantom_ThinkPHP
 {
@@ -15,7 +15,7 @@ rule Mirai_SORA_Phantom_ThinkPHP
 rule BillGates_Linux
 {
     meta:
-        folder = "46_SSH_BillGates_e_Client_DDoS_Go"
+        folder = "46_SSH_BillGates_and_Client_DDoS_Go"
     strings:
         $a = "CThreadMonGates" ascii
         $b = "CUpdateGates" ascii
@@ -27,7 +27,7 @@ rule BillGates_Linux
 rule Go_DDoS_Client_GGGG
 {
     meta:
-        folder = "46_SSH_BillGates_e_Client_DDoS_Go"
+        folder = "46_SSH_BillGates_and_Client_DDoS_Go"
     strings:
         $a = "/Desktop/GGGG-55555/Client/" ascii
         $b = "main.Socks5Auth" ascii
@@ -39,7 +39,7 @@ rule Go_DDoS_Client_GGGG
 rule Go_Dropper_Kill2w5
 {
     meta:
-        folder = "46_SSH_BillGates_e_Client_DDoS_Go"
+        folder = "46_SSH_BillGates_and_Client_DDoS_Go"
     strings:
         $a = "/Desktop/kill2w5/main.go" ascii
         $b = "main.releaseAndRunWeb3Server" ascii
@@ -52,7 +52,7 @@ rule APK_TvService_SysBinder
     meta:
         folder = "47_ADB_TVService_APK"
     strings:
-        // nomi delle voci ZIP (il contenuto e' compresso)
+        // ZIP entry names (the content is compressed)
         $a = "assets/a3" ascii
         $b = "libsysbinder.so" ascii
         $c = "assets/a6" ascii

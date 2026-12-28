@@ -4,7 +4,7 @@
 rule Angel_C2_Agent_Rust
 {
     meta:
-        description = "Agente C2 'angel' (Rust, ARM): stringhe di protocollo e moduli"
+        description = "Agente C2 'angel' (Rust, ARM): strings di protocollo e moduli"
         reference = "30_Angel_C2_Agent/INFO.md"
     strings:
         $p1 = "angel-stream"
@@ -111,7 +111,7 @@ rule Redis_Linux_Rust_Worm_UPX_NRV2E
 rule Redis_Linux_Rust_Worm_Unpacked
 {
     meta:
-        description = "redis_linux (Rust x86-64) spacchettato: stringhe del worm Redis/SSH"
+        description = "redis_linux (Rust x86-64) spacchettato: strings del worm Redis/SSH"
         reference = "23_Redis_Cron_XMRig_Linux/INFO.md"
     strings:
         $a = "start/finish fast: redis:env("

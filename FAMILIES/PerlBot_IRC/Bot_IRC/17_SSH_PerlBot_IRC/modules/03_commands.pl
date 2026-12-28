@@ -1,0 +1,77 @@
+# Espressioni che riconoscono i comandi (corpi omessi)
+# Excerpt for analysis from the sample with SHA-256
+# 707773343261488cb5b754d9831bb24f183cbc11753a7cadac520ea41577ffb5
+# NOT executable: network, shell, eval and attacks are removed; IOCs defanged.
+die "estratto non eseguibile\n";
+
+# line 131: $arg =~ /^\!(.*)/
+# line 132: $arg =~ /^\!nick/
+# line 133: $arg =~ /^\@(.*)/
+# line 171: $funcarg =~ /^killme/
+# line 179: $funcarg =~ /^commands/
+# line 226: $funcarg =~ /^linuxhelp/
+# line 239: $funcarg =~ /^help/
+# line 251: $funcarg =~ /^flooding/
+# line 261: $funcarg =~ /^irc/
+# line 273: $funcarg =~ /^ddos/
+# line 287: $funcarg =~ /^news/
+# line 293: $funcarg =~ /^hacking/
+# line 308: $funcarg =~ /^extras/
+# line 322: $funcarg =~ /^system/
+# line 325: $funcarg =~ /^sys/
+# line 343: $funcarg =~ /^milw0rm/
+# line 379: $funcarg =~ /^version/
+# line 386: $funcarg =~ /^install-syn/
+# line 395: $funcarg =~ /^syn\s+(.*)\s+(\d+)\s+(\d+)/
+# line 414: $funcarg =~ /^portscan (.*)/
+# line 441: $funcarg =~ /^packetstorm/
+# line 472: $funcarg =~ /^socks5/
+# line 521: $funcarg =~ /^nmap\s+(.*)\s+(\d+)\s+(\d+)/
+# line 549: $funcarg =~ /^logcleaner/
+# line 552: $funcarg =~ /^Cleandabitch/
+# line 585: $funcarg =~ /^sql2\s+(.*?)\s+(.*)\s+(\d+)/
+# line 700: $funcarg =~ /^autoscan\s+(.*)\s+http\:\/\/(.*?)\/(.*?)\s+(\d+)/
+# line 753: $funcarg =~ /^sql\s+(.*)\s+(\d+)/
+# line 808: $funcarg =~ /^unixable/
+# line 811: $funcarg =~ /^unixme/
+# line 971: $funcarg =~ /^sendmail\s+(.*)\s+(.*)\s+(.*)\s+(.*)/
+# line 993: $funcarg =~ /^cleartmp/
+# line 996: $funcarg =~ /^no/
+# line 1004: $funcarg =~ /^msgflood (.+?) (.*)/
+# line 1012: $funcarg =~ /^dunixflood (.*)/
+# line 1019: $funcarg =~ /^ctcpflood (.*)/
+# line 1027: $funcarg =~ /^noticeflood (.*)/
+# line 1034: $funcarg =~ /^channelflood/
+# line 1041: $funcarg =~ /^maxiflood(.*)/
+# line 1053: $funcarg =~ /^reset/
+# line 1056: $funcarg =~ /^join (.*)/
+# line 1059: $funcarg =~ /^part (.*)/
+# line 1062: $funcarg =~ /^voice (.*)/
+# line 1065: $funcarg =~ /^devoice (.*)/
+# line 1068: $funcarg =~ /^halfop (.*)/
+# line 1071: $funcarg =~ /^dehalfop (.*)/
+# line 1074: $funcarg =~ /^owner (.*)/
+# line 1077: $funcarg =~ /^deowner (.*)/
+# line 1080: $funcarg =~ /^op (.*)/
+# line 1083: $funcarg =~ /^deop (.*)/
+# line 1093: $funcarg =~ /^udp\s+(.*)\s+(\d+)\s+(\d+)/
+# line 1109: $funcarg =~ /^tcpflood\s+(.*)\s+(\d+)\s+(\d+)/
+# line 1126: $funcarg =~ /^sqlflood\s+(.*)\s+(\d+)/
+# line 1143: $funcarg =~ /^back\s+(.*)\s+(\d+)/
+# line 1147: $funcarg =~ /^shhcon\s+(.*)\s+(\d+)/
+# line 1176: $funcarg =~ /^multiscan\s+(.*?)\s+(.*)/
+# line 1266: $funcarg =~ /^httpflood\s+(.*)\s+(\d+)/
+# line 1285: $funcarg =~ /^udpflood\s+(.*)\s+(\d+)\s+(\d+)/
+# line 1306: $case =~ /^join (.*)/
+# line 1309: $case =~ /^part (.*)/
+# line 1312: $case =~ /^rejoin\s+(.*)/
+# line 1325: $case =~ /^op/
+# line 1331: $case =~ /^deop/
+# line 1337: $case =~ /^msg\s+(\S+) (.*)/
+# line 1341: $case =~ /^flood\s+(\d+)\s+(\S+) (.*)/
+# line 1347: $case =~ /^ctcp\s+(\S+) (.*)/
+# line 1351: $case =~ /^ctcpflood\s+(\d+)\s+(\S+) (.*)/
+# line 1357: $case =~ /^nick (.*)/
+# line 1361: $case =~ /^connect\s+(\S+)\s+(\S+)/
+# line 1365: $case =~ /^raw (.*)/
+# line 1369: $case =~ /^eval (.*)/

@@ -1,4 +1,4 @@
-// Famiglie catturate il 2026-12-17/18 (cartelle 35-44). Regole basate su stringhe: una ricompilazione le aggira.
+// Famiglie catturate il 2026-12-17/18 (cartelle 35-44). Regole basate su strings: una ricompilazione le aggira.
 
 rule IoTBot_Client_Nbd
 {
@@ -31,7 +31,7 @@ rule Go_BOTD_Flooder
 {
     meta:
         description = "Bot Go con funzioni main.register/poll/submit e flood TCP/UDP/HTTP/DNS"
-        folder = "38_Go_BOTD_Bot_e_Dropper_Kaf"
+        folder = "38_Go_BOTD_Bot_and_Dropper_Kaf"
     strings:
         $f1 = "main.killOldInstances" ascii
         $f2 = "main.acquireLock" ascii
@@ -47,7 +47,7 @@ rule Kaf_Dropper_Script
 {
     meta:
         description = "Dropper shell che scarica bot_<arch>.u con wget/busybox/tftp su molte porte"
-        folder = "38_Go_BOTD_Bot_e_Dropper_Kaf"
+        folder = "38_Go_BOTD_Bot_and_Dropper_Kaf"
     strings:
         $a = "bot_amd64" ascii
         $b = "bot_mipsel" ascii
@@ -61,7 +61,7 @@ rule Mirai_Gpon_Huawei_Jaws_Scanners
 {
     meta:
         description = "Mirai con scanner GPON, Huawei (CVE-2017-17215) e JAWS"
-        folder = "35_Mirai_Rhex_e_Gpon_Jaws"
+        folder = "35_Mirai_Rhex_and_Gpon_Jaws"
     strings:
         $a = "gpon443_scanner" ascii
         $b = "huaweiscanner_scanner_init" ascii
@@ -75,7 +75,7 @@ rule Mirai_Rhex_Methods
 {
     meta:
         description = "Mirai con metodi di attacco *rhex"
-        folder = "35_Mirai_Rhex_e_Gpon_Jaws"
+        folder = "35_Mirai_Rhex_and_Gpon_Jaws"
     strings:
         $a = "attack_method_synrhex" ascii
         $b = "attack_method_ackrhex" ascii
@@ -89,7 +89,7 @@ rule ADB_Trinity_Spreader
 {
     meta:
         description = "trinity: diffusore che pilota adb e usa /data/local/tmp/{trinity,endat,m7m,xig}"
-        folder = "36_ADB_Trinity_Spreader_e_APK"
+        folder = "36_ADB_Trinity_Spreader_and_APK"
     strings:
         $a = "/data/local/tmp/trinity" ascii
         $b = "/data/local/tmp/endat" ascii
@@ -117,7 +117,7 @@ rule MIPS_Persistent_Bot_Chattr
 {
     meta:
         description = "Bot MIPS con persistenza multipla e chattr +i"
-        folder = "40_MIPS_Bot_Persistente_e_Mozi_UPX"
+        folder = "40_MIPS_Bot_Persistent_and_Mozi_UPX"
     strings:
         $a = "chattr +i /var/tmp/%s" ascii
         $b = "System Service" ascii
@@ -131,7 +131,7 @@ rule Docker_XMRig_Worm_Sysd
 {
     meta:
         description = "Installatore XMRig in /usr/lib/.sysd con servizio xmrigd e worm Docker 2375"
-        folder = "41_Docker_XMRig_Worm_e_RZR_Agent"
+        folder = "41_Docker_XMRig_Worm_and_RZR_Agent"
     strings:
         $a = "/usr/lib/.sysd" ascii
         $b = "xmrigd.service" ascii
@@ -144,7 +144,7 @@ rule RZR_Agent
 {
     meta:
         description = "Agente rzr (Python o shell) con C2 ntfy.sh"
-        folder = "41_Docker_XMRig_Worm_e_RZR_Agent"
+        folder = "41_Docker_XMRig_Worm_and_RZR_Agent"
     strings:
         $a = "RZR_C2" ascii
         $b = "ntfy.sh" ascii
@@ -158,7 +158,7 @@ rule Redis_Cron_DevTcp_GetLinux
 {
     meta:
         description = "Riga cron che scarica via /dev/tcp con GET /linux"
-        folder = "42_Redis_Cron_Loader_Varianti"
+        folder = "42_Redis_Cron_Loader_Variants"
     strings:
         $a = "/dev/tcp/" ascii
         $b = "echo -n 'GET /linux'" ascii

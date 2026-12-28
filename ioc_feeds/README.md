@@ -1,28 +1,28 @@
 # IOC Feeds & Watchlists
 
-| File | Formato | Uso consigliato |
+| File | Format | Recommended use |
 |---|---|---|
-| [ioc_classified.csv](ioc_classified.csv) | CSV | **Consigliato per SIEM/SOAR:** separa `c2`, `staging`, `scan_source`, `mining_pool`, `egress_check`; `unverified` = trovato nel binario, ruolo non verificato (non usare per il blocco) |
-| [2026-12-28_nuovi_sample.txt](2026-12-28_nuovi_sample.txt) | TXT (datato) | Qkuys bot169 (08/02), bot ak (63), pipsa (64), rx-miner (65), proxy Go (66), bot Zig (60), `exp.so` (23) e altri (`2026-12-28`) |
-| [2026-12-26_nuovi_sample.txt](2026-12-26_nuovi_sample.txt) | TXT (datato) | Cerberus (59), bot Go (60), Redis rstrike (61), Mirai Cult (62), Qkuys v3 e varianti 02/37/41/48/50/58 (`2026-12-26`) |
-| [2026-12-24_nuovi_sample.txt](2026-12-24_nuovi_sample.txt) | TXT (datato) | Client IoTBot (37) e riga cron Redis (42) (`2026-12-24`) |
-| [2026-12-23_nuovi_sample.txt](2026-12-23_nuovi_sample.txt) | TXT (datato) | Agente Rust TD (25) e installatori Mirai (50) (`2026-12-23`) |
-| [2026-12-22_nuovi_sample_56-58_e_varianti.txt](2026-12-22_nuovi_sample_56-58_e_varianti.txt) | TXT (datato) | Snapshot cartelle 56–58 e varianti 02/37/42/48/50 (`2026-12-22`) |
-| [2026-12-21_nuovi_sample_50-55.txt](2026-12-21_nuovi_sample_50-55.txt) | TXT (datato) | Snapshot cartelle 50–55 e varianti 44/47/48 (`2026-12-21`) |
-| [2026-12-19_nuovi_sample_45-49.txt](2026-12-19_nuovi_sample_45-49.txt) | TXT (datato) | Snapshot cartelle 45–49 e varianti 25/37 (`2026-12-19`) |
-| [2026-12-18_nuovi_sample_35-44.txt](2026-12-18_nuovi_sample_35-44.txt) | TXT (datato) | Snapshot cartelle 35–44 (`2026-12-17/18`): hash, IP, wallet; servizi legittimi usati come canale indicati come tali |
-| [2026-12-15_angel_hiroshima_redis.txt](2026-12-15_angel_hiroshima_redis.txt) | TXT (datato) | Snapshot agente `angel`, Mirai Hiroshima, Mirai ARM7, RedisRaider-like, aggiornamenti 04/11/22/23/25 (`2026-12-15`) |
-| [2026-12-09_poseidon_spider_rupy_ldcfg.txt](2026-12-09_poseidon_spider_rupy_ldcfg.txt) | TXT (datato) | Snapshot Poseidon, client Telnet XMRig, spider, rupy, riscatto PostgreSQL (`2026-12-09`) |
-| [2026-12-08_adb_qkuys_bot.txt](2026-12-08_adb_qkuys_bot.txt) | TXT (datato) | Snapshot bot ADB `7.5Pro` (`2026-12-08`) |
-| [2026-12-08_perfctl_postgresql.txt](2026-12-08_perfctl_postgresql.txt) | TXT (datato) | Snapshot dropper perfctl via PostgreSQL (`2026-12-08`) |
-| [2026-12-08_perlbot_irc.txt](2026-12-08_perlbot_irc.txt) | TXT (datato) | Snapshot bot IRC Perl (`2026-12-08`) |
-| [2026-12-08_std000_pkgd.txt](2026-12-08_std000_pkgd.txt) | TXT (datato) | Snapshot STD000 `pkgd` (`2026-12-08`) |
-| [2026-12-08_postgresql_xmrig.txt](2026-12-08_postgresql_xmrig.txt) | TXT (datato) | Snapshot PostgreSQL XMRig (`2026-12-08`) |
-| [2026-12-08_ssh_miner_prep.txt](2026-12-08_ssh_miner_prep.txt) | TXT (datato) | Snapshot giornaliero SSH miner prep (`2026-12-08`) |
-| [2026-12-07_redis_docker_mozi.txt](2026-12-07_redis_docker_mozi.txt) | TXT (datato) | Snapshot giornaliero Redis / Docker / Mozi (`2026-12-07`) |
-| [2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt](2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) | TXT (datato) | Snapshot giornaliero per diff rapidi |
-| [ioc_ips.txt](ioc_ips.txt) | TXT (`121` IP) | Blocklist cumulativa IPv4 (applicare TTL sugli scanner) |
-| [ioc_domains.txt](ioc_domains.txt) | TXT (`36` domini) | Domini C2 / staging (anche `.onion`) |
-| [ioc_stix21.json](ioc_stix21.json) | STIX 2.1 | Bundle STIX 2.1 degli indicatori (generato da `tools/build_stix.py`) |
-| [ioc_sha256.txt](ioc_sha256.txt) | TXT (`415` hash) | Tutti gli SHA-256 dei campioni archiviati |
-| [c2_watch.json](c2_watch.json) / [c2_watch.jsonl](c2_watch.jsonl) | JSON / JSONL | Watchlist strutturata ed eventi append-only |
+| [ioc_classified.csv](ioc_classified.csv) | CSV | **Recommended for SIEM/SOAR:** separates `c2`, `staging`, `scan_source`, `mining_pool`, `egress_check`; `unverified` = found in the binary, role not verified (do not use for blocking) |
+| [2026-12-28_new_samples.txt](2026-12-28_new_samples.txt) | TXT (dated) | Qkuys bot169 (08/02), ak bot (63), pipsa (64), rx-miner (65), Go proxy (66), Zig bot (60), `exp.so` (23) and others (`2026-12-28`) |
+| [2026-12-26_new_samples.txt](2026-12-26_new_samples.txt) | TXT (dated) | Cerberus (59), Go bot (60), Redis rstrike (61), Mirai Cult (62), Qkuys v3 and variants 02/37/41/48/50/58 (`2026-12-26`) |
+| [2026-12-24_new_samples.txt](2026-12-24_new_samples.txt) | TXT (dated) | IoTBot client (37) and Redis cron line (42) (`2026-12-24`) |
+| [2026-12-23_new_samples.txt](2026-12-23_new_samples.txt) | TXT (dated) | TD Rust agent (25) and Mirai installers (50) (`2026-12-23`) |
+| [2026-12-22_new_samples_56-58_and_variants.txt](2026-12-22_new_samples_56-58_and_variants.txt) | TXT (dated) | Snapshot of folders 56–58 and variants 02/37/42/48/50 (`2026-12-22`) |
+| [2026-12-21_new_samples_50-55.txt](2026-12-21_new_samples_50-55.txt) | TXT (dated) | Snapshot of folders 50–55 and variants 44/47/48 (`2026-12-21`) |
+| [2026-12-19_new_samples_45-49.txt](2026-12-19_new_samples_45-49.txt) | TXT (dated) | Snapshot of folders 45–49 and variants 25/37 (`2026-12-19`) |
+| [2026-12-18_new_samples_35-44.txt](2026-12-18_new_samples_35-44.txt) | TXT (dated) | Snapshot of folders 35–44 (`2026-12-17/18`): hashes, IPs, wallets; legitimate services abused as a channel are labelled as such |
+| [2026-12-15_angel_hiroshima_redis.txt](2026-12-15_angel_hiroshima_redis.txt) | TXT (dated) | Snapshot of the `angel` agent, Mirai Hiroshima, Mirai ARM7, RedisRaider-like, updates 04/11/22/23/25 (`2026-12-15`) |
+| [2026-12-09_poseidon_spider_rupy_ldcfg.txt](2026-12-09_poseidon_spider_rupy_ldcfg.txt) | TXT (dated) | Snapshot of Poseidon, Telnet XMRig client, spider, rupy, PostgreSQL ransom (`2026-12-09`) |
+| [2026-12-08_adb_qkuys_bot.txt](2026-12-08_adb_qkuys_bot.txt) | TXT (dated) | Snapshot of the ADB `7.5Pro` bot (`2026-12-08`) |
+| [2026-12-08_perfctl_postgresql.txt](2026-12-08_perfctl_postgresql.txt) | TXT (dated) | Snapshot of the perfctl dropper via PostgreSQL (`2026-12-08`) |
+| [2026-12-08_perlbot_irc.txt](2026-12-08_perlbot_irc.txt) | TXT (dated) | Snapshot of the Perl IRC bot (`2026-12-08`) |
+| [2026-12-08_std000_pkgd.txt](2026-12-08_std000_pkgd.txt) | TXT (dated) | Snapshot of STD000 `pkgd` (`2026-12-08`) |
+| [2026-12-08_postgresql_xmrig.txt](2026-12-08_postgresql_xmrig.txt) | TXT (dated) | Snapshot of PostgreSQL XMRig (`2026-12-08`) |
+| [2026-12-08_ssh_miner_prep.txt](2026-12-08_ssh_miner_prep.txt) | TXT (dated) | Daily snapshot of SSH miner prep (`2026-12-08`) |
+| [2026-12-07_redis_docker_mozi.txt](2026-12-07_redis_docker_mozi.txt) | TXT (dated) | Daily snapshot of Redis / Docker / Mozi (`2026-12-07`) |
+| [2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt](2026-12-06_mirai-mrx3_beekeeper_wowowcow.txt) | TXT (dated) | Daily snapshot for quick diffs |
+| [ioc_ips.txt](ioc_ips.txt) | TXT (`121` IP) | Cumulative IPv4 blocklist (apply a TTL to scanners) |
+| [ioc_domains.txt](ioc_domains.txt) | TXT (`36` domains) | C2 / staging domains (including `.onion`) |
+| [ioc_stix21.json](ioc_stix21.json) | STIX 2.1 | STIX 2.1 bundle of the indicators (generated by `tools/build_stix.py`) |
+| [ioc_sha256.txt](ioc_sha256.txt) | TXT (`415` hashes) | All SHA-256 hashes of the archived samples |
+| [c2_watch.json](c2_watch.json) / [c2_watch.jsonl](c2_watch.jsonl) | JSON / JSONL | Structured watchlist and append-only events |

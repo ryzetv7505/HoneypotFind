@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila tutte le regole e verifica quelle STD000 su file sintetici (nessun campione reale, nessun codice eseguibile).
+# Compiles all rules and tests the STD000 ones on synthetic files (no real sample, no executable code).
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d)

@@ -1,4 +1,4 @@
-// Famiglie e varianti catturate il 2026-12-22 (cartelle 56-58 e varianti 02/48). Regole su stringhe o strutture: una ricompilazione le aggira.
+// Famiglie e varianti catturate il 2026-12-22 (cartelle 56-58 e varianti 02/48). Regole su strings o strutture: una ricompilazione le aggira.
 
 rule YBot_YokaiNet_ARM
 {
@@ -43,7 +43,7 @@ rule Kworkerd_Payload_Decrypted_MIPS
 rule Redis_Hui_Probe_256
 {
     meta:
-        folder = "57_Redis_Sonde_Hui"
+        folder = "57_Redis_Probes_Hui"
         note = "sonde di 256 B: intestazione anomala + riempimento con una sola lettera A-Z"
     strings:
         $t1 = { 00 10 00 FF FF FF FF 03 }
@@ -56,7 +56,7 @@ rule Redis_Hui_Probe_256
 rule Redis_Cron_DevTcp_Loader
 {
     meta:
-        folder = "42_Redis_Cron_Loader_Varianti"
+        folder = "42_Redis_Cron_Loader_Variants"
         note = "riga cron con /dev/tcp e GET /linux: coincide con tutte le varianti di 23 e 42"
     strings:
         $a = "/dev/tcp/" ascii

@@ -1,9 +1,9 @@
-// Famiglie catturate il 2026-12-03..21 (cartelle 50-55). Regole su stringhe: una ricompilazione le aggira.
+// Famiglie catturate il 2026-12-03..21 (cartelle 50-55). Regole su strings: una ricompilazione le aggira.
 
 rule Mirai_Operatore_2_26_145_136
 {
     meta:
-        folder = "50_Mirai_Operatore_2-26-145-136"
+        folder = "50_Mirai_Operator_2-26-145-136"
     strings:
         $a = "attack_wraflood" ascii
         $b = "huawei_kill" ascii
@@ -15,7 +15,7 @@ rule Mirai_Operatore_2_26_145_136
 rule Mirai_Installer_Script_mv
 {
     meta:
-        folder = "50_Mirai_Operatore_2-26-145-136"
+        folder = "50_Mirai_Operator_2-26-145-136"
     strings:
         $a = "Installateur bot Mirai" ascii
         $b = "MIRAI_OK" ascii
@@ -77,7 +77,7 @@ rule Go_GF_Agent_GoFlood
 rule Redis_Module_Downloader_Fsvc
 {
     meta:
-        folder = "55_Redis_Modulo_e_PoC_Zipmap"
+        folder = "55_Redis_Module_and_PoC_Zipmap"
     strings:
         $a = "RedisModule_OnLoad" ascii
         $b = "/pwn_raw_x86_64" ascii

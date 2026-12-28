@@ -51,7 +51,7 @@ rule Telnet_UPX_Miner_Client_LDCFG
 rule Telnet_Miner_Client_Unpacked
 {
     meta:
-        description = "Client ARM decompresso (stringhe di protocollo e miner incorporato)"
+        description = "Client ARM decompresso (strings di protocollo e miner incorporato)"
         reference = "20_Telnet_UPX_XMRig_Dropper/INFO.md"
     strings:
         $a = "VERSONEX:%s|%ld|%d|Hacker"
