@@ -31,75 +31,77 @@ flowchart LR
 
 ## 📂 Captured Malware Families
 
-> **🧭 New to malware analysis?** Open any family folder below to see its beginner guide (`README.md`) with difficulty badges (`🟢 Easy` / `🟡 Medium` / `🔴 Advanced`). For large C botnets ([`02_Mirai_HTTP_Stager/modules/`](02_Mirai_HTTP_Stager/modules) and [`13_Telnet_Zkd_Bot/modules/`](13_Telnet_Zkd_Bot/modules)), key routines (`C2`, `Crypto`, `DDoS`, `Scanner`, `Persistence`) are pre-split into clean readable `.c` files without `libc` noise.
+> **Browse by family:** every campaign folder is grouped by family and malware category under [`FAMIGLIE/`](FAMIGLIE) — see the [family index](FAMIGLIE/README.md).
+
+> **🧭 New to malware analysis?** Open any family folder below to see its beginner guide (`README.md`) with difficulty badges (`🟢 Easy` / `🟡 Medium` / `🔴 Advanced`). For large C botnets ([`02_Mirai_HTTP_Stager/modules/`](FAMIGLIE/Mirai/Bot_DDoS/02_Mirai_HTTP_Stager/modules) and [`13_Telnet_Zkd_Bot/modules/`](FAMIGLIE/Mirai/Bot_DDoS/13_Telnet_Zkd_Bot/modules)), key routines (`C2`, `Crypto`, `DDoS`, `Scanner`, `Persistence`) are pre-split into clean readable `.c` files without `libc` noise.
 
 | Directory | Family / Campaign | Vector / Protocol | Artifacts Included |
 |---|---|---|---|
-| [`01_Mirai_Echo_Loader/`](01_Mirai_Echo_Loader) | **Mirai Echo Loader** | Telnet inline hex ELF | Reports, session logs, decompiled `.c` |
-| [`02_Mirai_HTTP_Stager/`](02_Mirai_HTTP_Stager) | **Mirai HTTP Stager & ChaCha20 Bot (`wowowcow.dns.army`)** | Telnet / HTTP `:8080` | `stager_arm.c`, `stager_x86.c`, `b741717cf459434a_arm7.c`, `b17fb91f18f121fb_arm7.c` (`v1`–`v5`), [REPORT](02_Mirai_HTTP_Stager/REPORT_ARM7_WOWOWCOW.md) |
-| [`03_Deathstar_Dropper/`](03_Deathstar_Dropper) | **Deathstar Dropper** (`smhfatty.sh`) | Multi-arch shell | Shell dropper & analysis |
-| [`04_STD000_DDoS_e_Miner/`](04_STD000_DDoS_e_Miner) | **STD000 DDoS & Miner** (`v1`–`v5` `pkgd`) | IoT / Telnet | Reports & decompiled `.c` |
-| [`05_Docker_CryptoMiner_XMRig/`](05_Docker_CryptoMiner_XMRig) | **XMRig Cryptominer** | Docker API `:2375` | Container abuse forensics |
-| [`06_KITFFB_Mozi_P2P/`](06_KITFFB_Mozi_P2P) | **Mozi P2P** (`Mozi.a` / `Mozi.m`) | IoT + DHT bootstrap | ARM/MIPS decompiled `.c` & DHT IOCs |
-| [`07_Web29c_Botnet/`](07_Web29c_Botnet) | **Web29c Botnet** | IoT / HTTP | Reports & decompiled `.c` |
-| [`08_ADB_Android_Malware/`](08_ADB_Android_Malware) | **Android ADB Botnets & Trojans** | ADB `:5555` | `Hagaseca` (Stage 1+2 Java), `Qkuys` 28-arch, `Most`, `Scrcpy`, `UFO Miner`, `Beekeeper` (`BEEWAVE1` + XMRig) |
-| [`09_Nuovo_Stager_880B/`](09_Nuovo_Stager_880B) | **880B ELF Stager** | Telnet | Decompiled `.c` & analysis |
-| [`10_Docker_Escape_e_HTTP_Droppers/`](10_Docker_Escape_e_HTTP_Droppers) | **Docker Escape & HTTP Droppers** | Docker API `:2375` | Payloads & forensics |
-| [`11_SSH_Nezha_Agent_C2/`](11_SSH_Nezha_Agent_C2) | **Nezha-rs Agent** (`agent2.sh`) | SSH | C2 telemetry & scripts |
-| [`12_Telnet_Kla_Dropper/`](12_Telnet_Kla_Dropper) | **Kla 15-Arch Dropper** (`kla.sh`) | Telnet / HTTP | Shell dropper & IOCs (`85.121.148.131`) |
-| [`13_Telnet_Zkd_Bot/`](13_Telnet_Zkd_Bot) | **Mirai-MRX v3 Bot** (`.zkd`, `MRX3` C2) | Telnet / HTTP | Unstripped ARM7 decompiled `.c`, `MRX3` crypto & IOCs (`204.10.161.68:8443`) |
-| [`14_Redis_Microsocks_Proxy/`](14_Redis_Microsocks_Proxy) | **Redis `a4hunt` / `.a4m2` (`microsocks`)** | Redis `:6379` | Static x86-64 ELF (`1.2 MB`, unstripped), 18-fn disassembly, SOCKS5 `:23448` proxyjacking (`54.86.87.30:8899`) |
-| [`15_SSH_Miner_Prep_Chain/`](15_SSH_Miner_Prep_Chain) | **SSH Miner Preparation Chain** | SSH `scp` | Canary disassembly, killer & pool-probe decompiled `.c`, shell script, XMR wallet |
-| [`16_PostgreSQL_XMRig_XOR/`](16_PostgreSQL_XMRig_XOR) | **PostgreSQL → XMRig (XOR)** | PostgreSQL `:5432` | SQL attack chain, full `watch.sh` runner, wallet & pools, 6 persistence paths, PwnKit (CVE-2021-4034) RE, XOR wrapper analysis (stock XMRig 6.26.0) |
-| [`17_SSH_PerlBot_IRC/`](17_SSH_PerlBot_IRC) | **Perl IRC bot** (`wei`) | SSH `:22` | Static analysis, command list, IOC, YARA (full script not published) |
-| [`18_PostgreSQL_Perfctl_Dropper/`](18_PostgreSQL_Perfctl_Dropper) | **perfctl dropper** | PostgreSQL `:5432` | SQL chain, annotated dropper, User-Agent-gated delivery (confirmed), unpacked Go + embedded Tor binary, 2506 decrypted strings, 10 onion + 4 direct C2, YARA |
-| [`19_HTTP_Poseidon_Bot/`](19_HTTP_Poseidon_Bot) | **Poseidon DDoS bot** (7 builds) | HTTP (Hikvision CVE-2021-36260) | ChaCha20 C2 with a modified constant, 14 attack methods (many for game servers), persistence, detection notes |
-| [`20_Telnet_UPX_XMRig_Dropper/`](20_Telnet_UPX_XMRig_Dropper) | **ARM client with embedded XMRig 6.27.0** | Telnet `:23` | UPX unpacked by emulation, `LDCFG1` config trailer (server, pool, wallet), XOR `0xA7` miner blob |
-| [`21_ADB_Spider_Botnet/`](21_ADB_Spider_Botnet) | **`spider` agent** (14 architectures) | ADB `:5555` | Installer script, miner (RandomX/KawPoW), DDoS and spreading modules |
-| [`22_PostgreSQL_Ransom_Note/`](22_PostgreSQL_Ransom_Note) | **`readme_to_recover` ransom note** | PostgreSQL `:5432` | SQL sequence, message, wallet and contact |
-| [`23_Redis_Cron_XMRig_Linux/`](23_Redis_Cron_XMRig_Linux) | **Redis `SLAVEOF` → `exp.so` → `/dev/tcp` cron → Rust worm + XMRig** | Redis `:6379`, SSH | Module decompiled `.c`, UPX unpack script, YARA, IOCs |
-| [`24_Telnet_Flutter_Downloader/`](24_Telnet_Flutter_Downloader) | **"Flutter Botnet" downloader** (`dl.sh`, 11 arch, 7 persistence methods) | Telnet | Defanged script, YARA, IOCs (`heybich.duckdns[.]org`) |
-| [`25_Docker_R2_Agent/`](25_Docker_R2_Agent) | **Docker API → `sh-v1.txt` → Rust agent** | Docker `:2375` | Docs, code, YARA, IOCs |
-| [`26_ADB_Juan_Bot/`](26_ADB_Juan_Bot) | **`juan.apk` + `qv3` bot** (DDoS, miner, killer) | ADB `:5555` | Docs, code, YARA, IOCs |
-| [`27_ADB_TV_Worm/`](27_ADB_TV_Worm) | **`tv.apk` (CoinHive) + ADB worm** | ADB `adb push` | Docs, code, YARA, IOCs |
-| [`28_Redis_Lua_Miner/`](28_Redis_Lua_Miner) | **Lua sandbox escape → spreader + miner** | Redis `:6379` | Docs, code, YARA, IOCs |
-| [`29_SSH_ProxyBase/`](29_SSH_ProxyBase) | **ProxyBase proxyjacking** | SSH | Docs, code, YARA, IOCs |
-| [`30_Angel_C2_Agent/`](30_Angel_C2_Agent) | **`angel` C2 agent** (Rust ARMv7, 3 builds + `agent.conf`) | Telnet → HTTP | Docs, YARA, IOCs |
-| [`31_Hiroshima_Mirai_UPX/`](31_Hiroshima_Mirai_UPX) | **Mirai/Satori `.hiroshima`** (UPX LZMA, HG532/GPON/jaws exploits) | Telnet → HTTP | Docs, UPX unpack script, YARA, IOCs |
-| [`32_Mirai_ARM7_Unstripped/`](32_Mirai_ARM7_Unstripped) | **Mirai ARM7 with symbols** (`stdhex`, `mixamp`, Minecraft) | Telnet → HTTP | Docs, YARA, IOCs |
-| [`33_Redis_RedisRaider/`](33_Redis_RedisRaider) | **Redis cron `apache` → `/tmp/mysql`** (RedisRaider-like) | Redis `:6379` | Docs, YARA, IOCs |
-| [`35_Mirai_Rhex_e_Gpon_Jaws/`](35_Mirai_Rhex_e_Gpon_Jaws) | **Mirai `rhex` + scanner GPON/Huawei/JAWS (ARM)** | ADB | Docs, YARA, IOCs |
-| [`36_ADB_Trinity_Spreader_e_APK/`](36_ADB_Trinity_Spreader_e_APK) | **ADB `trinity` spreader + encrypted blobs + 2 APKs** | ADB `:5555` | Docs, YARA, IOCs |
-| [`37_IoTBot_Panel_C2/`](37_IoTBot_Panel_C2) | **IoTBot (ARM C client + POSIX script, web panel)** | Telnet | Docs, YARA, IOCs |
-| [`38_Go_BOTD_Bot_e_Dropper_Kaf/`](38_Go_BOTD_Bot_e_Dropper_Kaf) | **Go `BOTD` DDoS bot + `kaf.sh` dropper** | HTTP / Telnet | Docs, YARA, IOCs |
-| [`39_ARMv7_Flooder_UDPKill/`](39_ARMv7_Flooder_UDPKill) | **ARMv7 flooder (game methods, HTTP bypass)** | ADB | Docs, YARA, IOCs |
-| [`40_MIPS_Bot_Persistente_e_Mozi_UPX/`](40_MIPS_Bot_Persistente_e_Mozi_UPX) | **Persistent MIPS bot + two Mozi-like UPX ELFs** | Telnet | Docs, YARA, IOCs |
-| [`41_Docker_XMRig_Worm_e_RZR_Agent/`](41_Docker_XMRig_Worm_e_RZR_Agent) | **Docker XMRig installers/worm (2375) + `rzr` agent (ntfy.sh)** | Docker API `:2375` | Docs, YARA, IOCs |
-| [`42_Redis_Cron_Loader_Varianti/`](42_Redis_Cron_Loader_Varianti) | **Redis cron `/dev/tcp` `GET /linux` variants + Lua probe** | Redis `:6379` | Docs, YARA, IOCs |
-| [`43_SSH_Pi_Bash_IRC_Bot/`](43_SSH_Pi_Bash_IRC_Bot) | **SSH bash worm for Raspberry Pi + signed IRC bot** | SSH | Docs, YARA, IOCs |
-| [`44_PasteSh_Pagine_Cifrate/`](44_PasteSh_Pagine_Cifrate) | **PostgreSQL: paste.sh pages with CryptoJS blob** | PostgreSQL `:5432` | Docs, YARA, IOCs |
-| [`45_Mirai_SORA_Phantom_ThinkPHP/`](45_Mirai_SORA_Phantom_ThinkPHP) | **Mirai `SORA` (phantom) + ThinkPHP RCE scanner** | Telnet | Docs, YARA, IOCs |
-| [`46_SSH_BillGates_e_Client_DDoS_Go/`](46_SSH_BillGates_e_Client_DDoS_Go) | **BillGates + Go installer + Go DDoS client (SOCKS5)** | SSH | Docs, YARA, IOCs |
-| [`47_ADB_TVService_APK/`](47_ADB_TVService_APK) | **Android `com.tvservice.app` TV-box implant** | ADB | Docs, YARA, IOCs |
-| [`48_HTTP_Kworkerd_Loader/`](48_HTTP_Kworkerd_Loader) | **Multi-arch `kworkerd` loader** | HTTP | Docs, YARA, IOCs |
-| [`49_Redis_XMRig_Relay/`](49_Redis_XMRig_Relay) | **Redis XMRig launcher + relay on 443** | Redis | Docs, YARA, IOCs |
-| [`50_Mirai_Operatore_2-26-145-136/`](50_Mirai_Operatore_2-26-145-136) | **Mirai `S` multi-arch bot + cron watchdog installer** | HTTP | Docs, YARA, IOCs |
-| [`51_ADB_wj0s_Network_Dispatch/`](51_ADB_wj0s_Network_Dispatch) | **`wj0s` bot: encrypted C2, `network-dispatch` persistence** | ADB | Docs, YARA, IOCs |
-| [`52_Docker_SORA_Loader/`](52_Docker_SORA_Loader) | **Docker `SORA` in-memory downloader** | Docker | Docs, YARA, IOCs |
-| [`53_ADB_Akuma_Loader/`](53_ADB_Akuma_Loader) | **`akuma` Android/Linux loader** | ADB | Docs, YARA, IOCs |
-| [`54_SSH_GF_Agent_GoFlood/`](54_SSH_GF_Agent_GoFlood) | **Go `GF` DDoS agent (goflood-node) with mTLS credentials** | SSH | Docs, YARA, IOCs |
-| [`55_Redis_Modulo_e_PoC_Zipmap/`](55_Redis_Modulo_e_PoC_Zipmap) | **Redis downloader module + malformed zipmap** | Redis | Docs, YARA, IOCs |
-| [`56_YBot_YokaiNet_ARM/`](56_YBot_YokaiNet_ARM) | **YBot / YokaiNet ARM bot: multi-exploit scanner, rival killer** | HTTP / UPnP | Docs, YARA, IOCs |
-| [`57_Redis_Sonde_Hui/`](57_Redis_Sonde_Hui) | **Redis malformed-data probes (`redis_hui_*`, 52 files)** | Redis | Docs, YARA |
-| [`58_Beacon_ok_cb_canary/`](58_Beacon_ok_cb_canary) | **Tiny `ok` / `cb` / `canary` beacons** | HTTP / Docker | Docs |
-| [`59_Cerberus_Bot_ADB/`](59_Cerberus_Bot_ADB) | **Cerberus: multi-arch DDoS bot with Android/Linux dropper (14 attack types, Cloudflare bypass)** | ADB | Docs, YARA, IOCs |
-| [`60_Go_Flood_Bot_ARM/`](60_Go_Flood_Bot_ARM) | **Go ARM bot posing as `systemd-update` (DDoS + miner launcher)** | ADB | Docs, YARA, IOCs |
-| [`61_Redis_Rstrike_SSHKey/`](61_Redis_Rstrike_SSHKey) | **Redis `rstrike` probe: SSH key implant + proof marker (cron and Lua variants)** | Redis | Docs, YARA, IOCs |
-| [`62_Mirai_Cult_VCI/`](62_Mirai_Cult_VCI) | **Mirai `vcimanagement` ARM variant and HTTP-flood fragment** | Telnet | Docs, YARA, IOCs |
-| [`63_AK_Respawn_Bot_ARM/`](63_AK_Respawn_Bot_ARM) | **ARM `ak` bot with multi-method respawn (cron, user systemd, `.profile`)** | ADB | Docs, YARA, IOCs |
-| [`64_Pipsa_Mirai_ARM/`](64_Pipsa_Mirai_ARM) | **`pipsa` Mirai-derived ARM DDoS client (`cron.d` persistence)** | HTTP | Docs, YARA, IOCs |
-| [`65_RX_Miner_Rust_TVBox/`](65_RX_Miner_Rust_TVBox) | **`rx-miner`: custom Rust RandomX miner for Android TV boxes** | ADB | Docs, YARA, IOCs |
-| [`66_Go_Proxy_Relay/`](66_Go_Proxy_Relay) | **Go ARM relay/proxy with built-in DNS client** | ADB | Docs, YARA |
+| [`FAMIGLIE/Mirai/Loader_Dropper/01_Mirai_Echo_Loader/`](FAMIGLIE/Mirai/Loader_Dropper/01_Mirai_Echo_Loader) | **Mirai Echo Loader** | Telnet inline hex ELF | Reports, session logs, decompiled `.c` |
+| [`FAMIGLIE/Mirai/Bot_DDoS/02_Mirai_HTTP_Stager/`](FAMIGLIE/Mirai/Bot_DDoS/02_Mirai_HTTP_Stager) | **Mirai HTTP Stager & ChaCha20 Bot (`wowowcow.dns.army`)** | Telnet / HTTP `:8080` | `stager_arm.c`, `stager_x86.c`, `b741717cf459434a_arm7.c`, `b17fb91f18f121fb_arm7.c` (`v1`–`v5`), [REPORT](FAMIGLIE/Mirai/Bot_DDoS/02_Mirai_HTTP_Stager/REPORT_ARM7_WOWOWCOW.md) |
+| [`FAMIGLIE/Deathstar/Loader_Dropper/03_Deathstar_Dropper/`](FAMIGLIE/Deathstar/Loader_Dropper/03_Deathstar_Dropper) | **Deathstar Dropper** (`smhfatty.sh`) | Multi-arch shell | Shell dropper & analysis |
+| [`FAMIGLIE/STD000/Bot_DDoS/04_STD000_DDoS_e_Miner/`](FAMIGLIE/STD000/Bot_DDoS/04_STD000_DDoS_e_Miner) | **STD000 DDoS & Miner** (`v1`–`v5` `pkgd`) | IoT / Telnet | Reports & decompiled `.c` |
+| [`FAMIGLIE/Miner_Monero/Loader_Dropper/05_Docker_CryptoMiner_XMRig/`](FAMIGLIE/Miner_Monero/Loader_Dropper/05_Docker_CryptoMiner_XMRig) | **XMRig Cryptominer** | Docker API `:2375` | Container abuse forensics |
+| [`FAMIGLIE/Mozi/Bot_P2P/06_KITFFB_Mozi_P2P/`](FAMIGLIE/Mozi/Bot_P2P/06_KITFFB_Mozi_P2P) | **Mozi P2P** (`Mozi.a` / `Mozi.m`) | IoT + DHT bootstrap | ARM/MIPS decompiled `.c` & DHT IOCs |
+| [`FAMIGLIE/Web29c/Bot_DDoS/07_Web29c_Botnet/`](FAMIGLIE/Web29c/Bot_DDoS/07_Web29c_Botnet) | **Web29c Botnet** | IoT / HTTP | Reports & decompiled `.c` |
+| [`FAMIGLIE/_Panoramiche/08_ADB_Android_Malware/`](FAMIGLIE/_Panoramiche/08_ADB_Android_Malware) (split by family in `FAMIGLIE/`) | **Android ADB Botnets & Trojans** | ADB `:5555` | `Hagaseca` (Stage 1+2 Java), `Qkuys` 28-arch, `Most`, `Scrcpy`, `UFO Miner`, `Beekeeper` (`BEEWAVE1` + XMRig) |
+| [`FAMIGLIE/Mirai/Loader_Dropper/09_Nuovo_Stager_880B/`](FAMIGLIE/Mirai/Loader_Dropper/09_Nuovo_Stager_880B) | **880B ELF Stager** | Telnet | Decompiled `.c` & analysis |
+| [`FAMIGLIE/Attacchi_Docker_HTTP_SSH/Riepilogo_Dropper/10_Docker_Escape_e_HTTP_Droppers/`](FAMIGLIE/Attacchi_Docker_HTTP_SSH/Riepilogo_Dropper/10_Docker_Escape_e_HTTP_Droppers) | **Docker Escape & HTTP Droppers** | Docker API `:2375` | Payloads & forensics |
+| [`FAMIGLIE/Nezha/Backdoor_Agente/11_SSH_Nezha_Agent_C2/`](FAMIGLIE/Nezha/Backdoor_Agente/11_SSH_Nezha_Agent_C2) | **Nezha-rs Agent** (`agent2.sh`) | SSH | C2 telemetry & scripts |
+| [`FAMIGLIE/Mirai/Loader_Dropper/12_Telnet_Kla_Dropper/`](FAMIGLIE/Mirai/Loader_Dropper/12_Telnet_Kla_Dropper) | **Kla 15-Arch Dropper** (`kla.sh`) | Telnet / HTTP | Shell dropper & IOCs (`85.121.148.131`) |
+| [`FAMIGLIE/Mirai/Bot_DDoS/13_Telnet_Zkd_Bot/`](FAMIGLIE/Mirai/Bot_DDoS/13_Telnet_Zkd_Bot) | **Mirai-MRX v3 Bot** (`.zkd`, `MRX3` C2) | Telnet / HTTP | Unstripped ARM7 decompiled `.c`, `MRX3` crypto & IOCs (`204.10.161.68:8443`) |
+| [`FAMIGLIE/Redis_Attacchi/Proxy/14_Redis_Microsocks_Proxy/`](FAMIGLIE/Redis_Attacchi/Proxy/14_Redis_Microsocks_Proxy) | **Redis `a4hunt` / `.a4m2` (`microsocks`)** | Redis `:6379` | Static x86-64 ELF (`1.2 MB`, unstripped), 18-fn disassembly, SOCKS5 `:23448` proxyjacking (`54.86.87.30:8899`) |
+| [`FAMIGLIE/Miner_Monero/Loader_Dropper/15_SSH_Miner_Prep_Chain/`](FAMIGLIE/Miner_Monero/Loader_Dropper/15_SSH_Miner_Prep_Chain) | **SSH Miner Preparation Chain** | SSH `scp` | Canary disassembly, killer & pool-probe decompiled `.c`, shell script, XMR wallet |
+| [`FAMIGLIE/Miner_Monero/Loader_Dropper/16_PostgreSQL_XMRig_XOR/`](FAMIGLIE/Miner_Monero/Loader_Dropper/16_PostgreSQL_XMRig_XOR) | **PostgreSQL → XMRig (XOR)** | PostgreSQL `:5432` | SQL attack chain, full `watch.sh` runner, wallet & pools, 6 persistence paths, PwnKit (CVE-2021-4034) RE, XOR wrapper analysis (stock XMRig 6.26.0) |
+| [`FAMIGLIE/PerlBot_IRC/Bot_IRC/17_SSH_PerlBot_IRC/`](FAMIGLIE/PerlBot_IRC/Bot_IRC/17_SSH_PerlBot_IRC) | **Perl IRC bot** (`wei`) | SSH `:22` | Static analysis, command list, IOC, YARA (full script not published) |
+| [`FAMIGLIE/Perfctl/Loader_Dropper/18_PostgreSQL_Perfctl_Dropper/`](FAMIGLIE/Perfctl/Loader_Dropper/18_PostgreSQL_Perfctl_Dropper) | **perfctl dropper** | PostgreSQL `:5432` | SQL chain, annotated dropper, User-Agent-gated delivery (confirmed), unpacked Go + embedded Tor binary, 2506 decrypted strings, 10 onion + 4 direct C2, YARA |
+| [`FAMIGLIE/Poseidon/Bot_DDoS/19_HTTP_Poseidon_Bot/`](FAMIGLIE/Poseidon/Bot_DDoS/19_HTTP_Poseidon_Bot) | **Poseidon DDoS bot** (7 builds) | HTTP (Hikvision CVE-2021-36260) | ChaCha20 C2 with a modified constant, 14 attack methods (many for game servers), persistence, detection notes |
+| [`FAMIGLIE/Miner_Monero/Loader_Dropper/20_Telnet_UPX_XMRig_Dropper/`](FAMIGLIE/Miner_Monero/Loader_Dropper/20_Telnet_UPX_XMRig_Dropper) | **ARM client with embedded XMRig 6.27.0** | Telnet `:23` | UPX unpacked by emulation, `LDCFG1` config trailer (server, pool, wallet), XOR `0xA7` miner blob |
+| [`FAMIGLIE/Spider/Bot_DDoS/21_ADB_Spider_Botnet/`](FAMIGLIE/Spider/Bot_DDoS/21_ADB_Spider_Botnet) | **`spider` agent** (14 architectures) | ADB `:5555` | Installer script, miner (RandomX/KawPoW), DDoS and spreading modules |
+| [`FAMIGLIE/PostgreSQL_Ransom/Ransomware_Estorsione/22_PostgreSQL_Ransom_Note/`](FAMIGLIE/PostgreSQL_Ransom/Ransomware_Estorsione/22_PostgreSQL_Ransom_Note) | **`readme_to_recover` ransom note** | PostgreSQL `:5432` | SQL sequence, message, wallet and contact |
+| [`FAMIGLIE/Redis_Attacchi/Loader_Dropper/23_Redis_Cron_XMRig_Linux/`](FAMIGLIE/Redis_Attacchi/Loader_Dropper/23_Redis_Cron_XMRig_Linux) | **Redis `SLAVEOF` → `exp.so` → `/dev/tcp` cron → Rust worm + XMRig** | Redis `:6379`, SSH | Module decompiled `.c`, UPX unpack script, YARA, IOCs |
+| [`FAMIGLIE/Mirai/Loader_Dropper/24_Telnet_Flutter_Downloader/`](FAMIGLIE/Mirai/Loader_Dropper/24_Telnet_Flutter_Downloader) | **"Flutter Botnet" downloader** (`dl.sh`, 11 arch, 7 persistence methods) | Telnet | Defanged script, YARA, IOCs (`heybich.duckdns[.]org`) |
+| [`FAMIGLIE/Docker_Attacchi/Backdoor_Agente/25_Docker_R2_Agent/`](FAMIGLIE/Docker_Attacchi/Backdoor_Agente/25_Docker_R2_Agent) | **Docker API → `sh-v1.txt` → Rust agent** | Docker `:2375` | Docs, code, YARA, IOCs |
+| [`FAMIGLIE/Juan_Bot/Bot_DDoS/26_ADB_Juan_Bot/`](FAMIGLIE/Juan_Bot/Bot_DDoS/26_ADB_Juan_Bot) | **`juan.apk` + `qv3` bot** (DDoS, miner, killer) | ADB `:5555` | Docs, code, YARA, IOCs |
+| [`FAMIGLIE/TV_Worm/Worm_Android/27_ADB_TV_Worm/`](FAMIGLIE/TV_Worm/Worm_Android/27_ADB_TV_Worm) | **`tv.apk` (CoinHive) + ADB worm** | ADB `adb push` | Docs, code, YARA, IOCs |
+| [`FAMIGLIE/Redis_Attacchi/Miner/28_Redis_Lua_Miner/`](FAMIGLIE/Redis_Attacchi/Miner/28_Redis_Lua_Miner) | **Lua sandbox escape → spreader + miner** | Redis `:6379` | Docs, code, YARA, IOCs |
+| [`FAMIGLIE/ProxyBase/Proxy/29_SSH_ProxyBase/`](FAMIGLIE/ProxyBase/Proxy/29_SSH_ProxyBase) | **ProxyBase proxyjacking** | SSH | Docs, code, YARA, IOCs |
+| [`FAMIGLIE/Angel_C2/Backdoor_Agente/30_Angel_C2_Agent/`](FAMIGLIE/Angel_C2/Backdoor_Agente/30_Angel_C2_Agent) | **`angel` C2 agent** (Rust ARMv7, 3 builds + `agent.conf`) | Telnet → HTTP | Docs, YARA, IOCs |
+| [`FAMIGLIE/Mirai/Bot_DDoS/31_Hiroshima_Mirai_UPX/`](FAMIGLIE/Mirai/Bot_DDoS/31_Hiroshima_Mirai_UPX) | **Mirai/Satori `.hiroshima`** (UPX LZMA, HG532/GPON/jaws exploits) | Telnet → HTTP | Docs, UPX unpack script, YARA, IOCs |
+| [`FAMIGLIE/Mirai/Bot_DDoS/32_Mirai_ARM7_Unstripped/`](FAMIGLIE/Mirai/Bot_DDoS/32_Mirai_ARM7_Unstripped) | **Mirai ARM7 with symbols** (`stdhex`, `mixamp`, Minecraft) | Telnet → HTTP | Docs, YARA, IOCs |
+| [`FAMIGLIE/Redis_Attacchi/Loader_Dropper/33_Redis_RedisRaider/`](FAMIGLIE/Redis_Attacchi/Loader_Dropper/33_Redis_RedisRaider) | **Redis cron `apache` → `/tmp/mysql`** (RedisRaider-like) | Redis `:6379` | Docs, YARA, IOCs |
+| [`FAMIGLIE/Mirai/Bot_DDoS/35_Mirai_Rhex_e_Gpon_Jaws/`](FAMIGLIE/Mirai/Bot_DDoS/35_Mirai_Rhex_e_Gpon_Jaws) | **Mirai `rhex` + scanner GPON/Huawei/JAWS (ARM)** | ADB | Docs, YARA, IOCs |
+| [`FAMIGLIE/Trinity/Worm_Scanner/36_ADB_Trinity_Spreader_e_APK/`](FAMIGLIE/Trinity/Worm_Scanner/36_ADB_Trinity_Spreader_e_APK) | **ADB `trinity` spreader + encrypted blobs + 2 APKs** | ADB `:5555` | Docs, YARA, IOCs |
+| [`FAMIGLIE/IoTBot/Bot_DDoS/37_IoTBot_Panel_C2/`](FAMIGLIE/IoTBot/Bot_DDoS/37_IoTBot_Panel_C2) | **IoTBot (ARM C client + POSIX script, web panel)** | Telnet | Docs, YARA, IOCs |
+| [`FAMIGLIE/Go_BOTD/Bot_DDoS/38_Go_BOTD_Bot_e_Dropper_Kaf/`](FAMIGLIE/Go_BOTD/Bot_DDoS/38_Go_BOTD_Bot_e_Dropper_Kaf) | **Go `BOTD` DDoS bot + `kaf.sh` dropper** | HTTP / Telnet | Docs, YARA, IOCs |
+| [`FAMIGLIE/ARMv7_Flooder_UDPKill/Bot_DDoS/39_ARMv7_Flooder_UDPKill/`](FAMIGLIE/ARMv7_Flooder_UDPKill/Bot_DDoS/39_ARMv7_Flooder_UDPKill) | **ARMv7 flooder (game methods, HTTP bypass)** | ADB | Docs, YARA, IOCs |
+| [`FAMIGLIE/Mozi/Bot_DDoS/40_MIPS_Bot_Persistente_e_Mozi_UPX/`](FAMIGLIE/Mozi/Bot_DDoS/40_MIPS_Bot_Persistente_e_Mozi_UPX) | **Persistent MIPS bot + two Mozi-like UPX ELFs** | Telnet | Docs, YARA, IOCs |
+| [`FAMIGLIE/Docker_Attacchi/Miner/41_Docker_XMRig_Worm_e_RZR_Agent/`](FAMIGLIE/Docker_Attacchi/Miner/41_Docker_XMRig_Worm_e_RZR_Agent) | **Docker XMRig installers/worm (2375) + `rzr` agent (ntfy.sh)** | Docker API `:2375` | Docs, YARA, IOCs |
+| [`FAMIGLIE/Redis_Attacchi/Loader_Dropper/42_Redis_Cron_Loader_Varianti/`](FAMIGLIE/Redis_Attacchi/Loader_Dropper/42_Redis_Cron_Loader_Varianti) | **Redis cron `/dev/tcp` `GET /linux` variants + Lua probe** | Redis `:6379` | Docs, YARA, IOCs |
+| [`FAMIGLIE/Pi_Bash_IRC/Bot_IRC/43_SSH_Pi_Bash_IRC_Bot/`](FAMIGLIE/Pi_Bash_IRC/Bot_IRC/43_SSH_Pi_Bash_IRC_Bot) | **SSH bash worm for Raspberry Pi + signed IRC bot** | SSH | Docs, YARA, IOCs |
+| [`FAMIGLIE/PasteSh/Dati_Cifrati/44_PasteSh_Pagine_Cifrate/`](FAMIGLIE/PasteSh/Dati_Cifrati/44_PasteSh_Pagine_Cifrate) | **PostgreSQL: paste.sh pages with CryptoJS blob** | PostgreSQL `:5432` | Docs, YARA, IOCs |
+| [`FAMIGLIE/Mirai/Bot_DDoS/45_Mirai_SORA_Phantom_ThinkPHP/`](FAMIGLIE/Mirai/Bot_DDoS/45_Mirai_SORA_Phantom_ThinkPHP) | **Mirai `SORA` (phantom) + ThinkPHP RCE scanner** | Telnet | Docs, YARA, IOCs |
+| [`FAMIGLIE/BillGates/Bot_DDoS/46_SSH_BillGates_e_Client_DDoS_Go/`](FAMIGLIE/BillGates/Bot_DDoS/46_SSH_BillGates_e_Client_DDoS_Go) | **BillGates + Go installer + Go DDoS client (SOCKS5)** | SSH | Docs, YARA, IOCs |
+| [`FAMIGLIE/TVService/Trojan_Android/47_ADB_TVService_APK/`](FAMIGLIE/TVService/Trojan_Android/47_ADB_TVService_APK) | **Android `com.tvservice.app` TV-box implant** | ADB | Docs, YARA, IOCs |
+| [`FAMIGLIE/Kworkerd/Bot_DDoS/48_HTTP_Kworkerd_Loader/`](FAMIGLIE/Kworkerd/Bot_DDoS/48_HTTP_Kworkerd_Loader) | **Multi-arch `kworkerd` loader** | HTTP | Docs, YARA, IOCs |
+| [`FAMIGLIE/Redis_Attacchi/Miner/49_Redis_XMRig_Relay/`](FAMIGLIE/Redis_Attacchi/Miner/49_Redis_XMRig_Relay) | **Redis XMRig launcher + relay on 443** | Redis | Docs, YARA, IOCs |
+| [`FAMIGLIE/Mirai/Bot_DDoS/50_Mirai_Operatore_2-26-145-136/`](FAMIGLIE/Mirai/Bot_DDoS/50_Mirai_Operatore_2-26-145-136) | **Mirai `S` multi-arch bot + cron watchdog installer** | HTTP | Docs, YARA, IOCs |
+| [`FAMIGLIE/wj0s/Bot_DDoS/51_ADB_wj0s_Network_Dispatch/`](FAMIGLIE/wj0s/Bot_DDoS/51_ADB_wj0s_Network_Dispatch) | **`wj0s` bot: encrypted C2, `network-dispatch` persistence** | ADB | Docs, YARA, IOCs |
+| [`FAMIGLIE/Mirai/Loader_Dropper/52_Docker_SORA_Loader/`](FAMIGLIE/Mirai/Loader_Dropper/52_Docker_SORA_Loader) | **Docker `SORA` in-memory downloader** | Docker | Docs, YARA, IOCs |
+| [`FAMIGLIE/Akuma/Loader_Dropper/53_ADB_Akuma_Loader/`](FAMIGLIE/Akuma/Loader_Dropper/53_ADB_Akuma_Loader) | **`akuma` Android/Linux loader** | ADB | Docs, YARA, IOCs |
+| [`FAMIGLIE/GF_GoFlood/Bot_DDoS/54_SSH_GF_Agent_GoFlood/`](FAMIGLIE/GF_GoFlood/Bot_DDoS/54_SSH_GF_Agent_GoFlood) | **Go `GF` DDoS agent (goflood-node) with mTLS credentials** | SSH | Docs, YARA, IOCs |
+| [`FAMIGLIE/Redis_Attacchi/Exploit_Sonda/55_Redis_Modulo_e_PoC_Zipmap/`](FAMIGLIE/Redis_Attacchi/Exploit_Sonda/55_Redis_Modulo_e_PoC_Zipmap) | **Redis downloader module + malformed zipmap** | Redis | Docs, YARA, IOCs |
+| [`FAMIGLIE/YBot_YokaiNet/Bot_DDoS/56_YBot_YokaiNet_ARM/`](FAMIGLIE/YBot_YokaiNet/Bot_DDoS/56_YBot_YokaiNet_ARM) | **YBot / YokaiNet ARM bot: multi-exploit scanner, rival killer** | HTTP / UPnP | Docs, YARA, IOCs |
+| [`FAMIGLIE/Redis_Attacchi/Exploit_Sonda/57_Redis_Sonde_Hui/`](FAMIGLIE/Redis_Attacchi/Exploit_Sonda/57_Redis_Sonde_Hui) | **Redis malformed-data probes (`redis_hui_*`, 52 files)** | Redis | Docs, YARA |
+| [`FAMIGLIE/Beacon_Esche/Esca_Beacon/58_Beacon_ok_cb_canary/`](FAMIGLIE/Beacon_Esche/Esca_Beacon/58_Beacon_ok_cb_canary) | **Tiny `ok` / `cb` / `canary` beacons** | HTTP / Docker | Docs |
+| [`FAMIGLIE/Cerberus/Bot_DDoS/59_Cerberus_Bot_ADB/`](FAMIGLIE/Cerberus/Bot_DDoS/59_Cerberus_Bot_ADB) | **Cerberus: multi-arch DDoS bot with Android/Linux dropper (14 attack types, Cloudflare bypass)** | ADB | Docs, YARA, IOCs |
+| [`FAMIGLIE/Systemd_Update_Flood/Bot_DDoS/60_Go_Flood_Bot_ARM/`](FAMIGLIE/Systemd_Update_Flood/Bot_DDoS/60_Go_Flood_Bot_ARM) | **Go ARM bot posing as `systemd-update` (DDoS + miner launcher)** | ADB | Docs, YARA, IOCs |
+| [`FAMIGLIE/Redis_Attacchi/Exploit_Sonda/61_Redis_Rstrike_SSHKey/`](FAMIGLIE/Redis_Attacchi/Exploit_Sonda/61_Redis_Rstrike_SSHKey) | **Redis `rstrike` probe: SSH key implant + proof marker (cron and Lua variants)** | Redis | Docs, YARA, IOCs |
+| [`FAMIGLIE/Mirai/Bot_DDoS/62_Mirai_Cult_VCI/`](FAMIGLIE/Mirai/Bot_DDoS/62_Mirai_Cult_VCI) | **Mirai `vcimanagement` ARM variant and HTTP-flood fragment** | Telnet | Docs, YARA, IOCs |
+| [`FAMIGLIE/AK_Respawn/Agente_Generico/63_AK_Respawn_Bot_ARM/`](FAMIGLIE/AK_Respawn/Agente_Generico/63_AK_Respawn_Bot_ARM) | **ARM `ak` bot with multi-method respawn (cron, user systemd, `.profile`)** | ADB | Docs, YARA, IOCs |
+| [`FAMIGLIE/Mirai/Bot_DDoS/64_Pipsa_Mirai_ARM/`](FAMIGLIE/Mirai/Bot_DDoS/64_Pipsa_Mirai_ARM) | **`pipsa` Mirai-derived ARM DDoS client (`cron.d` persistence)** | HTTP | Docs, YARA, IOCs |
+| [`FAMIGLIE/Miner_Monero/Miner/65_RX_Miner_Rust_TVBox/`](FAMIGLIE/Miner_Monero/Miner/65_RX_Miner_Rust_TVBox) | **`rx-miner`: custom Rust RandomX miner for Android TV boxes** | ADB | Docs, YARA, IOCs |
+| [`FAMIGLIE/Proxy_Go_Relay/Proxy/66_Go_Proxy_Relay/`](FAMIGLIE/Proxy_Go_Relay/Proxy/66_Go_Proxy_Relay) | **Go ARM relay/proxy with built-in DNS client** | ADB | Docs, YARA |
 | [`report/`](report) | **Daily Capture Summaries** | Multi-service | Chronological threat logs |
 
 ---
