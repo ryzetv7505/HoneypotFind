@@ -12,4 +12,5 @@ Categories and folders of this family (`FAMILIES/Monero_Miners/<category>/<folde
 
 ## Miner
 
+- [68_PostgreSQL_XMRig_Watch_Runner_v2](Miner/68_PostgreSQL_XMRig_Watch_Runner_v2/) — a shell loop that keeps a hidden Monero miner running on a hacked PostgreSQL server and reports its speed to the attacker.
 - [65_RX_Miner_Rust_TVBox](Miner/65_RX_Miner_Rust_TVBox/) — a program that uses the CPU of Android TV boxes to mine Monero for the attacker's wallet.

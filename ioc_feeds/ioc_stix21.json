@@ -2589,6 +2589,182 @@
   {
    "type": "indicator",
    "spec_version": "2.1",
+   "id": "indicator--7d49e69b-7afd-5d27-9748-1e83a8b73c5b",
+   "created": "2026-12-29T12:01:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "ftp.vietnam852.com",
+   "description": "staging | campaign 68_PostgreSQL_XMRig_Watch_Runner_v2 | Port 88 /look/xmrig.bin (XOR-wrapped miner); FTP fallback",
+   "pattern": "[domain-name:value = 'ftp.vietnam852.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-29T12:01:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "staging"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9113c431-a048-58c9-bc5f-b59a583c95b7",
+   "created": "2026-12-29T12:01:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "pg.vietnam852.com",
+   "description": "telemetry | campaign 68_PostgreSQL_XMRig_Watch_Runner_v2 | Port 88 /count/xmr.php miner telemetry",
+   "pattern": "[domain-name:value = 'pg.vietnam852.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-29T12:01:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "telemetry"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2b4455aa-a22f-5aec-9fc5-dfd781b93af8",
+   "created": "2026-12-29T10:30:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "c9mexo.nyu9.com",
+   "description": "staging | campaign 70_Docker_Sdhost_and_Syswapd0_Agent | Base64-hidden URL in the syswapd0 installer (/etm/agent)",
+   "pattern": "[domain-name:value = 'c9mexo.nyu9.com']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-29T10:30:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "staging"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--37c10ba6-7b96-5d82-a47b-e2e4dcca5e07",
+   "created": "2026-12-29T12:01:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "db01846e1ec4c7a5385bc0bee0e66a7fb4c60e47c75a9ed484d9f08bbfa29075",
+   "description": "dropper | campaign 68_PostgreSQL_XMRig_Watch_Runner_v2 | Watch runner v2 (miner guardian)",
+   "pattern": "[file:hashes.'SHA-256' = 'db01846e1ec4c7a5385bc0bee0e66a7fb4c60e47c75a9ed484d9f08bbfa29075']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-29T12:01:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "dropper"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8bee7a28-7f56-5bb7-9c96-d508de0a4132",
+   "created": "2026-12-29T12:01:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "780ceb7a98a87833a08cafdc87fc2532054c656e90b162df1ebb8f968d950c1e",
+   "description": "config | campaign 68_PostgreSQL_XMRig_Watch_Runner_v2 | XMRig config.json",
+   "pattern": "[file:hashes.'SHA-256' = '780ceb7a98a87833a08cafdc87fc2532054c656e90b162df1ebb8f968d950c1e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-29T12:01:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "config"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--de4977f8-a4e2-5261-be7d-c69b8f2a4122",
+   "created": "2026-12-29T07:30:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "4b2c70adb82d55b9aaefd050425203828aebf8abe6e0f8e51ea804a3864d59e6",
+   "description": "payload | campaign 69_Fodcha_ARM7_ADB | Fodcha-style ARM7 DDoS bot; C2 not recovered",
+   "pattern": "[file:hashes.'SHA-256' = '4b2c70adb82d55b9aaefd050425203828aebf8abe6e0f8e51ea804a3864d59e6']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-29T07:30:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "payload"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2f348032-04fa-5045-b06d-ad9b5a791bc3",
+   "created": "2026-12-29T10:30:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "534fc66ef7af10988f1c7abf5db876f0106807225d655aa87d39fb67334710d3",
+   "description": "dropper | campaign 70_Docker_Sdhost_and_Syswapd0_Agent | syswapd0 installer",
+   "pattern": "[file:hashes.'SHA-256' = '534fc66ef7af10988f1c7abf5db876f0106807225d655aa87d39fb67334710d3']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-29T10:30:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "dropper"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8fc96530-7c5f-5b6a-b6c1-9688dd180a56",
+   "created": "2026-12-28T20:28:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "13d6096ad430e32e9114ff265ded44eb14cdb8675c8452cb24e734dc6a4762d6",
+   "description": "other | campaign 70_Docker_Sdhost_and_Syswapd0_Agent | Directory listing of attacker staging server (sdhost)",
+   "pattern": "[file:hashes.'SHA-256' = '13d6096ad430e32e9114ff265ded44eb14cdb8675c8452cb24e734dc6a4762d6']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-28T20:28:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "other"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7c164d60-3638-535c-9564-d7d8b5205c5b",
+   "created": "2026-12-28T20:30:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "14cdd63dc3f2c006ec0b88385b83712d88241ccb46e461a1ede69fec5ad61f63",
+   "description": "other | campaign 70_Docker_Sdhost_and_Syswapd0_Agent | Directory listing (adds sdhost.gz)",
+   "pattern": "[file:hashes.'SHA-256' = '14cdd63dc3f2c006ec0b88385b83712d88241ccb46e461a1ede69fec5ad61f63']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-28T20:30:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "other"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--fc83940f-94f9-5cf2-a2ec-b1651a87c59f",
+   "created": "2026-12-29T06:58:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "1bb48a3d9be00a743807d82f01cdb34c98ee4036042513c5bf574555d3e39ddd",
+   "description": "other | campaign 70_Docker_Sdhost_and_Syswapd0_Agent | Directory listing (adds chunks/ and sdhost.b64)",
+   "pattern": "[file:hashes.'SHA-256' = '1bb48a3d9be00a743807d82f01cdb34c98ee4036042513c5bf574555d3e39ddd']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-29T06:58:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "other"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0de79fde-d1af-5e8b-857f-ba5b6c491426",
+   "created": "2026-12-28T17:08:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "099bec2578e947ac878a05f76ec3543a65ee2cf5382d8d19a6b12f93a96168df",
+   "description": "dropper | campaign 71_Telnet_Nbd_Upgrade_Script | _legacy upgrade script; no IOC inside",
+   "pattern": "[file:hashes.'SHA-256' = '099bec2578e947ac878a05f76ec3543a65ee2cf5382d8d19a6b12f93a96168df']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-28T17:08:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "dropper"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
    "id": "indicator--980d6515-e4cf-56f2-926e-f65bea829358",
    "created": "2026-12-28T00:00:00.000Z",
    "modified": "2026-12-28T00:00:00.000Z",

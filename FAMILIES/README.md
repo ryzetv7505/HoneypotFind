@@ -79,5 +79,9 @@ Categories: see the sub-folder names of each family (for example `Bot_DDoS`, `Lo
 | **Web29c** | Bot_DDoS | [07_Web29c_Botnet](Web29c/Bot_DDoS/07_Web29c_Botnet/) | Full ARM DDoS bot with multi-protocol attack modules and a "bot killer" that removes competing botnets; shares infrastructure with STD000. |
 | **YBot_YokaiNet** | Bot_DDoS | [56_YBot_YokaiNet_ARM](YBot_YokaiNet/Bot_DDoS/56_YBot_YokaiNet_ARM/) | a bot for routers and DVRs that exploits a dozen known flaws, installs itself in many ways and kills competing malware. |
 | **wj0s** | Bot_DDoS | [51_ADB_wj0s_Network_Dispatch](wj0s/Bot_DDoS/51_ADB_wj0s_Network_Dispatch/) | a very aggressive DDoS bot for Android and Linux: it hides, eliminates competitors and reinstalls itself in dozens of ways. |
+| **Fodcha** | Bot_DDoS | [69_Fodcha_ARM7_ADB](Fodcha/Bot_DDoS/69_Fodcha_ARM7_ADB/) | a small ARM bot that infects Android/IoT devices over ADB and is built to launch DDoS attacks. |
+| **Docker_Attacks** | Loader_Dropper | [70_Docker_Sdhost_and_Syswapd0_Agent](Docker_Attacks/Loader_Dropper/70_Docker_Sdhost_and_Syswapd0_Agent/) | three snapshots of an attacker file server (an `sdhost` program in several encodings) and a script that installs an agent called `syswapd0`. |
+| **Nbd_Upgrade** | Loader_Dropper | [71_Telnet_Nbd_Upgrade_Script](Nbd_Upgrade/Loader_Dropper/71_Telnet_Nbd_Upgrade_Script/) | a small script that swaps an already infected IoT device to a newer bot build for its CPU. |
+| **Monero_Miners** | Miner | [68_PostgreSQL_XMRig_Watch_Runner_v2](Monero_Miners/Miner/68_PostgreSQL_XMRig_Watch_Runner_v2/) | a shell loop that keeps a hidden Monero miner running on a hacked PostgreSQL server and reports its speed to the attacker. |
 
-Total: 73 campaign folders in 44 families.
+Total: 77 campaign folders in 46 families.

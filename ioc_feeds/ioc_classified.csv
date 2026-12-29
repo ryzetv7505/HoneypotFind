@@ -178,3 +178,16 @@ http://elwqelwqele.duckdns.org/r.sh,url,staging,67_Redis_DevTcp_Dropper_DuckDNS,
 a900a73a4204b8ca8c02dd98e6ff0aa126a7a1646e4daca31c8f347813412f5b,sha256,payload,67_Redis_DevTcp_Dropper_DuckDNS,2026-12-28T13:23Z,Packed static x86-64 ELF (entropy 7.95); probable 'GET /linux' payload
 b4c14ab8f3d99f1450a9c6bb83becbd567ac6484c68fe363fdd53d52a46e8d60,sha256,dropper,67_Redis_DevTcp_Dropper_DuckDNS,2026-12-28T13:23Z,Redis cron line using /dev/tcp
 cff3a2dc79e9bb161a54ab4180af344be29a1e84500f1024400220d60d8a7161,sha256,dropper,67_Redis_DevTcp_Dropper_DuckDNS,2026-12-28T13:47Z,Redis module: OnLoad calls system() with download chain
+ftp.vietnam852.com,domain,staging,68_PostgreSQL_XMRig_Watch_Runner_v2,2026-12-29T12:01Z,Port 88 /look/xmrig.bin (XOR-wrapped miner); FTP fallback
+pg.vietnam852.com,domain,telemetry,68_PostgreSQL_XMRig_Watch_Runner_v2,2026-12-29T12:01Z,Port 88 /count/xmr.php miner telemetry
+4Ao7AGamzR4cs4E4uK5tcFF9TR6ouXMY4LAi64jHGYQZRWYCupQ7coBGzE7BtcHBWvQFreNEMg1s9iws7ejgwZtB1gQ55Uq,monero_address,mining_wallet,68_PostgreSQL_XMRig_Watch_Runner_v2,2026-12-29T12:01Z,Wallet in config.json (Kryptex and Nanopool pools; worker PG1026PL)
+c9mexo.nyu9.com,domain,staging,70_Docker_Sdhost_and_Syswapd0_Agent,2026-12-29T10:30Z,Base64-hidden URL in the syswapd0 installer (/etm/agent)
+http://c9mexo.nyu9.com/etm/agent,url,staging,70_Docker_Sdhost_and_Syswapd0_Agent,2026-12-29T10:30Z,<arch>/latest and <arch>/<version>/syswapd0
+db01846e1ec4c7a5385bc0bee0e66a7fb4c60e47c75a9ed484d9f08bbfa29075,sha256,dropper,68_PostgreSQL_XMRig_Watch_Runner_v2,2026-12-29T12:01Z,Watch runner v2 (miner guardian)
+780ceb7a98a87833a08cafdc87fc2532054c656e90b162df1ebb8f968d950c1e,sha256,config,68_PostgreSQL_XMRig_Watch_Runner_v2,2026-12-29T12:01Z,XMRig config.json
+4b2c70adb82d55b9aaefd050425203828aebf8abe6e0f8e51ea804a3864d59e6,sha256,payload,69_Fodcha_ARM7_ADB,2026-12-29T07:30Z,Fodcha-style ARM7 DDoS bot; C2 not recovered
+534fc66ef7af10988f1c7abf5db876f0106807225d655aa87d39fb67334710d3,sha256,dropper,70_Docker_Sdhost_and_Syswapd0_Agent,2026-12-29T10:30Z,syswapd0 installer
+13d6096ad430e32e9114ff265ded44eb14cdb8675c8452cb24e734dc6a4762d6,sha256,other,70_Docker_Sdhost_and_Syswapd0_Agent,2026-12-28T20:28Z,Directory listing of attacker staging server (sdhost)
+14cdd63dc3f2c006ec0b88385b83712d88241ccb46e461a1ede69fec5ad61f63,sha256,other,70_Docker_Sdhost_and_Syswapd0_Agent,2026-12-28T20:30Z,Directory listing (adds sdhost.gz)
+1bb48a3d9be00a743807d82f01cdb34c98ee4036042513c5bf574555d3e39ddd,sha256,other,70_Docker_Sdhost_and_Syswapd0_Agent,2026-12-29T06:58Z,Directory listing (adds chunks/ and sdhost.b64)
+099bec2578e947ac878a05f76ec3543a65ee2cf5382d8d19a6b12f93a96168df,sha256,dropper,71_Telnet_Nbd_Upgrade_Script,2026-12-28T17:08Z,_legacy upgrade script; no IOC inside

@@ -35,3 +35,5 @@ firmwareota.duckdns.org
 net.zongkun.cc
 td-gw-01.f1push-eino.workers.dev
 elwqelwqele.duckdns.org
+ftp.vietnam852.com
+c9mexo.nyu9.com

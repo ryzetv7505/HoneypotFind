@@ -1,0 +1,30 @@
+#!/bin/sh
+BASE="$1"
+A=$(uname -m 2>/dev/null)
+case "$A" in
+  x86_64|amd64) A=x64;;
+  i?86) A=x86;;
+  aarch64) A=arm64;;
+  armv5*) A=arm5;;
+  arm*) A=arm;;
+  mips64*) A=mips64el;;
+  *mipsel*|*mips*el) A=mipsel;;
+  mips*) A=mips;;
+  *) exit 0;;
+esac
+U=/tmp/.nbd-up
+wget -T 10 -t 1 -qO "$U" "$BASE/bins/${A}_legacy" 2>/dev/null || busybox wget -T 10 -t 1 -qO "$U" "$BASE/bins/${A}_legacy" 2>/dev/null || exit 0
+chmod 700 "$U" 2>/dev/null || { rm -f "$U"; exit 0; }
+if command -v setsid >/dev/null 2>&1; then
+  setsid "$U" >/dev/null 2>&1 &
+else
+  nohup "$U" >/dev/null 2>&1 &
+fi
+P=$!
+sleep 4
+if kill -0 "$P" 2>/dev/null; then
+  echo NATIVEOK
+else
+  wait "$P" 2>/dev/null
+  [ $? = 0 ] && echo NATIVEOK
+fi
