@@ -2765,6 +2765,150 @@
   {
    "type": "indicator",
    "spec_version": "2.1",
+   "id": "indicator--f0501fca-c78f-5fdb-b255-f5c69b9eb336",
+   "created": "2026-12-30T13:20:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "185.245.85.150",
+   "description": "c2 | campaign 72_Chronic_Nightmare_Worm | Port 39487: beacon/payload/submit and loot upload",
+   "pattern": "[ipv4-addr:value = '185.245.85.150']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T13:20:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--563c830d-c71e-5c00-bd00-ca85e2ebc3cd",
+   "created": "2026-12-30T13:20:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "143.244.44.177",
+   "description": "related | campaign 72_Chronic_Nightmare_Worm | Listed as operator home server inside the script; not proven",
+   "pattern": "[ipv4-addr:value = '143.244.44.177']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T13:20:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "related"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--47c52d54-dca4-5c57-ab0b-8f1e7421ae50",
+   "created": "2026-12-30T13:20:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "652eb0a46d8849c6f537e6bccd4d25ff62868395bc0c8efcb9de4f562a4175ec",
+   "description": "payload | campaign 72_Chronic_Nightmare_Worm | Miner/rootkit/worm shell script",
+   "pattern": "[file:hashes.'SHA-256' = '652eb0a46d8849c6f537e6bccd4d25ff62868395bc0c8efcb9de4f562a4175ec']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T13:20:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "payload"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5ded4942-4793-52aa-935d-dc0ca2a3501e",
+   "created": "2026-12-30T13:20:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "91.219.236.113",
+   "description": "c2 | campaign 73_Redis_Docker_Fleet_Bot | Port 8443: /b/<ID> beacon and /payload/bot.sh; answers {\"ok\": false} on / (owner check via Tor)",
+   "pattern": "[ipv4-addr:value = '91.219.236.113']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T13:20:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--abe27c82-eecb-5aca-af86-7c7151a08552",
+   "created": "2026-12-30T13:20:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "81cff0a99d9bb3fac4778d4511f725d3f3188f2cc4d8535c0e5d1b267659875e",
+   "description": "payload | campaign 73_Redis_Docker_Fleet_Bot | Redis version (curl POST beacon)",
+   "pattern": "[file:hashes.'SHA-256' = '81cff0a99d9bb3fac4778d4511f725d3f3188f2cc4d8535c0e5d1b267659875e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T13:20:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "payload"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5b4e2c60-6c4c-5b0c-b48a-a38c8a339290",
+   "created": "2026-12-30T13:20:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "de02b89f30d558ed2ca73e8ec51b7e85d8626ce645b782f6686ce276d8732a74",
+   "description": "payload | campaign 73_Redis_Docker_Fleet_Bot | Docker version (wget GET beacon)",
+   "pattern": "[file:hashes.'SHA-256' = 'de02b89f30d558ed2ca73e8ec51b7e85d8626ce645b782f6686ce276d8732a74']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T13:20:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "payload"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--12829dc8-ee14-53a6-ae77-5a309db913a7",
+   "created": "2026-12-30T13:20:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "aa280b94943238f9c3917e8ee2e25c143f43ce49af75fcd70f59c38eedca2393",
+   "description": "other | campaign 73_Redis_Docker_Fleet_Bot | 8-byte PONG test reply",
+   "pattern": "[file:hashes.'SHA-256' = 'aa280b94943238f9c3917e8ee2e25c143f43ce49af75fcd70f59c38eedca2393']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T13:20:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "other"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d858bfab-6728-5e43-b2df-620abc496718",
+   "created": "2026-12-30T13:20:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "178.132.198.200",
+   "description": "staging | campaign 74_Cakeminer_Alpine_XMRig_Agent | Ports 18082 (script) and 443 (XMRig archive and panel heartbeat)",
+   "pattern": "[ipv4-addr:value = '178.132.198.200']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T13:20:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "staging"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8a310136-d4ac-5edf-8350-070f41e8875d",
+   "created": "2026-12-30T13:20:00.000Z",
+   "modified": "2026-12-28T00:00:00.000Z",
+   "name": "d2749901f30ab256a4120ad0613ac4b3c932b6ec38042ff45e5912f32283edfb",
+   "description": "dropper | campaign 74_Cakeminer_Alpine_XMRig_Agent | Cakeminer Alpine XMRig installer",
+   "pattern": "[file:hashes.'SHA-256' = 'd2749901f30ab256a4120ad0613ac4b3c932b6ec38042ff45e5912f32283edfb']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T13:20:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "dropper"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
    "id": "indicator--980d6515-e4cf-56f2-926e-f65bea829358",
    "created": "2026-12-28T00:00:00.000Z",
    "modified": "2026-12-28T00:00:00.000Z",

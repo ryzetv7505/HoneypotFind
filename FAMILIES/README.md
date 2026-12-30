@@ -83,5 +83,8 @@ Categories: see the sub-folder names of each family (for example `Bot_DDoS`, `Lo
 | **Docker_Attacks** | Loader_Dropper | [70_Docker_Sdhost_and_Syswapd0_Agent](Docker_Attacks/Loader_Dropper/70_Docker_Sdhost_and_Syswapd0_Agent/) | three snapshots of an attacker file server (an `sdhost` program in several encodings) and a script that installs an agent called `syswapd0`. |
 | **Nbd_Upgrade** | Loader_Dropper | [71_Telnet_Nbd_Upgrade_Script](Nbd_Upgrade/Loader_Dropper/71_Telnet_Nbd_Upgrade_Script/) | a small script that swaps an already infected IoT device to a newer bot build for its CPU. |
 | **Monero_Miners** | Miner | [68_PostgreSQL_XMRig_Watch_Runner_v2](Monero_Miners/Miner/68_PostgreSQL_XMRig_Watch_Runner_v2/) | a shell loop that keeps a hidden Monero miner running on a hacked PostgreSQL server and reports its speed to the attacker. |
+| **Chronic_Nightmare** | Worm_Scanner | [72_Chronic_Nightmare_Worm](Chronic_Nightmare/Worm_Scanner/72_Chronic_Nightmare_Worm/) | a 1,500-line Linux script that mines Monero, hides itself with a rootkit, steals SSH keys and browser passwords, and spreads to other machines. |
+| **Fleet_Bot** | Backdoor_Agent | [73_Redis_Docker_Fleet_Bot](Fleet_Bot/Backdoor_Agent/73_Redis_Docker_Fleet_Bot/) | two tiny shell bots that call home every 30 seconds and run whatever command the server sends. |
+| **Cakeminer** | Miner | [74_Cakeminer_Alpine_XMRig_Agent](Cakeminer/Miner/74_Cakeminer_Alpine_XMRig_Agent/) | a script that installs a hidden Monero miner on small Alpine containers and reports its speed to a control panel. |
 
-Total: 77 campaign folders in 46 families.
+Total: 80 campaign folders in 49 families.

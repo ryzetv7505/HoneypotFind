@@ -191,3 +191,15 @@ db01846e1ec4c7a5385bc0bee0e66a7fb4c60e47c75a9ed484d9f08bbfa29075,sha256,dropper,
 14cdd63dc3f2c006ec0b88385b83712d88241ccb46e461a1ede69fec5ad61f63,sha256,other,70_Docker_Sdhost_and_Syswapd0_Agent,2026-12-28T20:30Z,Directory listing (adds sdhost.gz)
 1bb48a3d9be00a743807d82f01cdb34c98ee4036042513c5bf574555d3e39ddd,sha256,other,70_Docker_Sdhost_and_Syswapd0_Agent,2026-12-29T06:58Z,Directory listing (adds chunks/ and sdhost.b64)
 099bec2578e947ac878a05f76ec3543a65ee2cf5382d8d19a6b12f93a96168df,sha256,dropper,71_Telnet_Nbd_Upgrade_Script,2026-12-28T17:08Z,_legacy upgrade script; no IOC inside
+185.245.85.150,ipv4,c2,72_Chronic_Nightmare_Worm,2026-12-30T13:20Z,Port 39487: beacon/payload/submit and loot upload
+143.244.44.177,ipv4,related,72_Chronic_Nightmare_Worm,2026-12-30T13:20Z,Listed as operator home server inside the script; not proven
+43dLEnMpzQrcSrBYX7HM28WtvtwhQhhByf2HYsYTQsUnLctGG1KhxouSTmU1E4MePk2o1XvKaLemeFa4vpaiZoYACWcp7Ey,monero_address,mining_wallet,72_Chronic_Nightmare_Worm,2026-12-30T13:20Z,Wallet in CHRONIC NIGHTMARE (MoneroOcean and HeroMiners pools)
+652eb0a46d8849c6f537e6bccd4d25ff62868395bc0c8efcb9de4f562a4175ec,sha256,payload,72_Chronic_Nightmare_Worm,2026-12-30T13:20Z,Miner/rootkit/worm shell script
+91.219.236.113,ipv4,c2,73_Redis_Docker_Fleet_Bot,2026-12-30T13:20Z,Port 8443: /b/<ID> beacon and /payload/bot.sh; answers {"ok": false} on / (owner check via Tor)
+81cff0a99d9bb3fac4778d4511f725d3f3188f2cc4d8535c0e5d1b267659875e,sha256,payload,73_Redis_Docker_Fleet_Bot,2026-12-30T13:20Z,Redis version (curl POST beacon)
+de02b89f30d558ed2ca73e8ec51b7e85d8626ce645b782f6686ce276d8732a74,sha256,payload,73_Redis_Docker_Fleet_Bot,2026-12-30T13:20Z,Docker version (wget GET beacon)
+aa280b94943238f9c3917e8ee2e25c143f43ce49af75fcd70f59c38eedca2393,sha256,other,73_Redis_Docker_Fleet_Bot,2026-12-30T13:20Z,8-byte PONG test reply
+178.132.198.200,ipv4,staging,74_Cakeminer_Alpine_XMRig_Agent,2026-12-30T13:20Z,Ports 18082 (script) and 443 (XMRig archive and panel heartbeat)
+http://178.132.198.200:18082/cakeminer-alpine.sh,url,staging,74_Cakeminer_Alpine_XMRig_Agent,2026-12-30T13:20Z,Installer script
+468sMiU3HNqbnxARwrv2BjipShURcDUYzet5RJS5C4gJb2px3QFQY4WikV9XUD2D5o3fhU8fTCYNYRpDDfuGFgfFF4Co74F,monero_address,mining_wallet,74_Cakeminer_Alpine_XMRig_Agent,2026-12-30T13:20Z,Wallet for pool.hashvault.pro
+d2749901f30ab256a4120ad0613ac4b3c932b6ec38042ff45e5912f32283edfb,sha256,dropper,74_Cakeminer_Alpine_XMRig_Agent,2026-12-30T13:20Z,Cakeminer Alpine XMRig installer
