@@ -5,7 +5,7 @@ Excludes the mining_pool and egress_check roles (legitimate services) and wallet
 import csv, json, uuid, re, sys, os
 NS = uuid.UUID('6f1c1f0e-5a3e-4d52-9a55-0a1e5e6d7c11')
 SKIP = {'mining_pool', 'egress_check'}
-now = '2026-12-28T00:00:00.000Z'
+now = '2026-12-31T00:00:00.000Z'
 def sid(kind, value): return '%s--%s' % (kind, uuid.uuid5(NS, value))
 objs = []
 def ind(value, pattern, name, labels, desc, first):

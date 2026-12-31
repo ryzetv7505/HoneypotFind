@@ -1,0 +1,14 @@
+# Samples 75-82 (2026-12-31). Static analysis only. Defanged.
+# Payload hosts / C2
+128.203.237.37    spray microsocks payload host (:8983/solr/)
+47.253.179.100    spray microsocks payload host
+167.99.165.71     spray microsocks payload host
+47.242.65.76:8347 Redis cron GET /linux C2
+43.130.248.217:6892 Redis cron GET /linux C2
+164.52.193.95:7001 Kdev miner config/binary host
+cdn.146-190-27-51.sslip.io  Kdev miner CDN (IP 146.190.27.51)
+143.20.185.225    Mirai MOTH loader (/Moth/MOTH.<arch>, 0x83911d24Fx.sh)
+103.52.114.138    Space dropper host (payload.sh, hiddenbin/Space.<arch>)
+178.128.219.165   Space dropper host (:80, :8081)
+178.132.198.200   Cakeminer panel (:18082) - already known
+# Not listed as malicious: files.catbox.moe (legitimate file host), purenetworks.com (legit, used as exploit URL)

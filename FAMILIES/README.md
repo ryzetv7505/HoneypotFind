@@ -86,5 +86,13 @@ Categories: see the sub-folder names of each family (for example `Bot_DDoS`, `Lo
 | **Chronic_Nightmare** | Worm_Scanner | [72_Chronic_Nightmare_Worm](Chronic_Nightmare/Worm_Scanner/72_Chronic_Nightmare_Worm/) | a 1,500-line Linux script that mines Monero, hides itself with a rootkit, steals SSH keys and browser passwords, and spreads to other machines. |
 | **Fleet_Bot** | Backdoor_Agent | [73_Redis_Docker_Fleet_Bot](Fleet_Bot/Backdoor_Agent/73_Redis_Docker_Fleet_Bot/) | two tiny shell bots that call home every 30 seconds and run whatever command the server sends. |
 | **Cakeminer** | Miner | [74_Cakeminer_Alpine_XMRig_Agent](Cakeminer/Miner/74_Cakeminer_Alpine_XMRig_Agent/) | a script that installs a hidden Monero miner on small Alpine containers and reports its speed to a control panel. |
+| **Mirai** | Bot_DDoS | [75_Mirai_MOTH_Jaws_Selfrep](Mirai/Bot_DDoS/75_Mirai_MOTH_Jaws_Selfrep/) | Mirai variant that spreads with router/DVR HTTP exploits and fetches `MOTH.<arch>`. |
+| **Mirai** | Bot_DDoS | [76_Hiroshima_UPX_ARM_ADB](Mirai/Bot_DDoS/76_Hiroshima_UPX_ARM_ADB/) | two UPX-packed Hiroshima ARM builds received on ADB. |
+| **ProxyBase** | Proxy | [77_Spray_Microsocks_Solr](ProxyBase/Proxy/77_Spray_Microsocks_Solr/) | a loader that turns hacked devices into authenticated SOCKS5 proxies (microsocks). |
+| **Redis_Attacks** | Loader_Dropper | [78_Redis_DevTcp_GetLinux_2026_12](Redis_Attacks/Loader_Dropper/78_Redis_DevTcp_GetLinux_2026_12/) | Redis cron lines that fetch a packed ELF over `/dev/tcp`, two C2. |
+| **Docker_Attacks** | Miner | [79_Docker_Kdev_PaperCut_Miner](Docker_Attacks/Miner/79_Docker_Kdev_PaperCut_Miner/) | a miner that freezes itself when the machine is busy; Linux and Windows. |
+| **Space_Dropper** | Loader_Dropper | [80_Telnet_Space_Dropper](Space_Dropper/Loader_Dropper/80_Telnet_Space_Dropper/) | a telnet dropper that tries every download method and wipes the device if all fail. |
+| **Cakeminer** | Miner | [81_Cakeminer_Alpine_Variant_B](Cakeminer/Miner/81_Cakeminer_Alpine_Variant_B/) | second build of the Alpine XMRig agent. |
+| **UPX_Unidentified** | Bot | [82_SSH_Linux_UPX_Go](UPX_Unidentified/Bot/82_SSH_Linux_UPX_Go/) | a UPX-packed x86 bot from SSH, not yet identified. |
 
-Total: 80 campaign folders in 49 families.
+Total: 88 campaign folders in 51 families.

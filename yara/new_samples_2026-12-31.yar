@@ -1,0 +1,59 @@
+// Samples of 2026-12-31: SOCKS spray loader, Kdev idle-gated miner, Space dropper, Mirai MOTH.
+
+rule Spray_Microsocks_Loader
+{
+    meta:
+        description = "multi_spray loader that installs microsocks as /tmp/.mspr_<port>"
+        reference = "77_Spray_Microsocks_Solr/INFO.md"
+    strings:
+        $a = "multi_spray" ascii
+        $b = "/tmp/.mspr_" ascii
+        $c = "spray_ms_" ascii
+        $d = ":8983/solr/" ascii
+    condition:
+        filesize < 20KB and 3 of them
+}
+
+rule Kdev_Idle_Gated_Miner_Scripts
+{
+    meta:
+        description = "Kdev miner deploy scripts (Linux wrapper, PaperCut deploy, Windows w.ps1)"
+        reference = "79_Docker_Kdev_PaperCut_Miner/INFO.md"
+    strings:
+        $a = "p2s_kdev" ascii
+        $b = "idle-gated miner wrapper" ascii
+        $c = "kdevcfg-" ascii
+        $d = "EdgeUpdSvc" ascii
+        $e = "PaperCut deploy" ascii
+    condition:
+        filesize < 20KB and 2 of them
+}
+
+rule Space_Dropper_Telnet_Payload
+{
+    meta:
+        description = "payload.sh dropper fetching hiddenbin/Space.<arch> (Indonesian comments)"
+        reference = "80_Telnet_Space_Dropper/INFO.md"
+    strings:
+        $a = "hiddenbin" ascii
+        $b = "Space." ascii
+        $c = "persist_dir" ascii
+        $d = "xse." ascii
+    condition:
+        filesize < 20KB and 3 of them
+}
+
+rule Mirai_MOTH_Variant
+{
+    meta:
+        description = "Mirai variant MOTH with Jaws/GPON/ZTE self-replication strings"
+        reference = "75_Mirai_MOTH_Jaws_Selfrep/INFO.md"
+    strings:
+        $a = "MothOnline" ascii
+        $b = "/bin/busybox MOTH" ascii
+        $c = "MOTH: applet not found" ascii
+        $d = "Jaws.Selfrep" ascii
+        $e = "ZTE.Selfrep" ascii
+    condition:
+        uint32(0) == 0x464c457f and 2 of them
+}

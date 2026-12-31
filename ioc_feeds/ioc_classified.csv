@@ -203,3 +203,14 @@ aa280b94943238f9c3917e8ee2e25c143f43ce49af75fcd70f59c38eedca2393,sha256,other,73
 http://178.132.198.200:18082/cakeminer-alpine.sh,url,staging,74_Cakeminer_Alpine_XMRig_Agent,2026-12-30T13:20Z,Installer script
 468sMiU3HNqbnxARwrv2BjipShURcDUYzet5RJS5C4gJb2px3QFQY4WikV9XUD2D5o3fhU8fTCYNYRpDDfuGFgfFF4Co74F,monero_address,mining_wallet,74_Cakeminer_Alpine_XMRig_Agent,2026-12-30T13:20Z,Wallet for pool.hashvault.pro
 d2749901f30ab256a4120ad0613ac4b3c932b6ec38042ff45e5912f32283edfb,sha256,dropper,74_Cakeminer_Alpine_XMRig_Agent,2026-12-30T13:20Z,Cakeminer Alpine XMRig installer
+128.203.237.37,ipv4,staging,75-82_new_samples,2026-12-30T15:32Z,Serves spray_ms microsocks builds on :8983/solr/
+47.253.179.100,ipv4,staging,75-82_new_samples,2026-12-30T15:32Z,Serves spray_ms microsocks builds on :8983/solr/
+167.99.165.71,ipv4,staging,75-82_new_samples,2026-12-30T15:32Z,Serves spray_ms microsocks builds on :8983/solr/
+47.242.65.76,ipv4,c2,75-82_new_samples,2026-12-30T19:21Z,Redis cron GET /linux on :8347
+43.130.248.217,ipv4,c2,75-82_new_samples,2026-12-30T20:41Z,Redis cron GET /linux on :6892
+164.52.193.95,ipv4,staging,75-82_new_samples,2026-12-31T01:32Z,Kdev miner binary/config host on :7001
+146.190.27.51,ipv4,staging,75-82_new_samples,2026-12-31T01:32Z,Kdev miner CDN (sslip.io name)
+cdn.146-190-27-51.sslip.io,domain,staging,75-82_new_samples,2026-12-31T01:32Z,Kdev miner CDN
+143.20.185.225,ipv4,staging,75-82_new_samples,2026-12-31T02:43Z,Mirai MOTH loader (/Moth/MOTH.<arch>)
+103.52.114.138,ipv4,staging,75-82_new_samples,2026-12-31T04:03Z,Space dropper payload.sh and hiddenbin/Space.<arch>
+178.128.219.165,ipv4,staging,75-82_new_samples,2026-12-31T08:45Z,Space dropper payload.sh (:80 and :8081)
