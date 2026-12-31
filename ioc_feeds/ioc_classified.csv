@@ -214,3 +214,41 @@ cdn.146-190-27-51.sslip.io,domain,staging,75-82_new_samples,2026-12-31T01:32Z,Kd
 143.20.185.225,ipv4,staging,75-82_new_samples,2026-12-31T02:43Z,Mirai MOTH loader (/Moth/MOTH.<arch>)
 103.52.114.138,ipv4,staging,75-82_new_samples,2026-12-31T04:03Z,Space dropper payload.sh and hiddenbin/Space.<arch>
 178.128.219.165,ipv4,staging,75-82_new_samples,2026-12-31T08:45Z,Space dropper payload.sh (:80 and :8081)
+8.155.57.226,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 9107); decrypted list
+8.217.111.201,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8176); decrypted list
+13.140.251.243,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8265); decrypted list
+43.128.230.140,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8458); decrypted list
+43.130.240.4,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 9700); decrypted list
+43.133.13.152,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8310); decrypted list
+43.153.144.155,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8022); decrypted list
+43.153.162.124,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6990); decrypted list
+43.153.169.218,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 7687); decrypted list
+43.153.170.127,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6057); decrypted list
+43.160.230.121,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6379); decrypted list
+43.163.223.137,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8774); decrypted list
+43.163.224.54,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 7768); decrypted list
+43.163.239.191,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6105); decrypted list
+43.167.5.123,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8823); decrypted list
+43.167.10.214,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8461); decrypted list
+43.167.13.49,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6348); decrypted list
+43.167.159.111,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6574); decrypted list
+43.167.235.179,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8607); decrypted list
+43.167.240.204,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 7050); decrypted list
+43.167.244.198,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8418); decrypted list
+43.167.252.231,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 7956); decrypted list
+47.95.246.31,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8982); decrypted list
+47.98.149.209,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6392); decrypted list
+49.235.30.148,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 7826); decrypted list
+60.205.215.190,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8124); decrypted list
+78.17.73.51,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6203); decrypted list
+103.118.255.215,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 7850); decrypted list
+111.231.57.215,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 8294); decrypted list
+118.190.144.71,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6880); decrypted list
+120.48.157.181,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 9562); decrypted list
+123.57.50.44,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 7061); decrypted list
+123.57.51.183,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6707); decrypted list
+123.60.184.107,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 9030); decrypted list
+152.32.240.167,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 9556); decrypted list
+169.58.83.239,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6934); decrypted list
+180.76.52.207,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 6334); decrypted list
+180.76.137.37,ipv4,c2,78_Redis_DevTcp_GetLinux,2026-12-30T19:21Z,Node of the Redis cron worm config (port 60135); decrypted list

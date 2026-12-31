@@ -57,3 +57,12 @@ rule Mirai_MOTH_Variant
     condition:
         uint32(0) == 0x464c457f and 2 of them
 }
+
+rule UPX_Packed_ELF_Tampered_Magic
+{
+    meta:
+        description = "UPX-packed ELF whose l_info magic 'UPX!' was replaced by '0000' (stock unpackers refuse it)"
+        reference = "78_Redis_DevTcp_GetLinux_2026_12/INFO.md"
+    condition:
+        uint32(0) == 0x464c457f and uint32(0xec) == 0x30303030 and uint8(0xf2) == 0x0e and not for any i in (0 .. 0x100) : (uint32(i) == 0x21585055)
+}

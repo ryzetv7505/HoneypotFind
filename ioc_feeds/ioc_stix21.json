@@ -3085,6 +3085,614 @@
   {
    "type": "indicator",
    "spec_version": "2.1",
+   "id": "indicator--41f49a78-111c-5f2a-9a76-f62d080682b5",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "8.155.57.226",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 9107); decrypted list",
+   "pattern": "[ipv4-addr:value = '8.155.57.226']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ebb6e3c2-56d2-5bcd-9d5a-c145d027ff46",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "8.217.111.201",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8176); decrypted list",
+   "pattern": "[ipv4-addr:value = '8.217.111.201']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7801eaea-6f59-568b-8034-6313c6294888",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "13.140.251.243",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8265); decrypted list",
+   "pattern": "[ipv4-addr:value = '13.140.251.243']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--aead8a45-dbd2-553d-bb67-7fd53544714a",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.128.230.140",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8458); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.128.230.140']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0d3f001f-3af3-5719-876e-26cb777c98c3",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.130.240.4",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 9700); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.130.240.4']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9287501f-661a-50fd-8668-6ddb059893a3",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.133.13.152",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8310); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.133.13.152']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e0510478-f1fb-5e9c-a40a-c604bb0c45a8",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.153.144.155",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8022); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.153.144.155']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a4a7cc7e-07bf-5789-a94e-45cb6d32a452",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.153.162.124",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6990); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.153.162.124']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--3fae6fea-af77-5859-98f5-12e33268c550",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.153.169.218",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 7687); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.153.169.218']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--231eea63-8e88-5707-8b74-a1aedade7718",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.153.170.127",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6057); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.153.170.127']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--25c2ddc3-5887-57f2-9eb0-2ba4becadd81",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.160.230.121",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6379); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.160.230.121']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--aa9c8028-7ef9-5466-9866-810e2111b747",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.163.223.137",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8774); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.163.223.137']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--af30c771-a08c-532d-a915-b827af26ea46",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.163.224.54",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 7768); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.163.224.54']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--3a3a23b1-d9c4-56b8-ba08-34cac97fdf5c",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.163.239.191",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6105); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.163.239.191']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a39f0e12-974b-5f4f-a196-fc575cd9f828",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.167.5.123",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8823); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.167.5.123']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0155d4d1-3e1e-5226-941f-4c8283642089",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.167.10.214",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8461); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.167.10.214']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--92d576c6-2b1e-55fd-8e92-1aae0f0598cf",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.167.13.49",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6348); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.167.13.49']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a2ea3a6b-cf08-5e2c-ab3c-f28ce5020ec7",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.167.159.111",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6574); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.167.159.111']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--062c3237-b87e-579a-a259-f13822df6cb0",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.167.235.179",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8607); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.167.235.179']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9acc534e-b759-5131-bdd9-264b0ff665c0",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.167.240.204",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 7050); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.167.240.204']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--37b12ad9-f4f7-5c26-858a-ddac6a0a790f",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.167.244.198",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8418); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.167.244.198']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a66b2a6f-9e96-57ec-bb24-0d38368a82ad",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "43.167.252.231",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 7956); decrypted list",
+   "pattern": "[ipv4-addr:value = '43.167.252.231']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5976ba89-d490-5c37-8c9d-eece397dcb31",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "47.95.246.31",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8982); decrypted list",
+   "pattern": "[ipv4-addr:value = '47.95.246.31']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--247f3430-36ca-55aa-99d6-100bf9c4d6c5",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "47.98.149.209",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6392); decrypted list",
+   "pattern": "[ipv4-addr:value = '47.98.149.209']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c435b88f-816c-52a8-99b8-77b783356806",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "49.235.30.148",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 7826); decrypted list",
+   "pattern": "[ipv4-addr:value = '49.235.30.148']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--0a4155e4-d725-560e-930d-9131906f773c",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "60.205.215.190",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8124); decrypted list",
+   "pattern": "[ipv4-addr:value = '60.205.215.190']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6484acd8-d14e-5d51-a000-03e57d230c88",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "78.17.73.51",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6203); decrypted list",
+   "pattern": "[ipv4-addr:value = '78.17.73.51']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--54502e79-4d5f-59ea-a8b4-de8ca54b7f4f",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "103.118.255.215",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 7850); decrypted list",
+   "pattern": "[ipv4-addr:value = '103.118.255.215']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9e652214-2de7-536e-a4c0-b29d5a81e371",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "111.231.57.215",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 8294); decrypted list",
+   "pattern": "[ipv4-addr:value = '111.231.57.215']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--7032c4b6-d7cb-57e1-b878-ea67d58f77e0",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "118.190.144.71",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6880); decrypted list",
+   "pattern": "[ipv4-addr:value = '118.190.144.71']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--93ac5d6e-6dcd-5d76-b848-42b2339edbd0",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "120.48.157.181",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 9562); decrypted list",
+   "pattern": "[ipv4-addr:value = '120.48.157.181']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--77b6be44-277f-5a78-b2a8-938171df4d81",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "123.57.50.44",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 7061); decrypted list",
+   "pattern": "[ipv4-addr:value = '123.57.50.44']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--98cc5016-3cbd-52a4-81de-a34796b216e1",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "123.57.51.183",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6707); decrypted list",
+   "pattern": "[ipv4-addr:value = '123.57.51.183']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--70543c83-d389-55ee-b836-4d8e994dca44",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "123.60.184.107",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 9030); decrypted list",
+   "pattern": "[ipv4-addr:value = '123.60.184.107']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--4c3915a3-9402-5466-bae3-e8afed37766b",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "152.32.240.167",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 9556); decrypted list",
+   "pattern": "[ipv4-addr:value = '152.32.240.167']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--43ef5570-e17d-569b-857c-a4efae595cb2",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "169.58.83.239",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6934); decrypted list",
+   "pattern": "[ipv4-addr:value = '169.58.83.239']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f856e6f3-433f-588c-a06a-37b9585457b8",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "180.76.52.207",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 6334); decrypted list",
+   "pattern": "[ipv4-addr:value = '180.76.52.207']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--3b9752ce-8faf-562c-bd71-308f1a33f961",
+   "created": "2026-12-30T19:21:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "180.76.137.37",
+   "description": "c2 | campaign 78_Redis_DevTcp_GetLinux | Node of the Redis cron worm config (port 60135); decrypted list",
+   "pattern": "[ipv4-addr:value = '180.76.137.37']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-30T19:21:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
    "id": "indicator--980d6515-e4cf-56f2-926e-f65bea829358",
    "created": "2026-12-31T00:00:00.000Z",
    "modified": "2026-12-31T00:00:00.000Z",
