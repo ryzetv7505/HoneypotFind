@@ -256,3 +256,4 @@ cdn.146-190-27-51.sslip.io,domain,staging,75-82_new_samples,2026-12-31T01:32Z,Kd
 104.233.0.23,ipv4,staging,83_Akuma_Loader,2027-01-01T00:00Z,Serves p<arch> and dvr payload on /bins/
 91.92.40.151,ipv4,c2|staging,84_MewClip,2027-01-01T00:00Z,Serves AES blobs /x/<blob> and receives status on /o/mass (:443 and :18090)
 45.158.117.70,ipv4,c2|staging,86_XMRig_kworkerds,2027-01-01T00:00Z,Stratum proxy on :443 and file server (deploy.sh / exp.so / xmrig tarball)
+156.229.165.178,ipv4,c2,87_ADB_Agent_Go_DDoS,2027-01-02T00:00Z,Hardcoded fallback C2 (:9001) used when C2_ADDR is unset

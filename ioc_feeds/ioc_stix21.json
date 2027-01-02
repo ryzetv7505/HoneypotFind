@@ -3759,6 +3759,22 @@
   {
    "type": "indicator",
    "spec_version": "2.1",
+   "id": "indicator--9ff07588-5635-5566-8c22-a0c522640a23",
+   "created": "2027-01-02T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "156.229.165.178",
+   "description": "c2 | campaign 87_ADB_Agent_Go_DDoS | Hardcoded fallback C2 (:9001) used when C2_ADDR is unset",
+   "pattern": "[ipv4-addr:value = '156.229.165.178']",
+   "pattern_type": "stix",
+   "valid_from": "2027-01-02T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
    "id": "indicator--980d6515-e4cf-56f2-926e-f65bea829358",
    "created": "2026-12-31T00:00:00.000Z",
    "modified": "2026-12-31T00:00:00.000Z",

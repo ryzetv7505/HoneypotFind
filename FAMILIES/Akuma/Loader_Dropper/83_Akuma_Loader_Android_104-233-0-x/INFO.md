@@ -25,3 +25,6 @@ Five loader scripts for ADB/DVR: `c.sh` and `w.sh` in two flavours (curl and bus
 ## Limits
 
 Binaries are not published. Attacker secrets are redacted.
+
+## Decompilation (2027-01-02)
+See `decompiled/DECOMPILATION.md`. The ARM7 bot uses ChaCha20 for server messages (Fodcha lineage); the 1.3 KB `.d` files are syscall-only probes.

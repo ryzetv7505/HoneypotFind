@@ -17,3 +17,6 @@ Static Go ARM EABI5 ELF (module `adb_agent_go`, not packed). Functions: `attackC
 ## Limits
 
 Binaries are not published. Attacker secrets are redacted.
+
+## Decompilation (2027-01-02)
+See `decompiled/DECOMPILATION.md`. Hardcoded fallback C2 `156.229.165.178:9001` (used when `C2_ADDR` is not set), lock file `/data/local/tmp/.adb_agent.lock`, methods `CC`/`SYN`/`UDP`/`TCP`, thread count from RAM.

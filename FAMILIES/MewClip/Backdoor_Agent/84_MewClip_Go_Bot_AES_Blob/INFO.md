@@ -26,3 +26,6 @@ Static analysis only (2027-01-02). No sample was executed and no server was cont
 ## Limits
 
 Binaries are not published. Attacker secrets are redacted.
+
+## Decompilation (2027-01-02)
+See `decompiled/DECOMPILATION.md`. `mcdec` is a single-function Go downloader: fetches an AES-CBC blob from `91.92.40.151` (HTTPS, fallback HTTP `:18090`), decrypts it, drops it in `/dev/shm`, `/var/tmp` or `/tmp` and starts it. No garble obfuscation.
