@@ -94,5 +94,10 @@ Categories: see the sub-folder names of each family (for example `Bot_DDoS`, `Lo
 | **Space_Dropper** | Loader_Dropper | [80_Telnet_Space_Dropper](Space_Dropper/Loader_Dropper/80_Telnet_Space_Dropper/) | a telnet dropper that tries every download method and wipes the device if all fail. |
 | **Cakeminer** | Miner | [81_Cakeminer_Alpine_Variant_B](Cakeminer/Miner/81_Cakeminer_Alpine_Variant_B/) | second build of the Alpine XMRig agent. |
 | **UPX_Unidentified** | Bot | [82_SSH_Linux_UPX_Go](UPX_Unidentified/Bot/82_SSH_Linux_UPX_Go/) | a UPX-packed x86 bot from SSH, not yet identified. |
+| **Akuma** | Loader_Dropper | [83_Akuma_Loader_Android_104-233-0-x](Akuma/Loader_Dropper/83_Akuma_Loader_Android_104-233-0-x/) | new ADB/DVR loader scripts and tiny ARM bots from two servers. |
+| **MewClip** | Backdoor_Agent | [84_MewClip_Go_Bot_AES_Blob](MewClip/Backdoor_Agent/84_MewClip_Go_Bot_AES_Blob/) | a Go bot delivered as an AES-encrypted blob, with a lock and preload clean-up. |
+| **Minecraft_Flood** | Attack_Tools | [85_Minecraft_Join_Flood_and_SSH_Brute](Minecraft_Flood/Attack_Tools/85_Minecraft_Join_Flood_and_SSH_Brute/) | shell tools that flood a Minecraft server with logins and brute-force SSH. |
+| **Monero_Miners** | Miner | [86_XMRig_Custom_Builds_Proxy_kworkerds](Monero_Miners/Miner/86_XMRig_Custom_Builds_Proxy_kworkerds/) | XMRig built for 13 architectures that only talks to a stratum proxy. |
+| **ADB_Agent_Go** | Bot_DDoS | [87_ADB_Agent_Go_DDoS](ADB_Agent_Go/Bot_DDoS/87_ADB_Agent_Go_DDoS/) | a Go DDoS agent (SYN, TCP, UDP, HTTP) for ARM devices. |
 
-Total: 88 campaign folders in 51 families.
+Total: 93 campaign folders in 54 families.

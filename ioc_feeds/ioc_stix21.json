@@ -3693,6 +3693,72 @@
   {
    "type": "indicator",
    "spec_version": "2.1",
+   "id": "indicator--72178b3c-74d7-55ea-8f61-703c1f7dc089",
+   "created": "2027-01-01T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "104.233.0.10",
+   "description": "staging | campaign 83_Akuma_Loader | Serves akuma.<arch> on :24381/bins/",
+   "pattern": "[ipv4-addr:value = '104.233.0.10']",
+   "pattern_type": "stix",
+   "valid_from": "2027-01-01T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "staging"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--24fb6f78-73df-5063-9ec7-bed8851672ed",
+   "created": "2027-01-01T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "104.233.0.23",
+   "description": "staging | campaign 83_Akuma_Loader | Serves p<arch> and dvr payload on /bins/",
+   "pattern": "[ipv4-addr:value = '104.233.0.23']",
+   "pattern_type": "stix",
+   "valid_from": "2027-01-01T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "staging"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d83a235a-2803-5faa-a53d-28503240651f",
+   "created": "2027-01-01T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "91.92.40.151",
+   "description": "c2|staging | campaign 84_MewClip | Serves AES blobs /x/<blob> and receives status on /o/mass (:443 and :18090)",
+   "pattern": "[ipv4-addr:value = '91.92.40.151']",
+   "pattern_type": "stix",
+   "valid_from": "2027-01-01T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2",
+    "staging"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--1b32e209-be95-5a67-9dd0-9e56b3d61df5",
+   "created": "2027-01-01T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "45.158.117.70",
+   "description": "c2|staging | campaign 86_XMRig_kworkerds | Stratum proxy on :443 and file server (deploy.sh / exp.so / xmrig tarball)",
+   "pattern": "[ipv4-addr:value = '45.158.117.70']",
+   "pattern_type": "stix",
+   "valid_from": "2027-01-01T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "c2",
+    "staging"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
    "id": "indicator--980d6515-e4cf-56f2-926e-f65bea829358",
    "created": "2026-12-31T00:00:00.000Z",
    "modified": "2026-12-31T00:00:00.000Z",
@@ -10531,6 +10597,598 @@
    "name": "f72b98c94f59066a129fae72a0e66b24def76bc019c1701eb7a6725cf5600a59",
    "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
    "pattern": "[file:hashes.'SHA-256' = 'f72b98c94f59066a129fae72a0e66b24def76bc019c1701eb7a6725cf5600a59']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ddba7f6d-c504-5f9a-ab41-2a1309eedf39",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "0b9b64fbd6b9262a6695c5c02a95bc4dc4ce210c3321de32e640fb102d4f960f",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '0b9b64fbd6b9262a6695c5c02a95bc4dc4ce210c3321de32e640fb102d4f960f']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--701a51eb-a964-527e-9a85-d634729713c5",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "0c7ab55272c03c54ebd78de359faba5fdb761f85bf445e0058f3a559810c6e3a",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '0c7ab55272c03c54ebd78de359faba5fdb761f85bf445e0058f3a559810c6e3a']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ed3755bd-88bc-54d3-9426-930f013e719d",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "0e5ce60d488d973a90c00a506de2efa63523e8f5fc7a05c49bbc872b50cbad56",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '0e5ce60d488d973a90c00a506de2efa63523e8f5fc7a05c49bbc872b50cbad56']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f3ca4871-eac6-5844-86fd-cf40487c0232",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "1b4c1c0d71dcd757aa69acb27fa58535eb3da7da0b6d9d1d4a2595065c14c260",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '1b4c1c0d71dcd757aa69acb27fa58535eb3da7da0b6d9d1d4a2595065c14c260']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c365a2ec-66b3-5b40-81a3-e94627451501",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "1cc5ac3c0aceb74961554f92b74b738d5a3374dcef9f0d69fcd26bc1786d5ec1",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '1cc5ac3c0aceb74961554f92b74b738d5a3374dcef9f0d69fcd26bc1786d5ec1']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6c13e564-db2c-5470-bbbd-edf88ca17c8b",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "1f4fc674b201f3faafbc5a8d23171bd17fdfcda01f55624b7b869f42cf540863",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '1f4fc674b201f3faafbc5a8d23171bd17fdfcda01f55624b7b869f42cf540863']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b0ecce8e-4abf-5fa7-a4d9-92ed26a7bf3b",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "27dd62a7c40fd148e0c54d907929a8ab5f6c009c965e51e60952138f27417606",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '27dd62a7c40fd148e0c54d907929a8ab5f6c009c965e51e60952138f27417606']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--07e2a2a2-f050-530e-a90e-545ad7fa6a7b",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "2b514fa2bec21c6cc774bc231e12554592977885a865cdfbc10e5131bc05e15c",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '2b514fa2bec21c6cc774bc231e12554592977885a865cdfbc10e5131bc05e15c']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--91f74d03-4e96-5514-848e-35aeec593cf3",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "2c3b62a67e99394c02a350ef7d05afad0496347d7b55f0be502559086cadff1a",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '2c3b62a67e99394c02a350ef7d05afad0496347d7b55f0be502559086cadff1a']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--2735bfa3-bcea-5b8f-822c-d30428173105",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "56baf674fcb15e7f3a5a15f51a57576dee22d3d7383aa8b3e81b2b2a56993aa7",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '56baf674fcb15e7f3a5a15f51a57576dee22d3d7383aa8b3e81b2b2a56993aa7']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8b377a28-c286-5d3d-910c-190652931373",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "6433b8e2bd1df7a69542c1ef3e74953bfeced6d338a97dbff2a1e00421d5c98c",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '6433b8e2bd1df7a69542c1ef3e74953bfeced6d338a97dbff2a1e00421d5c98c']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ecb05182-69fb-50e7-8e2e-9e79a71b3a32",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "686717f6bee468931ca0e74a837a35300608b8ef21982ad2a91e8860996a1e5c",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '686717f6bee468931ca0e74a837a35300608b8ef21982ad2a91e8860996a1e5c']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a9ea23f4-ce87-5fd2-9619-b1c33fe9dbfc",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "714036031a10504cb535c9d37a33280282a4fe3b30288a2d33c27a5d484be49e",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '714036031a10504cb535c9d37a33280282a4fe3b30288a2d33c27a5d484be49e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ab8a94ab-188f-5ba7-9db8-7a4e46d241e5",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "75b55b4f35cf3f8455f926d1a953bbd0596db780e0e676c80253debc22be21ca",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '75b55b4f35cf3f8455f926d1a953bbd0596db780e0e676c80253debc22be21ca']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--8c09cb68-c32b-5b5b-9934-5e561800eef7",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "75f25cf4e75e3b971a02116997725e53b2a0b06b7ec26f99c59b8f6d79035ffc",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '75f25cf4e75e3b971a02116997725e53b2a0b06b7ec26f99c59b8f6d79035ffc']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--f06c31de-a939-5952-9b4b-2d5886be3d7b",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "76a99362b25be76e211a6b57fc85ac59e3ea08a5fbe1ad7df877cd452f6d3620",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '76a99362b25be76e211a6b57fc85ac59e3ea08a5fbe1ad7df877cd452f6d3620']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--29ac9fa4-351f-5377-a94b-9f392453f9d1",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "76f62e51868c13c7740da50cf3550a9384bcc7ee3db28b7b9c78adbcc4200b72",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '76f62e51868c13c7740da50cf3550a9384bcc7ee3db28b7b9c78adbcc4200b72']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b5776b14-b0f6-5c88-bde7-f723693da786",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "7eb41157c82483b5997a0fe4aaafa1f5e6ff451d93be66972dc7f3ea1159edff",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '7eb41157c82483b5997a0fe4aaafa1f5e6ff451d93be66972dc7f3ea1159edff']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9eff1a02-9bfe-569f-805a-00e7751ce90d",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "8c16f14d50037bf6c499809913f1aeba722d77402f317753080256c1f9856c5c",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '8c16f14d50037bf6c499809913f1aeba722d77402f317753080256c1f9856c5c']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--28e2a01f-3d2f-5182-b523-0bd258a845bb",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "9a5e56cc6441c24d64fc865d411a26f2687d191a295018e7ed27aba1d6301acf",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '9a5e56cc6441c24d64fc865d411a26f2687d191a295018e7ed27aba1d6301acf']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--3efb2ea5-611b-53f0-a243-3c7f54df9c3a",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "9c5a1cccedc812bb33d33909b2a7b201eb45bd2ad49f482cd18b41be6e5801be",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '9c5a1cccedc812bb33d33909b2a7b201eb45bd2ad49f482cd18b41be6e5801be']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d8b1ce7c-3a7d-5fbd-a43e-2c4511f80c70",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "9d1714e4b6786e9b426726c2a02c95d27d93d7b797e6ec5735ea2a31b89aee33",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = '9d1714e4b6786e9b426726c2a02c95d27d93d7b797e6ec5735ea2a31b89aee33']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--4e83716d-92f8-5af6-8a81-6fc64e553e20",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "a10ea9cabd36534ed1e139097e3cdbe579a058fccd51188e64e48ef0a10b027c",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'a10ea9cabd36534ed1e139097e3cdbe579a058fccd51188e64e48ef0a10b027c']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d275bcd8-117f-571c-a4a2-5b29e6046e23",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "a330677e6ff28ae38e5fefeb4c9e8f2cc8fc1193905d7eeadc96325d1976289a",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'a330677e6ff28ae38e5fefeb4c9e8f2cc8fc1193905d7eeadc96325d1976289a']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--db565db7-7991-5880-9d50-3ce30f49e587",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "a9a9e5de13673f52f3cb5fa8c207c3566bf2fa879b4cffb522db4f586f371d8e",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'a9a9e5de13673f52f3cb5fa8c207c3566bf2fa879b4cffb522db4f586f371d8e']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--45b10d06-b2f6-56fd-9442-72435f28af3c",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "ae28207fcd791de4a9a91946b57969f8dc6f6f90f088a6ca2818d4f0409fc2d5",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'ae28207fcd791de4a9a91946b57969f8dc6f6f90f088a6ca2818d4f0409fc2d5']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e2cf2f23-f658-5832-9964-7313eb9d4d39",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "b23aed8eedec9943889eb1ada303e4a4714db38c135765f963d5fc3163a7536f",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'b23aed8eedec9943889eb1ada303e4a4714db38c135765f963d5fc3163a7536f']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--36ce889a-b0e5-51a4-8f7a-177eac9ff10c",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "b927fc7d47edccbb2880d41ab0be8aa4f86ab69696cd6611254f8d3802972ff4",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'b927fc7d47edccbb2880d41ab0be8aa4f86ab69696cd6611254f8d3802972ff4']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a0319d0b-64cc-5030-a307-3636a2a8a5e6",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "c29d63ebe67269a5fdefa96bd34968f5a4d4295a260b04f07e0416d9d26e94d0",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'c29d63ebe67269a5fdefa96bd34968f5a4d4295a260b04f07e0416d9d26e94d0']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5ee1c760-badb-5d8e-bdde-bffe203a0641",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "c8354ecb2133ad995b6453418c45685d041c703b2321e20e9b5a96f1d806a10f",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'c8354ecb2133ad995b6453418c45685d041c703b2321e20e9b5a96f1d806a10f']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a2e87432-98c3-5e8c-96d4-30e924af6aa0",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "d1136eb4d7adfeec06ebee87d3802fd0b69f3524e37d70ea5cb1fbb5ababb878",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'd1136eb4d7adfeec06ebee87d3802fd0b69f3524e37d70ea5cb1fbb5ababb878']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ca0901f3-41c4-5584-9caf-2203c5571104",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "d4d32144f8a0b90f68199e1612b1a969b2bd9c87c57fe65b3cc2127e8a39add8",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'd4d32144f8a0b90f68199e1612b1a969b2bd9c87c57fe65b3cc2127e8a39add8']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--86f8d478-fe40-5504-ba0f-08f09bf289a7",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "dd36d1b2a8357b4e6fbee2621c04f2d9f6438ce960638652ffe04a11b9de8c9c",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'dd36d1b2a8357b4e6fbee2621c04f2d9f6438ce960638652ffe04a11b9de8c9c']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5e0d8f3f-8e6b-531b-8018-595101b318d9",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "e1b0b6bb53146273c6817726f8490fa6de8540b09ca77d0be187f2e89e337d13",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'e1b0b6bb53146273c6817726f8490fa6de8540b09ca77d0be187f2e89e337d13']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--290ae6cc-0190-547a-b103-a5914f06bee9",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "e94243761fdc0100ce3a75d098a85714ebad29effcff47f48a14ed90b4306ff8",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'e94243761fdc0100ce3a75d098a85714ebad29effcff47f48a14ed90b4306ff8']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--372e51c7-68fd-53b6-9e65-2514481a534e",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "faca044d841f6b8974e24522ce0af05762de5b71bfd9d31d896be2211c5ab9b1",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'faca044d841f6b8974e24522ce0af05762de5b71bfd9d31d896be2211c5ab9b1']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-31T00:00:00.000Z",
+   "labels": [
+    "malicious-activity",
+    "malware-sample"
+   ]
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--07aaf596-8d57-54f1-a877-b54197090a86",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "ff09134bd7d38a52dec87517891fabc8edfe81988b3a83ce2a76aa07d8f49d9a",
+   "description": "Sample captured by the AEGIS // SENTINEL honeypot sensor",
+   "pattern": "[file:hashes.'SHA-256' = 'ff09134bd7d38a52dec87517891fabc8edfe81988b3a83ce2a76aa07d8f49d9a']",
    "pattern_type": "stix",
    "valid_from": "2026-12-31T00:00:00.000Z",
    "labels": [

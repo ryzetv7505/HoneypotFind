@@ -19,3 +19,7 @@ ARMv7 Mirai bot, static, not stripped, string table XORed with `0x12`. It spread
 ## Limits
 
 Binaries are not published. Attacker secrets are redacted.
+
+## Update 2027-01-02
+
+New sample: `d1136eb4d7adfeec_http_MOTH.arm7` (`d1136eb4d7adfeec06ebee87d3802fd0b69f3524e37d70ea5cb1fbb5ababb878`, 261406 B).

@@ -21,10 +21,10 @@
 
 | | |
 |---|---|
-| **Malware families / campaign folders** | 51 families · 88 campaign folders (browse: [`FAMILIES/`](FAMILIES/README.md)) |
-| **Distinct samples captured** | 449 SHA-256 (honeypot: Telnet, SSH, ADB, Redis, Docker, PostgreSQL, HTTP) |
-| **YARA rules** | 113 rules in [`yara/`](yara) (tested against every sample) |
-| **IOC feeds** | 174 IPs · 40 domains · 449 hashes — [CSV](ioc_feeds/ioc_classified.csv), [TXT](ioc_feeds), [**STIX 2.1**](ioc_feeds/ioc_stix21.json) |
+| **Malware families / campaign folders** | 54 families · 93 campaign folders (browse: [`FAMILIES/`](FAMILIES/README.md)) |
+| **Distinct samples captured** | 486 SHA-256 (honeypot: Telnet, SSH, ADB, Redis, Docker, PostgreSQL, HTTP) |
+| **YARA rules** | 123 rules in [`yara/`](yara) (tested against every sample) |
+| **IOC feeds** | 178 IPs · 40 domains · 486 hashes — [CSV](ioc_feeds/ioc_classified.csv), [TXT](ioc_feeds), [**STIX 2.1**](ioc_feeds/ioc_stix21.json) |
 | **Decompiled sources** | Ghidra / jadx pseudo-C and Java for each family (`decompiled/`), no binaries |
 | **Update cadence** | New captures analysed and published within days; see [`ioc_feeds/`](ioc_feeds) for dated snapshots |
 
